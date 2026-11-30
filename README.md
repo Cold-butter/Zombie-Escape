@@ -2,7 +2,7 @@
 
 A zombie survival road-trip game built on real Census, CDC, NOAA and road data, with an SEIR outbreak model.
 
-**Play it:** https://kenzie00714.github.io/Zombie-Escape/
+**Play it:** (https://cold-butter.github.io/Zombie-Escape/)
 
 You start in one of 7 U.S. cities in January and have 7 days (or 5 in the shorter mode) to reach a safe zone before its gates seal. Every stop is a real county with real population density, a real January climate and real road distances. Your choices, the weather and a spreading outbreak decide whether you make it.
 
