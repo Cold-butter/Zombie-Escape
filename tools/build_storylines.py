@@ -235,8 +235,8 @@ def build_mode(mode):
                   "wound_turns": 3, "perks": ["mechanic", "nurse", "lookout", "forager", "none", "none"],
                   "hard_supply": 0.8, "hard_roll": -10,
                   # v8: forks only on risky legs; RISKY choices pay off about 60% of the time; small food/water finds in towns
-                  "fork_danger": 0.25, "fork_miles": 1e9, "fork_max": 2, "fuel_warn": True, "one_game_a_day": True, "hard_damage": 1.4, "short_last_day": True, "town_fuel_mult": 1.4, "town_fuel_mid": 0.75, "damage_mult": 1.5, "risky_inj_mult": 1.7, "rescue_below": 8.0,
-                  "town_food_min": 2.0, "town_food_max": 6.0, "town_water_min": 2.0, "town_water_max": 6.0},
+                  "fork_danger": 0.25, "fork_miles": 1e9, "fork_max": 2, "fuel_warn": True, "one_game_a_day": True, "hard_damage": 1.4, "short_last_day": True, "town_fuel_mult": 1.4, "town_fuel_mid": 0.75, "damage_mult": 1.0, "risky_inj_mult": 1.7, "rescue_below": 8.0,
+                  "town_food_min": 1.0, "town_food_max": 3.0, "town_water_min": 1.0, "town_water_max": 3.0}   # v15 balance (was 2-6 / 1.5 damage),
         "rescue": rescue,
         "vehicles": json.load(open(os.path.join(ROOT, "content", "vehicles.json"))),   # v10: real vehicle fuel data
         "gate_news": [[g[0], g[1]] for g in d["gate_news"]],

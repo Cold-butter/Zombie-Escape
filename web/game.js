@@ -2084,7 +2084,10 @@
     }
     if (g.ending === "TOO_LATE") {
       const left = Math.max(0, g.totalMi - g.miles);
-      lines.push(`The safe zone sealed at midnight on Day ${g.mode === 5 ? 5 : 7}, and you were still ${T(fmt(left) + " miles")} away.`);
+      const sealDay = g.mode === 5 ? 5 : 7;   // v15: at the gate itself, say how late you were, not "0 miles away"
+      if (left >= 1) lines.push(`The safe zone sealed at midnight on Day ${sealDay}, and you were still ${T(fmt(left) + " miles")} away.`);
+      else { const late = Math.max(0, g.hour - g.p.deadline_hours), lt = late >= 1 ? `${Math.round(late)} ${Math.round(late) === 1 ? "hour" : "hours"}` : "minutes";
+        lines.push(`You reached the gate, but the safe zone had already sealed at midnight on Day ${sealDay}. You were ${lt} too late.`); }
       lines.push("Long rests, detours, waiting out fuel problems and slow night driving all add hours.");
       return { short: "Arrived after the gates sealed", lines };
     }
@@ -2115,7 +2118,7 @@
     const vt = g.ending === "VICTORY" && g.victoryType ? Z.VICTORY_TYPES[g.victoryType] : null;
     const bigWord = g.ending === "VICTORY" ? "YOU MADE IT" : (END_TITLE[g.ending] || c.short || "Run over").toUpperCase();
     const h = el("h2", "verdict big-verdict", esc(bigWord)); h.style.color = END_COL[g.ending]; card.appendChild(h);
-    const why1 = vt ? `You survived ${esc(vt.replace(/^Survived /, "").replace(/^./, (m) => m.toLowerCase()))}. ${esc(c.lines[0] || "")}` : esc(c.short && !c.short.toUpperCase().startsWith(bigWord) ? `${c.short}. ${c.lines[0] || ""}` : (c.lines[0] || ""));
+    const why1 = vt ? `You survived ${esc(vt.replace(/^Survived /, "").replace(/^./, (m) => m.toLowerCase()))}. ${c.lines[0] || ""}` : (c.short && !c.short.toUpperCase().startsWith(bigWord) ? `${esc(c.short)}. ${c.lines[0] || ""}` : (c.lines[0] || ""));   // v15: lines are already HTML
     card.appendChild(el("p", "text why1", why1));
     // the score: one big number that counts up fast, with a compact line of where it came from
     const bd = breakdown(g), parts = bd.parts.filter(([, v]) => v);

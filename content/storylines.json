@@ -20637,13 +20637,13 @@
    "short_last_day": true,
    "town_fuel_mult": 1.4,
    "town_fuel_mid": 0.75,
-   "damage_mult": 1.5,
+   "damage_mult": 1.0,
    "risky_inj_mult": 1.7,
    "rescue_below": 8.0,
-   "town_food_min": 2.0,
-   "town_food_max": 6.0,
-   "town_water_min": 2.0,
-   "town_water_max": 6.0
+   "town_food_min": 1.0,
+   "town_food_max": 3.0,
+   "town_water_min": 1.0,
+   "town_water_max": 3.0
   },
   "rescue": {
    "food": [
@@ -36312,13 +36312,13 @@
    "short_last_day": true,
    "town_fuel_mult": 1.4,
    "town_fuel_mid": 0.75,
-   "damage_mult": 1.5,
+   "damage_mult": 1.0,
    "risky_inj_mult": 1.7,
    "rescue_below": 8.0,
-   "town_food_min": 2.0,
-   "town_food_max": 6.0,
-   "town_water_min": 2.0,
-   "town_water_max": 6.0
+   "town_food_min": 1.0,
+   "town_food_max": 3.0,
+   "town_water_min": 1.0,
+   "town_water_max": 3.0
   },
   "rescue": {
    "food": [

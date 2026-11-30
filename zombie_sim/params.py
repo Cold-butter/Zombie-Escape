@@ -59,8 +59,8 @@ PARAMS = {
     # ---------------- Survival resources (existing game rules) ----------------
     "start_health": 100.0, "start_food": 60.0, "start_water": 60.0,
     "max_health": 100.0, "max_food": 100.0, "max_water": 100.0,
-    "food_drain_per_12h": 8.0,   # existing rule: -8 food per scenario (= per 12 hours)
-    "water_drain_per_12h": 10.0, # existing rule: -10 water per scenario
+    "food_drain_per_12h": 13.0,  # v15 balance (was 8): careful players should win about 3 runs in 4, not almost every run
+    "water_drain_per_12h": 16.0, # v15 balance (was 10)
     "starving_damage_per_12h": 8.0,
     "dehydrated_damage_per_12h": 12.0,
 
