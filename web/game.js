@@ -989,6 +989,7 @@
     if (g.hard) { g.food *= 0.9; g.water *= 0.9; g.fuel *= 0.9; }
     g.mission = null; const main = g.city.scenarios; g.sceneIndex = 0;
     g.banGames = ["Backpack Packing", "Pick the Lock"];   // both can put a medkit in your pack, which would spoil the cliffhanger
+    g.noMeds = true;   // v15: and no scene choice can hand you a medkit or medicine either
     await g.arriveAtStop(UI, g.places[0].a, true); if (stale(g) || g.ending) return;   // scene 1: the start city's stop scene
     await g.ask(UI, main[0], "main"); if (stale(g) || g.ending) return;               // scene 2 (and the day's mini game)
     await g.travelTo(UI, 1); if (stale(g) || g.ending) return;
@@ -1267,7 +1268,6 @@
     mission: "Tip: a side mission is optional. Deliver it to the safe zone for bonus points.",
     rescue: "Tip: you're almost out. Emergency scenes like this one give you a way to restock.",
     wound: "Tip: a scratch must be treated within 3 turns, or the infection takes hold.",
-    details: "Tip: tap Details (bottom left) for your items and more about your trip.",
     minigame: "You get two chances to win for every minigame." };
   function firstTip() {   // v14.2: only the time limit for the difficulty this player picked
     const lim = relaxed ? "There's no timer in Relaxed mode, so take your time on each decision." : `You have ${timerFor(current)} seconds to make each decision.`;
@@ -1331,8 +1331,9 @@
       const sumOf = (sgn) => parts.filter(([, v]) => sgn * v > 0).reduce((a, [, v]) => a + v, 0);
       const lost = sumOf(-1), got = sumOf(1), big = (v) => (k === "fuel" ? Math.abs(v) >= 0.1 : k === "health" ? Math.abs(v) >= 0.5 : Math.abs(toDays(g, k, v)) >= 0.05);
       // v14.4: when something used a stat and something else gave it back, show both amounts, not just the net (a full drive refilled in town used to read "no change")
-      const txt = gains.length && losses.length && big(lost) && big(got)
-        ? `<b>${names[k]}</b> <b class="neg">${amt(k, lost)}</b> from ${esc(list(losses))}, then <b class="pos">${amt(k, got)}</b> from ${esc(list(gains))} <span class="hint">(${small ? "back where you started" : `net ${amt(k, net)}`})</span>`
+      // v15: one combined number per stat; what used it and what gave it back follow in words
+      const why = gains.length && losses.length && big(lost) && big(got) ? `${list(losses)}, with ${list(gains)}` : null;
+      const txt = why ? (small ? `<b>${names[k]}</b> no change <span class="hint">(${esc(why)} evened out)</span>` : `<b>${names[k]}</b> <b class="${net > 0 ? "pos" : "neg"}">${amt(k, net)}</b> after ${esc(why)}`)
         : small ? `<b>${names[k]}</b> no change`
         : net > 0 ? `<b>${names[k]}</b> <b class="pos">${amt(k, net)}</b> from ${esc(list(gains))}`
         : `<b>${names[k]}</b> <b class="neg">${amt(k, net)}</b> from ${esc(list(losses))}`;
@@ -1447,6 +1448,10 @@
     t = t.replace(/\byou are now\b/g, "you're now").replace(/\bYou are\b/g, "You're");
     return t;
   }
+  // v15: a message that is only numbers ("-6 food, +6.0 gal fuel", "First-aid kit: +10 health.") belongs in What changed, not in the story
+  const STAT = String.raw`[+−-]\s?\d+(?:\.\d+)?\s?(?:days? of )?(?:food|water|gal(?:lons)?(?: of)?(?: fuel)?|health)\b`;
+  const STAT_RE = new RegExp(`^(?:[A-Z][\\w -]{0,24}:\\s*)?${STAT}[^a-z]*(?:(?:,| and | ·)\\s*${STAT}[^a-z]*)*$`, "i");
+  const statOnly = (m) => STAT_RE.test(String(m.text || "").trim());
   function outcomeBlock(it) {
     const { o, r, s } = it, box = el("div", "sec"), g = current;
     box.appendChild(el("div", "tag", esc(s.__where || s.title)));
@@ -1456,12 +1461,11 @@
     if (((r.attrs || {}).hours || 0) >= 1.5 && (g.__timeTips = (g.__timeTips || 0) + 1) <= 2) box.appendChild(el("div", "why tipline", "Tip: keep an eye on when the gates seal (top left) when a choice takes hours."));
     const inf = r.msgs.filter((m) => m.infection); inf.forEach((m) => box.appendChild(el("div", "alert", `<b>You've been scratched.</b> Treat it within 3 turns, or the infection takes hold. Medicine, a pharmacy or clinic, or the safe-zone screening can treat it.`)));
     const hurts = r.msgs.filter(isHurt), dH = it.healthAfter - r.before.health;
-    const reasons = hurts.map((m) => `<b>−${Math.round(Math.abs(m.health))} health.</b> ${esc(injuryLine(m, o, r, s))}`);
+    const reasons = hurts.filter((m) => /^injury/.test(String(m.source || ""))).map((m) => esc(injuryLine(m, o, r, s)));   // v15: the story of the injury only; the numbers are in What changed
     if (o._timedOut) box.appendChild(el("div", "why neg", "<b>Too slow!</b> Time ran out, so a choice was made for you."));
-    if (dH < -0.05) box.appendChild(el("div", "why neg", reasons.join("<br>")));
-    else if (dH > 0.05) box.appendChild(el("div", "why pos", `+${Math.round(dH)} health`));
-    const rest = r.msgs.filter((m) => !isHurt(m) && !m.infection && !/bonus points/.test(m.text || "") && !/^[+−-]\s?\d+(\.\d+)?\s?(food|water|gal(lons)?( of fuel)?|health)\b[^a-z]*((,| and | ·)\s*[+−-]?\s?\d+(\.\d+)?\s?(food|water|gal(lons)?( of fuel)?|health)\b[^a-z]*)*$/i.test(String(m.text || "").trim())); if (rest.length) box.appendChild(msgList(rest));
-    if (r._after) {   // v13: exactly what this choice did to your supplies (the tiles above also include driving and time passing)
+    if (dH < -0.05 && reasons.length) box.appendChild(el("div", "why neg", reasons.join("<br>")));
+    const rest = r.msgs.filter((m) => !isHurt(m) && !m.infection && !/bonus points/.test(m.text || "") && !statOnly(m)); if (rest.length) box.appendChild(msgList(rest));
+    if (false && r._after) {   // v15: off; What changed at the bottom has the numbers   // v13: exactly what this choice did to your supplies (the tiles above also include driving and time passing)
       const d = [["Food", r._after.food - r.before.food, o.food, g.p.max_food], ["Water", r._after.water - r.before.water, o.water, g.p.max_water], ["Fuel", r._after.fuel - r.before.fuel, null, null]].filter(([, v]) => Math.abs(v) >= 0.5);
       const parts = d.map(([k, v, nom, cap]) => { const n = k === "Fuel" ? `${U(uV, Math.abs(v))} of fuel` : `${fmtD(toDays(g, k.toLowerCase(), v)).replace(/^/, "about ")} of ${k.toLowerCase()}`;
         const why = nom > 0 && v > 0 && v < nom * 0.85 ? ((k === "Food" ? r._after.food : r._after.water) >= cap - 0.5 ? " (you were already nearly full)" : " (less than usual: supplies are scarce here now)") : "";
@@ -1553,10 +1557,11 @@
       lastMini = null;
     }
     const inf = it.msgs.filter((m) => m.infection); inf.forEach((m) => box.appendChild(el("div", "alert", `<b>You've been infected.</b> ${T(m.text)}`)));
-    const rest = it.msgs.filter((m) => !isHurt(m) && !m.infection && !m.wreck); if (rest.length) box.appendChild(msgList(rest));
-    const hurts = it.msgs.filter(isHurt); if (hurts.length) box.appendChild(el("div", "why neg", hurts.map((m) => m.source === "road accident"
-      ? `<b>On the road${m.to ? " to " + esc(m.to) : ""}:</b> ${esc(m.why)}. <b>−${Math.round(Math.abs(m.health))} health.</b>${m.cause ? ` Your choice to “${esc(m.cause)}” made a crash more likely.` : ""}`
-      : `<b>−${Math.round(Math.abs(m.health))} health.</b> ${T(String(m.why).replace(/^./, (c) => c.toUpperCase()))}.`).join("<br>")));
+    const rest = it.msgs.filter((m) => !isHurt(m) && !m.infection && !m.wreck && !statOnly(m)); if (rest.length) box.appendChild(msgList(rest));
+    const hurts = it.msgs.filter((m) => isHurt(m) && (m.source === "road accident" || /^injury/.test(String(m.source || ""))));   // v15: numbers live in What changed
+    if (hurts.length) box.appendChild(el("div", "why neg", hurts.map((m) => m.source === "road accident"
+      ? `<b>On the road${m.to ? " to " + esc(m.to) : ""}:</b> ${esc(m.why)}.${m.cause ? ` Your choice to “${esc(m.cause)}” made a crash more likely.` : ""}`
+      : `${T(String(m.why).replace(/^./, (c) => c.toUpperCase()))}.`).join("<br>")));
     const wr = it.msgs.filter((m) => m.wreck); if (wr.length) box.appendChild(msgList(wr));   // v10: the wreck comes after the crash that caused it
     return box;
   }
@@ -1570,6 +1575,7 @@
     if (!queue.length) { snap = snapshot(g); return; }
     hud(g);
     let items = mergeTravel(queue.splice(0));
+    items = items.filter((it) => it.kind === "outcome").concat(items.filter((it) => it.kind !== "outcome"));   // v15: "You chose" first, then On the road and the rest
     // v13: arrival news goes to the BREAKING banner at the top; the side mission lives in its own bubble
     const news = []; items.forEach((it) => { if (it.kind === "msg" && /^Arriving/.test(it.title)) { news.push(...it.msgs.filter((m) => m.kind === "news")); it.msgs = it.msgs.filter((m) => m.kind !== "news"); } });
     items = items.filter((it) => !(it.kind === "msg" && (it.title === "Side mission available" || (/^Arriving/.test(it.title) && !it.msgs.length))));
@@ -1620,7 +1626,7 @@
         hud(g);
         const card = el("div", "card scene" + (kind === "mission" ? " mission-card" : ""));   // v14: the side mission offer wears the bubble's purple
         card.appendChild(el("div", "tag", esc(kind === "main" ? `Day ${g.day()} · ${partOfDay(g)}` : kind === "local" ? `Day ${g.day()} · ${s.stop}` : KIND[kind] || kind)));   // v14.3: the day always comes from the live clock, same as the sidebar
-        const tp = tip(trace && trace.choices.length === 0 ? "first" : { route: "route", mission: "mission", rescue: "rescue", wound: "wound" }[kind] || (g.day() === 2 ? "details" : "")) ; if (tp) card.appendChild(tp);
+        const tp = tip(trace && trace.choices.length === 0 ? "first" : { route: "route", mission: "mission", rescue: "rescue", wound: "wound" }[kind] || "") ;   // v15: the Details tip is gone with the Details button if (tp) card.appendChild(tp);
         s.__where = PLACE_KINDS.includes(kind) ? placeTitle(g) : null;
         card.appendChild(el("h2", "", s.__where ? esc(s.__where) : T(s.title)));
         if (s.because) card.appendChild(el("div", "because", T(s.because)));
@@ -2175,7 +2181,7 @@
     const ymax2 = Math.max(0.1, Math.ceil(Math.max(...ser.flatMap((x) => x.pts.map((q) => q[1]))) * 10) / 10);
     P.outbreak.appendChild(el("div", "sec", `<h3 style="font-size:20px">The outbreak model on your route</h3><p class="hint">Share of each county that is infectious, Day 1 to the deadline (SEIR model).${g.mode === 5 ? " In 5-day mode it spreads 15% faster." : ""}</p>${lineChart(ser, { xmin: t0, xmax: t1, ymax: ymax2, h: 280, yfmt: (v) => Math.round(v * 100) + "%", xticks: Array.from({ length: lastDay }, (_, i) => [t0 + i + 0.33, "Day " + (i + 1)]), label: "Infectious share by stop" })}${legend(ser)}`));
     const r0 = (B.reference && B.reference.r0) || [];
-    P.outbreak.appendChild(el("div", "sec", `<h3 style="font-size:20px">How contagious? Your route vs real diseases</h3><div class="scroll"><table><tr><th>Where / what</th><th class="num">R0</th><th>Source</th></tr>${g.stops.map((st, i) => `<tr><td>${i === g.stops.length - 1 ? "Safe zone" : "Stop " + (i + 1)}: ${esc(g.counties[st.geoid].name)}</td><td class="num">${g.traj[i].r0(t0).toFixed(1)}</td><td class="hint">fictional zombie</td></tr>`).join("")}${r0.map((x) => `<tr><td>${esc(x.disease)}</td><td class="num">${esc(x.r0_central || x.r0_low + "–" + x.r0_high)}</td><td class="hint">${esc(x.source)}</td></tr>`).join("")}</table></div>`));
+    if (dev) P.outbreak.appendChild(el("div", "sec", `<h3 style="font-size:20px">How contagious? Your route vs real diseases</h3><div class="scroll"><table><tr><th>Where / what</th><th class="num">R0</th><th>Source</th></tr>${g.stops.map((st, i) => `<tr><td>${i === g.stops.length - 1 ? "Safe zone" : "Stop " + (i + 1)}: ${esc(g.counties[st.geoid].name)}</td><td class="num">${g.traj[i].r0(t0).toFixed(1)}</td><td class="hint">fictional zombie</td></tr>`).join("")}${r0.map((x) => `<tr><td>${esc(x.disease)}</td><td class="num">${esc(x.r0_central || x.r0_low + "–" + x.r0_high)}</td><td class="hint">${esc(x.source)}</td></tr>`).join("")}</table></div>`));
     // Compare
     const cmp = el("div", "sec cmp", `<h3 style="font-size:20px">Compared with other players on this route</h3><p class="hint">Loading…</p>`); P.compare.appendChild(cmp);
     const att = el("div", "sec", `<h3 style="font-size:20px">All attempts on this route</h3><p class="hint">Loading…</p>`); P.compare.appendChild(att);

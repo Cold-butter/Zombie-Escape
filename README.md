@@ -56,6 +56,6 @@ Opening `web/index.html` directly in a browser also works.
 ```bash
 pip install -r requirements.txt
 python tools/build_web.py         # rebuild web/data.js from content/
-python -m pytest -q tests         # 128 tests, including Python vs. JavaScript parity
+python -m pytest -q tests         # 132 tests, including Python vs. JavaScript parity
 python tools/monte_carlo_report.py --runs 1000
 ```

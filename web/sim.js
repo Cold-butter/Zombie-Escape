@@ -424,6 +424,20 @@
       if (cond === "low_health") return this.health < p.low_health;
       return false;
     }
+    // v15: in the player demo, a choice that would give a medkit or medicine gives none, so the cliffhanger holds
+    noMedOption(o, scene) {
+      const a = o.attrs || {}, x = o.x || {}, MED = (f) => this.B.cure_flags.includes(f) || /^MED/.test(f);
+      const items = x.items || [], flags = optionFlags(o);
+      const gives = a.medicine || o.medicine_chance || /"items":\[[^\]]*"(medkit|medicine)"/.test(JSON.stringify(x)) || flags.some(MED);
+      if (!gives) return o;
+      const n = Object.assign({}, o, { attrs: Object.assign({}, a, { medicine: false }), medicine_chance: 0,
+        sets_flag: o.sets_flag && MED(o.sets_flag) ? null : o.sets_flag, sets_flags: (o.sets_flags || []).filter((f) => !MED(f)) });
+      if (o.x) n.x = Object.assign({}, x, { items: items.filter((i) => i !== "medkit" && i !== "medicine") });
+      const usesOwn = /\b(your|the) first-aid kit\b|\bpills? in your\b/i.test(o.text || "") && !/\b(take|grab|find|check|search|raid)\b/i.test(o.text || "");
+      const isCallback = (this.city.callbacks || []).some((c) => c.id === (scene && scene.id));
+      if (!usesOwn && !isCallback) { n.note = "Someone got here first. The medical supplies are already gone."; n.heal = 0; }
+      return n;
+    }
     visibleOptions(scene) {
       const out = [];
       for (const o of scene.options) {
@@ -437,6 +451,7 @@
           out.push(alt);
         } else out.push(o);
       }
+      if (this.noMeds) return out.map((o) => this.noMedOption(o, scene));   // v15: the player demo never hands out a medkit
       return this.R ? this.v6Options(scene, out) : out;
     }
     v6Options(scene, out) {
@@ -604,7 +619,8 @@
     }
     addItem(it) {
       const R = this.R;
-      if (it === "random") { const pool = ["coat", "medkit", "map", "fuelcan"]; it = pool[Math.floor(this.rng.get("story_item").random() * pool.length)]; }
+      if (it === "random") { const pool = this.noMeds ? ["coat", "map", "fuelcan"] : ["coat", "medkit", "map", "fuelcan"]; it = pool[Math.floor(this.rng.get("story_item").random() * pool.length)]; }
+      if (this.noMeds && (it === "medkit" || it === "medicine")) return;   // v15: the player demo never hands out medicine (random outcomes included)
       if (it === "-1") { if (this.items.length) { const lost = this.items.pop(); this.msgs.push({ kind: "bad", text: `You lost your ${lost}.` }); } return; }
       if (it === "medkit") {   // v9: a first-aid kit also holds medicine for one scratch
         this.change("medkit", R.medkit_heal);
