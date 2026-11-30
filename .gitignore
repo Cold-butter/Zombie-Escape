@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+data_cache/
+*.pdf
+.DS_Store
+# local secrets
+.env
+# test screenshots and generated bundles
+reports/screenshots/
+tests/screens/
+zombie_escape_all_code.txt
+web/zombie_escape_full_game.html

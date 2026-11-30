@@ -1,0 +1,457 @@
+{
+ "_note": "Approximate town coordinates (general reference, rounded to 0.01 degrees), used only to bend the map line through the town each between-stops scene names. They do not change miles, time, danger, weather or any model input. County names are the county each town sits in (general reference), shown as the scene heading.",
+ "waypoints": {
+  "7": {
+   "NYC": {
+    "0": {
+     "name": "Fort Lee, NJ",
+     "lat": 40.85,
+     "lon": -73.97,
+     "county": "Bergen County, New Jersey"
+    },
+    "1": {
+     "name": "Snow Shoe, PA",
+     "lat": 41.03,
+     "lon": -77.95,
+     "county": "Centre County, Pennsylvania"
+    },
+    "2": {
+     "name": "Toledo, OH",
+     "lat": 41.65,
+     "lon": -83.54,
+     "county": "Lucas County, Ohio"
+    },
+    "3": {
+     "name": "Illinois River (LaSalle\u2013Peru), IL",
+     "lat": 41.33,
+     "lon": -89.1,
+     "county": "LaSalle County, Illinois"
+    },
+    "4": {
+     "name": "Des Moines area, IA",
+     "lat": 41.6,
+     "lon": -93.6,
+     "county": "Polk County, Iowa"
+    },
+    "5": {
+     "name": "Cheyenne, WY",
+     "lat": 41.14,
+     "lon": -104.82,
+     "county": "Laramie County, Wyoming"
+    }
+   },
+   "BOS": {
+    "0": {
+     "name": "Worcester, MA",
+     "lat": 42.26,
+     "lon": -71.8,
+     "county": "Worcester County, Massachusetts"
+    },
+    "1": {
+     "name": "Newburgh\u2013Beacon Bridge, NY",
+     "lat": 41.52,
+     "lon": -73.99,
+     "county": "Orange County, New York"
+    },
+    "2": {
+     "name": "Luray, VA",
+     "lat": 38.66,
+     "lon": -78.48,
+     "county": "Page County, Virginia"
+    },
+    "3": {
+     "name": "Nashville, TN",
+     "lat": 36.16,
+     "lon": -86.78,
+     "county": "Davidson County, Tennessee"
+    },
+    "4": {
+     "name": "Little Rock, AR",
+     "lat": 34.75,
+     "lon": -92.29,
+     "county": "Pulaski County, Arkansas"
+    },
+    "5": {
+     "name": "Amarillo, TX",
+     "lat": 35.22,
+     "lon": -101.83,
+     "county": "Potter County, Texas"
+    }
+   },
+   "PIT": {
+    "0": {
+     "name": "Holmes County, OH",
+     "lat": 40.56,
+     "lon": -81.92,
+     "county": "Holmes County, Ohio"
+    },
+    "1": {
+     "name": "Effingham, IL",
+     "lat": 39.12,
+     "lon": -88.54,
+     "county": "Effingham County, Illinois"
+    },
+    "2": {
+     "name": "Kansas City, MO",
+     "lat": 39.1,
+     "lon": -94.58,
+     "county": "Jackson County, Missouri"
+    },
+    "3": {
+     "name": "Denver, CO",
+     "lat": 39.74,
+     "lon": -104.99,
+     "county": "Denver County, Colorado"
+    },
+    "4": {
+     "name": "Glenwood Springs, CO",
+     "lat": 39.55,
+     "lon": -107.32,
+     "county": "Garfield County, Colorado"
+    },
+    "5": {
+     "name": "Green River, UT",
+     "lat": 38.99,
+     "lon": -110.16,
+     "county": "Emery County, Utah"
+    }
+   },
+   "SLC": {
+    "0": {
+     "name": "Parleys Canyon, UT",
+     "lat": 40.73,
+     "lon": -111.75,
+     "county": "Salt Lake County, Utah"
+    },
+    "1": {
+     "name": "Laramie, WY",
+     "lat": 41.31,
+     "lon": -105.59,
+     "county": "Albany County, Wyoming"
+    },
+    "2": {
+     "name": "Kearney, NE",
+     "lat": 40.7,
+     "lon": -99.08,
+     "county": "Buffalo County, Nebraska"
+    },
+    "3": {
+     "name": "Mississippi River bridge, IL",
+     "lat": 41.52,
+     "lon": -90.52,
+     "county": "Rock Island County, Illinois"
+    },
+    "4": {
+     "name": "Cleveland, OH",
+     "lat": 41.5,
+     "lon": -81.69,
+     "county": "Cuyahoga County, Ohio"
+    },
+    "5": {
+     "name": "North Jersey suburbs",
+     "lat": 40.86,
+     "lon": -74.2,
+     "county": "Passaic County, New Jersey"
+    }
+   },
+   "JAC": {
+    "0": {
+     "name": "National Elk Refuge, WY",
+     "lat": 43.5,
+     "lon": -110.73,
+     "county": "Teton County, Wyoming"
+    },
+    "1": {
+     "name": "Rock Springs, WY",
+     "lat": 41.59,
+     "lon": -109.2,
+     "county": "Sweetwater County, Wyoming"
+    },
+    "2": {
+     "name": "Omaha, NE",
+     "lat": 41.26,
+     "lon": -95.94,
+     "county": "Douglas County, Nebraska"
+    },
+    "3": {
+     "name": "Chicago lakefront, IL",
+     "lat": 41.89,
+     "lon": -87.61,
+     "county": "Cook County, Illinois"
+    },
+    "4": {
+     "name": "Cleveland, OH",
+     "lat": 41.51,
+     "lon": -81.7,
+     "county": "Cuyahoga County, Ohio"
+    },
+    "5": {
+     "name": "Orchard Park (Buffalo), NY",
+     "lat": 42.77,
+     "lon": -78.79,
+     "county": "Erie County, New York"
+    }
+   },
+   "SEA": {
+    "0": {
+     "name": "Snoqualmie Pass, WA",
+     "lat": 47.42,
+     "lon": -121.41,
+     "county": "Kittitas County, Washington"
+    },
+    "1": {
+     "name": "Butte, MT",
+     "lat": 46.0,
+     "lon": -112.53,
+     "county": "Silver Bow County, Montana"
+    },
+    "2": {
+     "name": "Billings, MT",
+     "lat": 45.78,
+     "lon": -108.5,
+     "county": "Yellowstone County, Montana"
+    },
+    "3": {
+     "name": "Wall, SD",
+     "lat": 43.99,
+     "lon": -102.24,
+     "county": "Pennington County, South Dakota"
+    },
+    "4": {
+     "name": "Wisconsin Dells, WI",
+     "lat": 43.63,
+     "lon": -89.77,
+     "county": "Columbia County, Wisconsin"
+    },
+    "5": {
+     "name": "Indianapolis, IN",
+     "lat": 39.76,
+     "lon": -86.16,
+     "county": "Marion County, Indiana"
+    }
+   },
+   "AUS": {
+    "0": {
+     "name": "Dallas, TX",
+     "lat": 32.78,
+     "lon": -96.8,
+     "county": "Dallas County, Texas"
+    },
+    "1": {
+     "name": "Memphis, TN",
+     "lat": 35.15,
+     "lon": -90.05,
+     "county": "Shelby County, Tennessee"
+    },
+    "2": {
+     "name": "Gatlinburg (Smokies), TN",
+     "lat": 35.71,
+     "lon": -83.51,
+     "county": "Sevier County, Tennessee"
+    },
+    "3": {
+     "name": "Winchester, VA",
+     "lat": 39.19,
+     "lon": -78.16,
+     "county": "Frederick County, Virginia"
+    },
+    "4": {
+     "name": "Pocono Mountains, PA",
+     "lat": 41.05,
+     "lon": -75.3,
+     "county": "Monroe County, Pennsylvania"
+    },
+    "5": {
+     "name": "Portsmouth, NH",
+     "lat": 43.07,
+     "lon": -70.76,
+     "county": "Rockingham County, New Hampshire"
+    }
+   }
+  },
+  "5": {
+   "NYC": {
+    "0": {
+     "name": "Delaware Water Gap",
+     "lat": 40.97,
+     "lon": -75.14,
+     "county": "Monroe County, Pennsylvania"
+    },
+    "1": {
+     "name": "Gary, IN",
+     "lat": 41.59,
+     "lon": -87.35,
+     "county": "Lake County, Indiana"
+    },
+    "2": {
+     "name": "Lincoln, NE",
+     "lat": 40.81,
+     "lon": -96.7,
+     "county": "Lancaster County, Nebraska"
+    },
+    "3": {
+     "name": "Sherman Summit, WY",
+     "lat": 41.13,
+     "lon": -105.4,
+     "county": "Albany County, Wyoming"
+    }
+   },
+   "BOS": {
+    "0": {
+     "name": "Hartford, CT",
+     "lat": 41.76,
+     "lon": -72.67,
+     "county": "Hartford County, Connecticut"
+    },
+    "1": {
+     "name": "Bristol, TN",
+     "lat": 36.52,
+     "lon": -82.26,
+     "county": "Sullivan County, Tennessee"
+    },
+    "2": {
+     "name": "Jackson, TN",
+     "lat": 35.61,
+     "lon": -88.81,
+     "county": "Madison County, Tennessee"
+    },
+    "3": {
+     "name": "Oklahoma City, OK",
+     "lat": 35.47,
+     "lon": -97.52,
+     "county": "Oklahoma County, Oklahoma"
+    }
+   },
+   "PIT": {
+    "0": {
+     "name": "Columbus, OH",
+     "lat": 39.96,
+     "lon": -83.0,
+     "county": "Franklin County, Ohio"
+    },
+    "1": {
+     "name": "Salina, KS",
+     "lat": 38.84,
+     "lon": -97.61,
+     "county": "Saline County, Kansas"
+    },
+    "2": {
+     "name": "Denver, CO",
+     "lat": 39.74,
+     "lon": -104.99,
+     "county": "Denver County, Colorado"
+    },
+    "3": {
+     "name": "Glenwood Canyon, CO",
+     "lat": 39.57,
+     "lon": -107.22,
+     "county": "Garfield County, Colorado"
+    }
+   },
+   "SLC": {
+    "0": {
+     "name": "Evanston, WY",
+     "lat": 41.27,
+     "lon": -110.96,
+     "county": "Uinta County, Wyoming"
+    },
+    "1": {
+     "name": "Cheyenne\u2013Sidney, I-80",
+     "lat": 41.14,
+     "lon": -103.5,
+     "county": "Kimball County, Nebraska"
+    },
+    "2": {
+     "name": "Des Moines, IA",
+     "lat": 41.59,
+     "lon": -93.62,
+     "county": "Polk County, Iowa"
+    },
+    "3": {
+     "name": "Northern Indiana toll road",
+     "lat": 41.68,
+     "lon": -86.25,
+     "county": "St. Joseph County, Indiana"
+    }
+   },
+   "JAC": {
+    "0": {
+     "name": "Hoback Canyon, WY",
+     "lat": 43.28,
+     "lon": -110.55,
+     "county": "Sublette County, Wyoming"
+    },
+    "1": {
+     "name": "North Platte, NE",
+     "lat": 41.12,
+     "lon": -100.77,
+     "county": "Lincoln County, Nebraska"
+    },
+    "2": {
+     "name": "Walcott, IA",
+     "lat": 41.58,
+     "lon": -90.77,
+     "county": "Scott County, Iowa"
+    },
+    "3": {
+     "name": "Erie, PA",
+     "lat": 42.13,
+     "lon": -80.09,
+     "county": "Erie County, Pennsylvania"
+    }
+   },
+   "SEA": {
+    "0": {
+     "name": "Lookout Pass, ID/MT",
+     "lat": 47.46,
+     "lon": -115.7,
+     "county": "Shoshone County, Idaho"
+    },
+    "1": {
+     "name": "Little Bighorn, MT",
+     "lat": 45.57,
+     "lon": -107.43,
+     "county": "Big Horn County, Montana"
+    },
+    "2": {
+     "name": "Sioux Falls, SD",
+     "lat": 43.55,
+     "lon": -96.73,
+     "county": "Minnehaha County, South Dakota"
+    },
+    "3": {
+     "name": "Gary, IN",
+     "lat": 41.59,
+     "lon": -87.35,
+     "county": "Lake County, Indiana"
+    }
+   },
+   "AUS": {
+    "0": {
+     "name": "Texarkana, TX/AR",
+     "lat": 33.43,
+     "lon": -94.05,
+     "county": "Bowie County, Texas"
+    },
+    "1": {
+     "name": "Jackson, TN",
+     "lat": 35.61,
+     "lon": -88.81,
+     "county": "Madison County, Tennessee"
+    },
+    "2": {
+     "name": "Knoxville, TN",
+     "lat": 35.96,
+     "lon": -83.92,
+     "county": "Knox County, Tennessee"
+    },
+    "3": {
+     "name": "Tappan Zee Bridge, NY",
+     "lat": 41.07,
+     "lon": -73.88,
+     "county": "Westchester County, New York"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "start": "outback",
+ "note": "Fuel economy is the EPA combined rating (fueleconomy.gov). Tank sizes are manufacturer specifications. Vehicles without EPA ratings (tow truck, Humvee) use labeled game assumptions.",
+ "profiles": {
+  "outback": {
+   "label": "2018 Subaru Outback",
+   "mpg": 28,
+   "tank": 18.5,
+   "awd": true,
+   "source": "EPA: 2018 Subaru Outback AWD 2.5 L, 28 mpg combined (fueleconomy.gov/feg/noframes/38856.shtml). Tank: Subaru 2018 Outback specs, 18.5 gal.",
+   "short": "Outback"
+  },
+  "car": {
+   "label": "2018 Toyota Camry",
+   "mpg": 32,
+   "tank": 16.0,
+   "awd": false,
+   "source": "EPA: 2018 Toyota Camry LE/SE 2.5 L, 32 mpg combined (fueleconomy.gov). Tank: Edmunds 2018 Camry specs, 16.0 gal.",
+   "short": "Camry"
+  },
+  "suv": {
+   "label": "2024 Toyota RAV4",
+   "mpg": 29,
+   "tank": 14.5,
+   "awd": true,
+   "source": "EPA: 2024 Toyota RAV4 AWD 2.5 L, 29 mpg combined (fueleconomy.gov). Tank: Toyota/KBB 2024 RAV4 specs, 14.5 gal.",
+   "short": "RAV4"
+  },
+  "truck": {
+   "label": "2018 Ford F-150",
+   "mpg": 20,
+   "tank": 23.0,
+   "awd": true,
+   "source": "EPA: 2018 Ford F-150 2.7 L 4WD, 20 mpg combined (fueleconomy.gov/feg/noframes/39256.shtml). Tank: Ford 2018 F-150 specs, 23.0 gal standard.",
+   "short": "F-150"
+  },
+  "tow": {
+   "label": "Tow truck",
+   "mpg": 12,
+   "tank": 40.0,
+   "awd": false,
+   "source": "Game assumption: a medium-duty tow truck (heavy trucks are not EPA rated); 12 mpg and a 40-gallon tank are assumed, not measured.",
+   "short": "Tow truck"
+  },
+  "humvee": {
+   "label": "Humvee",
+   "mpg": 12,
+   "tank": 25.0,
+   "awd": true,
+   "source": "Game assumption: military vehicles are not EPA rated; 12 mpg and a 25-gallon tank are assumed, not measured.",
+   "short": "Humvee"
+  }
+ },
+ "options": {
+  "NYC-02M:B": "tow",
+  "NYC-02M:C": "car",
+  "BOS-02N:D": "humvee",
+  "PIT-01M:C": "car",
+  "PIT-02M:A": "truck",
+  "AUS-06M:D": "car",
+  "BOS5-03M:D": "truck",
+  "FB-CAR:A": "truck",
+  "FB-CAR:C": "suv",
+  "FB-STUCK:A": "car",
+  "NYC-L2:B": "suv",
+  "PIT-L4:B": "car"
+ },
+ "hotwire": "car",
+ "rules": {
+  "road_risk_per_hour": 0.006,
+  "snow_crash_slope": 0.03,
+  "awd_crash_mult": 0.75,
+  "wreck_chance": 0.3,
+  "risky_drive_crash": 2.0
+ }
+}

@@ -1,0 +1,1189 @@
+{
+"AUS-01M": {
+"A": "RISKY",
+"B": "BEST",
+"C": "OKAY",
+"D": "RISKY"
+},
+"AUS-01N": {
+"A": "RISKY",
+"B": "OKAY",
+"C": "BEST",
+"D": "RISKY",
+"R": "OKAY"
+},
+"AUS-02M": {
+"A": "RISKY",
+"B": "BEST",
+"C": "OKAY",
+"D": "RISKY"
+},
+"AUS-03M": {
+"A": "RISKY",
+"B": "BEST",
+"C": "RISKY",
+"D": "RISKY"
+},
+"AUS-04M": {
+"A": "RISKY",
+"B": "RISKY",
+"C": "BEST",
+"D": "RISKY"
+},
+"AUS-05M": {
+"A": "RISKY",
+"B": "RISKY",
+"C": "BEST",
+"D": "OKAY"
+},
+"AUS-06M": {
+"A": "RISKY",
+"B": "OKAY",
+"C": "RISKY",
+"D": "BEST"
+},
+"AUS-07N": {
+"A": "OKAY",
+"B": "OKAY",
+"C": "RISKY",
+"D": "BEST",
+"E": "BEST"
+},
+"AUS-G": {
+"A": "OKAY",
+"B": "OKAY",
+"C": "BEST",
+"D": "RISKY"
+},
+"AUS-L1": {
+"A": "BEST",
+"B": "OKAY",
+"C": "RISKY",
+"D": "OKAY"
+},
+"AUS-L1b": {
+"A": "BEST",
+"B": "OKAY",
+"C": "OKAY",
+"D": "OKAY"
+},
+"AUS-L2b": {
+"A": "BEST",
+"B": "OKAY",
+"C": "OKAY",
+"D": "OKAY"
+},
+"AUS-L3": {
+"A": "WORST",
+"B": "RISKY",
+"C": "BEST",
+"D": "WORST"
+},
+"AUS-L3b": {
+"A": "RISKY",
+"B": "OKAY",
+"C": "BEST",
+"D": "OKAY"
+},
+"AUS-L4": {
+"A": "OKAY",
+"B": "RISKY",
+"C": "OKAY",
+"D": "WORST"
+},
+"AUS-L4b": {
+"A": "OKAY",
+"B": "BEST",
+"C": "OKAY",
+"D": "OKAY"
+},
+"AUS-L5": {
+"A": "OKAY",
+"B": "OKAY",
+"C": "BEST",
+"D": "RISKY"
+},
+"AUS-L5b": {
+"A": "OKAY",
+"B": "BEST",
+"C": "OKAY",
+"D": "OKAY"
+},
+"AUS-L6": {
+"A": "OKAY",
+"B": "BEST",
+"C": "RISKY",
+"D": "OKAY"
+},
+"AUS-R4": {
+"A": "BEST",
+"B": "OKAY",
+"C": "OKAY",
+"D": "OKAY"
+},
+"AUS-R5": {
+"A": "BEST",
+"B": "OKAY",
+"C": "OKAY",
+"D": "OKAY"
+},
+"AUS-R6": {
+"A": "RISKY",
+"B": "OKAY",
+"C": "OKAY",
+"D": "RISKY"
+},
+"AUS5-01M": {
+"A": "BEST",
+"B": "RISKY",
+"C": "RISKY",
+"D": "RISKY",
+"T": "BEST"
+},
+"AUS5-01N": {
+"A": "BEST",
+"B": "RISKY",
+"C": "RISKY",
+"D": "RISKY"
+},
+"AUS5-05N": {
+"A": "BEST",
+"B": "RISKY",
+"C": "RISKY",
+"D": "RISKY"
+},
+"BOS-01M": {
+"A": "RISKY",
+"B": "BEST",
+"C": "RISKY",
+"D": "RISKY"
+},
+"BOS-01N": {
+"A": "RISKY",
+"B": "BEST",
+"C": "RISKY",
+"D": "RISKY",
+"R": "OKAY"
+},
+"BOS-02M": {
+"A": "RISKY",
+"B": "WORST",
+"C": "BEST",
+"D": "RISKY"
+},
+"BOS-03M": {
+"A": "OKAY",
+"B": "BEST",
+"C": "RISKY",
+"D": "WORST"
+},
+"BOS-04M": {
+"A": "BEST",
+"B": "RISKY",
+"C": "RISKY",
+"D": "RISKY"
+},
+"BOS-05M": {
+"A": "RISKY",
+"B": "BEST",
+"C": "RISKY",
+"D": "WORST",
+"E": "BEST"
+},
+"BOS-L1": {
+"A": "WORST",
+"B": "RISKY",
+"C": "WORST",
+"D": "WORST"
+},
+"BOS-L1b": {
+"A": "BEST",
+"B": "OKAY",
+"C": "OKAY",
+"D": "OKAY"
+},
+"BOS-L2": {
+"A": "BEST",
+"B": "RISKY",
+"C": "OKAY",
+"D": "OKAY"
+},
+"BOS-L2b": {
+"A": "OKAY",
+"B": "OKAY",
+"C": "RISKY",
+"D": "BEST"
+},
+"BOS-L3": {
+"A": "RISKY",
+"B": "BEST",
+"C": "OKAY",
+"D": "OKAY"
+},
+"BOS-L4": {
+"A": "RISKY",
+"B": "RISKY",
+"C": "BEST",
+"D": "RISKY"
+},
+"BOS-L4b": {
+"A": "RISKY",
+"B": "OKAY",
+"C": "BEST",
+"D": "OKAY"
+},
+"BOS-L5": {
+"A": "OKAY",
+"B": "BEST",
+"C": "OKAY",
+"D": "RISKY"
+},
+"BOS-R2": {
+"A": "RISKY",
+"B": "OKAY",
+"C": "OKAY",
+"D": "BEST"
+},
+"BOS-R3": {
+"A": "RISKY",
+"B": "OKAY",
+"C": "OKAY",
+"D": "BEST"
+},
+"BOS-R4": {
+"A": "BEST",
+"B": "OKAY",
+"C": "OKAY",
+"D": "OKAY"
+},
+"BOS-R5": {
+"A": "BEST",
+"B": "OKAY",
+"C": "OKAY",
+"D": "OKAY"
+},
+"BOS5-01M": {
+"A": "BEST",
+"B": "RISKY",
+"C": "RISKY",
+"D": "RISKY",
+"T": "BEST"
+},
+"BOS5-01N": {
+"A": "BEST",
+"B": "RISKY",
+"C": "RISKY",
+"D": "RISKY"
+},
+"BOS5-03N": {
+"A": "BEST",
+"B": "RISKY",
+"C": "RISKY",
+"D": "RISKY"
+},
+"BOS5-05N": {
+"A": "BEST",
+"B": "OKAY",
+"C": "RISKY",
+"D": "RISKY"
+},
+"FB-CAR": {
+"A": "BEST",
+"B": "RISKY",
+"C": "RISKY",
+"D": "WORST"
+},
+"FB-DRY": {
+"A": "WORST",
+"B": "RISKY",
+"C": "BEST",
+"D": "RISKY"
+},
+"FB-FUEL": {
+"A": "BEST",
+"B": "RISKY",
+"C": "RISKY",
+"D": "RISKY"
+},
+"FB-STUCK": {
+"A": "BEST",
+"B": "RISKY",
+"C": "OKAY",
+"D": "WORST"
+},
+"JAC-01M": {
+"A": "RISKY",
+"B": "RISKY",
+"C": "BEST",
+"D": "RISKY"
+},
+"JAC-01N": {
+"A": "BEST",
+"B": "RISKY",
+"C": "OKAY",
+"D": "RISKY",
+"R": "OKAY"
+},
+"JAC-02M": {
+"A": "WORST",
+"B": "BEST",
+"C": "RISKY",
+"D": "OKAY"
+},
+"JAC-03M": {
+"A": "RISKY",
+"B": "WORST",
+"C": "BEST",
+"D": "WORST"
+},
+"JAC-04M": {
+"A": "WORST",
+"B": "WORST",
+"C": "BEST",
+"D": "OKAY",
+"F": "RISKY"
+},
+"JAC-05M": {
+"A": "RISKY",
+"B": "BEST",
+"C": "OKAY",
+"D": "WORST"
+},
+"JAC-06M": {
+"A": "BEST",
+"B": "RISKY",
+"C": "WORST",
+"D": "OKAY"
+},
+"JAC-07N": {
+"A": "WORST",
+"B": "BEST",
+"C": "RISKY",
+"D": "OKAY",
+"E": "OKAY"
+},
+"JAC-L1": {
+"A": "WORST",
+"B": "BEST",
+"C": "RISKY",
+"D": "OKAY"
+},
+"JAC-L1b": {
+"A": "WORST",
+"B": "RISKY",
+"C": "BEST",
+"D": "WORST"
+},
+"JAC-L2": {
+"A": "OKAY",
+"B": "BEST",
+"C": "OKAY",
+"D": "RISKY"
+},
+"JAC-L3": {
+"A": "OKAY",
+"B": "OKAY",
+"C": "BEST",
+"D": "OKAY"
+},
+"JAC-L3b": {
+"A": "OKAY",
+"B": "OKAY",
+"C": "BEST",
+"D": "OKAY"
+},
+"JAC-L4b": {
+"A": "OKAY",
+"B": "BEST",
+"C": "OKAY",
+"D": "WORST"
+},
+"JAC-L5": {
+"A": "WORST",
+"B": "BEST",
+"C": "OKAY",
+"D": "OKAY"
+},
+"JAC-L5b": {
+"A": "BEST",
+"B": "OKAY",
+"C": "OKAY",
+"D": "OKAY"
+},
+"JAC-L6": {
+"A": "BEST",
+"B": "OKAY",
+"C": "OKAY",
+"D": "OKAY"
+},
+"JAC-L6b": {
+"A": "BEST",
+"B": "OKAY",
+"C": "RISKY",
+"D": "OKAY"
+},
+"JAC-R2": {
+"A": "OKAY",
+"B": "WORST",
+"C": "BEST",
+"D": "OKAY"
+},
+"JAC-R3": {
+"A": "OKAY",
+"B": "OKAY",
+"C": "BEST",
+"D": "OKAY"
+},
+"JAC-R4": {
+"A": "RISKY",
+"B": "OKAY",
+"C": "OKAY",
+"D": "BEST"
+},
+"JAC-R5": {
+"A": "BEST",
+"B": "WORST",
+"C": "WORST",
+"D": "WORST"
+},
+"JAC5-01M": {
+"A": "BEST",
+"B": "RISKY",
+"C": "RISKY",
+"D": "RISKY",
+"T": "BEST"
+},
+"JAC5-01N": {
+"A": "RISKY",
+"B": "BEST",
+"C": "WORST",
+"D": "WORST"
+},
+"JAC5-02M": {
+"A": "OKAY",
+"B": "BEST",
+"C": "WORST",
+"D": "WORST",
+"T": "BEST"
+},
+"JAC5-03N": {
+"A": "RISKY",
+"B": "BEST",
+"C": "RISKY",
+"D": "RISKY"
+},
+"JAC5-04N": {
+"A": "BEST",
+"B": "RISKY",
+"C": "RISKY",
+"D": "WORST"
+},
+"JAC5-05N": {
+"A": "BEST",
+"B": "OKAY",
+"C": "RISKY",
+"D": "WORST"
+},
+"NYC-01M": {
+"A": "RISKY",
+"B": "RISKY",
+"C": "RISKY",
+"D": "BEST"
+},
+"NYC-01N": {
+"A": "RISKY",
+"B": "BEST",
+"C": "RISKY",
+"D": "RISKY",
+"R": "OKAY"
+},
+"NYC-02M": {
+"A": "RISKY",
+"B": "BEST",
+"C": "WORST",
+"D": "OKAY"
+},
+"NYC-03M": {
+"A": "BEST",
+"B": "WORST",
+"C": "RISKY",
+"D": "RISKY"
+},
+"NYC-04M": {
+"A": "RISKY",
+"B": "WORST",
+"C": "BEST",
+"D": "RISKY"
+},
+"NYC-CB": {
+"A": "BEST",
+"B": "OKAY",
+"C": "OKAY",
+"D": "OKAY"
+},
+"NYC-G": {
+"A": "BEST",
+"B": "OKAY",
+"C": "RISKY",
+"D": "OKAY"
+},
+"NYC-L1": {
+"A": "BEST",
+"B": "RISKY",
+"C": "RISKY",
+"D": "RISKY"
+},
+"NYC-L1b": {
+"A": "RISKY",
+"B": "BEST",
+"C": "OKAY",
+"D": "OKAY"
+},
+"NYC-L2b": {
+"A": "RISKY",
+"B": "OKAY",
+"C": "BEST",
+"D": "OKAY"
+},
+"NYC-L3": {
+"A": "RISKY",
+"B": "RISKY",
+"C": "BEST",
+"D": "RISKY"
+},
+"NYC-L3b": {
+"A": "BEST",
+"B": "OKAY",
+"C": "OKAY",
+"D": "OKAY"
+},
+"NYC-L4": {
+"A": "OKAY",
+"B": "OKAY",
+"C": "OKAY",
+"D": "BEST"
+},
+"NYC-L4b": {
+"A": "BEST",
+"B": "OKAY",
+"C": "OKAY",
+"D": "RISKY"
+},
+"NYC-L5": {
+"A": "OKAY",
+"B": "BEST",
+"C": "OKAY",
+"D": "RISKY"
+},
+"NYC-L5b": {
+"A": "OKAY",
+"B": "OKAY",
+"C": "BEST",
+"D": "RISKY"
+},
+"NYC-L6": {
+"A": "OKAY",
+"B": "BEST",
+"C": "OKAY",
+"D": "RISKY"
+},
+"NYC-L6b": {
+"A": "BEST",
+"B": "OKAY",
+"C": "RISKY",
+"D": "OKAY"
+},
+"NYC-P": {
+"A": "OKAY",
+"B": "OKAY",
+"C": "BEST",
+"D": "OKAY"
+},
+"NYC-R1": {
+"A": "BEST",
+"B": "WORST",
+"C": "OKAY",
+"D": "WORST"
+},
+"NYC-R2": {
+"A": "BEST",
+"B": "WORST",
+"C": "OKAY",
+"D": "OKAY"
+},
+"NYC-R3": {
+"A": "RISKY",
+"B": "BEST",
+"C": "OKAY",
+"D": "OKAY"
+},
+"NYC-R5": {
+"A": "RISKY",
+"B": "OKAY",
+"C": "BEST",
+"D": "RISKY"
+},
+"NYC5-01M": {
+"A": "RISKY",
+"B": "WORST",
+"C": "WORST",
+"D": "BEST",
+"T": "BEST"
+},
+"NYC5-01N": {
+"A": "OKAY",
+"B": "WORST",
+"C": "BEST",
+"D": "WORST"
+},
+"NYC5-05N": {
+"A": "BEST",
+"B": "OKAY",
+"C": "WORST",
+"D": "WORST"
+},
+"PIT-01M": {
+"A": "RISKY",
+"B": "RISKY",
+"C": "BEST",
+"D": "RISKY"
+},
+"PIT-01N": {
+"A": "RISKY",
+"B": "RISKY",
+"C": "BEST",
+"D": "RISKY",
+"R": "OKAY"
+},
+"PIT-02M": {
+"A": "BEST",
+"B": "OKAY",
+"C": "RISKY",
+"D": "RISKY"
+},
+"PIT-03M": {
+"A": "BEST",
+"B": "RISKY",
+"C": "OKAY",
+"D": "RISKY"
+},
+"PIT-05M": {
+"A": "BEST",
+"B": "OKAY",
+"C": "RISKY",
+"D": "RISKY"
+},
+"PIT-06M": {
+"A": "RISKY",
+"B": "RISKY",
+"C": "RISKY",
+"D": "BEST",
+"E": "WORST"
+},
+"PIT-L1": {
+"A": "BEST",
+"B": "RISKY",
+"C": "OKAY",
+"D": "OKAY"
+},
+"PIT-L1b": {
+"A": "BEST",
+"B": "OKAY",
+"C": "RISKY",
+"D": "OKAY"
+},
+"PIT-L2": {
+"A": "OKAY",
+"B": "OKAY",
+"C": "OKAY",
+"D": "BEST"
+},
+"PIT-L2b": {
+"A": "BEST",
+"B": "OKAY",
+"C": "RISKY",
+"D": "OKAY"
+},
+"PIT-L3": {
+"A": "RISKY",
+"B": "OKAY",
+"C": "OKAY",
+"D": "BEST"
+},
+"PIT-L3b": {
+"A": "OKAY",
+"B": "BEST",
+"C": "OKAY",
+"D": "OKAY"
+},
+"PIT-L4": {
+"A": "OKAY",
+"B": "RISKY",
+"C": "BEST",
+"D": "OKAY"
+},
+"PIT-L4b": {
+"A": "OKAY",
+"B": "BEST",
+"C": "OKAY",
+"D": "OKAY"
+},
+"PIT-L5b": {
+"A": "OKAY",
+"B": "BEST",
+"C": "RISKY",
+"D": "OKAY"
+},
+"PIT-L6": {
+"A": "RISKY",
+"B": "OKAY",
+"C": "OKAY",
+"D": "BEST"
+},
+"PIT-L6b": {
+"A": "OKAY",
+"B": "RISKY",
+"C": "OKAY",
+"D": "BEST"
+},
+"PIT-P": {
+"A": "OKAY",
+"B": "OKAY",
+"C": "RISKY",
+"D": "BEST"
+},
+"PIT-R1": {
+"A": "OKAY",
+"B": "BEST",
+"C": "OKAY",
+"D": "WORST"
+},
+"PIT-R2": {
+"A": "OKAY",
+"B": "BEST",
+"C": "WORST",
+"D": "OKAY"
+},
+"PIT-R3": {
+"A": "WORST",
+"B": "WORST",
+"C": "WORST",
+"D": "WORST"
+},
+"PIT-R4": {
+"A": "WORST",
+"B": "WORST",
+"C": "WORST",
+"D": "WORST"
+},
+"PIT-R5": {
+"A": "BEST",
+"B": "WORST",
+"C": "WORST",
+"D": "WORST"
+},
+"PIT-R6": {
+"A": "RISKY",
+"B": "OKAY",
+"C": "OKAY",
+"D": "RISKY"
+},
+"PIT-R7": {
+"A": "RISKY",
+"B": "OKAY",
+"C": "BEST",
+"D": "OKAY"
+},
+"PIT5-01M": {
+"A": "WORST",
+"B": "BEST",
+"C": "RISKY",
+"D": "RISKY",
+"T": "BEST"
+},
+"PIT5-01N": {
+"A": "WORST",
+"B": "RISKY",
+"C": "BEST",
+"D": "RISKY"
+},
+"PIT5-05N": {
+"A": "BEST",
+"B": "RISKY",
+"C": "RISKY",
+"D": "WORST"
+},
+"RS-FOOD-1": {
+"A": "OKAY",
+"B": "RISKY",
+"C": "BEST",
+"D": "OKAY"
+},
+"RS-FOOD-2": {
+"A": "OKAY",
+"B": "OKAY",
+"C": "BEST",
+"D": "OKAY"
+},
+"RS-WATER-1": {
+"A": "BEST",
+"B": "RISKY",
+"C": "OKAY",
+"D": "OKAY"
+},
+"RS-WATER-2": {
+"A": "BEST",
+"B": "OKAY",
+"C": "RISKY",
+"D": "OKAY"
+},
+"RS-WATER-3": {
+"A": "WORST",
+"B": "OKAY",
+"C": "RISKY",
+"D": "BEST"
+},
+"SEA-01M": {
+"A": "BEST",
+"B": "WORST",
+"C": "WORST",
+"D": "WORST"
+},
+"SEA-01N": {
+"A": "WORST",
+"B": "BEST",
+"C": "WORST",
+"D": "WORST",
+"R": "OKAY"
+},
+"SEA-02M": {
+"A": "BEST",
+"B": "WORST",
+"C": "RISKY",
+"D": "WORST"
+},
+"SEA-02N": {
+"A": "WORST",
+"B": "OKAY",
+"C": "BEST",
+"D": "RISKY",
+"R": "OKAY"
+},
+"SEA-03M": {
+"A": "WORST",
+"B": "RISKY",
+"C": "WORST",
+"D": "BEST"
+},
+"SEA-04M": {
+"A": "WORST",
+"B": "OKAY",
+"C": "BEST",
+"D": "WORST"
+},
+"SEA-06M": {
+"A": "WORST",
+"B": "WORST",
+"C": "BEST",
+"D": "WORST"
+},
+"SEA-G": {
+"A": "OKAY",
+"B": "OKAY",
+"C": "BEST",
+"D": "OKAY"
+},
+"SEA-L1": {
+"A": "RISKY",
+"B": "BEST",
+"C": "OKAY",
+"D": "OKAY"
+},
+"SEA-L1b": {
+"A": "OKAY",
+"B": "BEST",
+"C": "OKAY",
+"D": "OKAY"
+},
+"SEA-L2": {
+"A": "BEST",
+"B": "RISKY",
+"C": "OKAY",
+"D": "RISKY"
+},
+"SEA-L2b": {
+"A": "OKAY",
+"B": "BEST",
+"C": "RISKY",
+"D": "OKAY"
+},
+"SEA-L3b": {
+"A": "OKAY",
+"B": "BEST",
+"C": "RISKY",
+"D": "OKAY"
+},
+"SEA-L4": {
+"A": "BEST",
+"B": "WORST",
+"C": "OKAY",
+"D": "OKAY"
+},
+"SEA-L4b": {
+"A": "OKAY",
+"B": "BEST",
+"C": "WORST",
+"D": "WORST"
+},
+"SEA-L5": {
+"A": "OKAY",
+"B": "BEST",
+"C": "OKAY",
+"D": "WORST"
+},
+"SEA-L5b": {
+"A": "OKAY",
+"B": "BEST",
+"C": "RISKY",
+"D": "WORST"
+},
+"SEA-L6": {
+"A": "OKAY",
+"B": "RISKY",
+"C": "WORST",
+"D": "BEST"
+},
+"SEA-L6b": {
+"A": "BEST",
+"B": "OKAY",
+"C": "OKAY",
+"D": "WORST"
+},
+"SEA-R2": {
+"A": "RISKY",
+"B": "WORST",
+"C": "BEST",
+"D": "RISKY"
+},
+"SEA-R3": {
+"A": "RISKY",
+"B": "WORST",
+"C": "BEST",
+"D": "RISKY"
+},
+"SEA-R4": {
+"A": "RISKY",
+"B": "BEST",
+"C": "OKAY",
+"D": "OKAY"
+},
+"SEA-R5": {
+"A": "RISKY",
+"B": "OKAY",
+"C": "OKAY",
+"D": "BEST"
+},
+"SEA-R7": {
+"A": "BEST",
+"B": "OKAY",
+"C": "OKAY",
+"D": "OKAY"
+},
+"SEA5-01M": {
+"A": "WORST",
+"B": "BEST",
+"C": "RISKY",
+"D": "RISKY",
+"T": "BEST"
+},
+"SEA5-01N": {
+"A": "BEST",
+"B": "RISKY",
+"C": "RISKY",
+"D": "WORST"
+},
+"SEA5-02N": {
+"A": "OKAY",
+"B": "RISKY",
+"C": "BEST",
+"D": "WORST"
+},
+"SEA5-04M": {
+"A": "BEST",
+"B": "RISKY",
+"C": "WORST",
+"D": "RISKY",
+"T": "BEST"
+},
+"SEA5-05N": {
+"A": "BEST",
+"B": "OKAY",
+"C": "RISKY",
+"D": "WORST"
+},
+"SLC-01M": {
+"A": "RISKY",
+"B": "RISKY",
+"C": "BEST",
+"D": "RISKY"
+},
+"SLC-01N": {
+"A": "RISKY",
+"B": "RISKY",
+"C": "BEST",
+"D": "RISKY",
+"R": "OKAY"
+},
+"SLC-02M": {
+"A": "OKAY",
+"B": "RISKY",
+"C": "WORST",
+"D": "BEST"
+},
+"SLC-03M": {
+"A": "RISKY",
+"B": "WORST",
+"C": "BEST",
+"D": "RISKY"
+},
+"SLC-04M": {
+"A": "RISKY",
+"B": "BEST",
+"C": "OKAY",
+"D": "WORST"
+},
+"SLC-05M": {
+"A": "BEST",
+"B": "RISKY",
+"C": "OKAY",
+"D": "RISKY"
+},
+"SLC-07N": {
+"A": "BEST",
+"B": "OKAY",
+"C": "OKAY",
+"D": "RISKY",
+"E": "BEST"
+},
+"SLC-G": {
+"A": "OKAY",
+"B": "OKAY",
+"C": "BEST",
+"D": "RISKY"
+},
+"SLC-L1": {
+"A": "OKAY",
+"B": "OKAY",
+"C": "OKAY",
+"D": "BEST"
+},
+"SLC-L1b": {
+"A": "OKAY",
+"B": "OKAY",
+"C": "BEST",
+"D": "OKAY"
+},
+"SLC-L2": {
+"A": "RISKY",
+"B": "BEST",
+"C": "OKAY",
+"D": "RISKY"
+},
+"SLC-L2b": {
+"A": "BEST",
+"B": "OKAY",
+"C": "OKAY",
+"D": "RISKY"
+},
+"SLC-L3b": {
+"A": "OKAY",
+"B": "OKAY",
+"C": "OKAY",
+"D": "BEST"
+},
+"SLC-L4": {
+"A": "OKAY",
+"B": "OKAY",
+"C": "RISKY",
+"D": "BEST"
+},
+"SLC-L4b": {
+"A": "RISKY",
+"B": "OKAY",
+"C": "BEST",
+"D": "WORST"
+},
+"SLC-L5b": {
+"A": "OKAY",
+"B": "BEST",
+"C": "OKAY",
+"D": "OKAY"
+},
+"SLC-L6": {
+"A": "RISKY",
+"B": "BEST",
+"C": "OKAY",
+"D": "OKAY"
+},
+"SLC-R1": {
+"A": "OKAY",
+"B": "OKAY",
+"C": "OKAY",
+"D": "BEST"
+},
+"SLC-R3": {
+"A": "RISKY",
+"B": "WORST",
+"C": "OKAY",
+"D": "BEST"
+},
+"SLC-R4": {
+"A": "RISKY",
+"B": "OKAY",
+"C": "BEST",
+"D": "OKAY"
+},
+"SLC-R5": {
+"A": "RISKY",
+"B": "WORST",
+"C": "BEST",
+"D": "WORST"
+},
+"SLC-R6": {
+"A": "RISKY",
+"B": "BEST",
+"C": "OKAY",
+"D": "RISKY"
+},
+"SLC-R7": {
+"A": "BEST",
+"B": "OKAY",
+"C": "RISKY",
+"D": "OKAY"
+},
+"SLC5-01M": {
+"A": "OKAY",
+"B": "BEST",
+"C": "WORST",
+"D": "WORST",
+"T": "BEST"
+},
+"SLC5-01N": {
+"A": "BEST",
+"B": "RISKY",
+"C": "RISKY",
+"D": "WORST"
+},
+"SLC5-05N": {
+"A": "BEST",
+"B": "OKAY",
+"C": "RISKY",
+"D": "WORST"
+},
+"WD-01": {
+"A": "BEST",
+"B": "WORST",
+"C": "WORST",
+"D": "WORST"
+}
+}

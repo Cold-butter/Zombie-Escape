@@ -1,0 +1,74 @@
+{
+"AUS-05M": {
+"C": "Fine, but no chocolate. Across simulated trips, this choice led to the most survivals (85%).",
+"D": "Looks like a silly choice, but chocolate is high-calorie, light and doesn't spoil. Real survival food. Sets CHOCOLATE. But across simulated trips, players who chose this survived 77% of the time, versus 85% for the best choice."
+},
+"BOS-03M": {
+"A": "Moves against the wind, away from where the plume is headed. But across simulated trips, players who chose this survived 79% of the time, versus 86% for the best choice.",
+"B": "Actually the official advice, but it costs a full day. Across simulated trips, this choice led to the most survivals (86%)."
+},
+"FB-DRY": {
+"C": "You ride to the next stop, but the car stays behind. Across simulated trips, this choice led to the most survivals (87%)."
+},
+"FB-FUEL": {
+"A": "Slow, cold work, but most stalled cars still have a gallon or two. Across simulated trips, this choice led to the most survivals (75%)."
+},
+"JAC-01N": {
+"A": "Safe for the night, with a vending machine. Across simulated trips, this choice led to the most survivals (87%).",
+"C": "Looks dangerous, but the elk form a living wall that slows the infected. An antler scrapes the grille. Sets ELK_DAMAGE. But across simulated trips, players who chose this survived 84% of the time, versus 87% for the best choice."
+},
+"JAC-07N": {
+"E": "The office sends a second boat. The nurse and you both get across. But across simulated trips, players who chose this survived 100% of the time, versus 100% for the best choice."
+},
+"JAC5-02M": {
+"A": "He'll never know. But across simulated trips, players who chose this survived 71% of the time, versus 78% for the best choice.",
+"B": "Before the rich man buys it all. Across simulated trips, this choice led to the most survivals (78%)."
+},
+"JAC5-04N": {
+"A": "A van full of hands. Across simulated trips, this choice led to the most survivals (58%).",
+"B": "Slow, safe, everyone moves on. But across simulated trips, players who chose this survived 50% of the time, versus 58% for the best choice."
+},
+"PIT-06M": {
+"E": "The cans you filled in Indianapolis cover the 106 empty miles. But across simulated trips, players who chose this survived 85% of the time, versus 94% for the best choice."
+},
+"PIT5-01M": {
+"A": "On the way she marks every I-70 back road on your map and gives you her spare CB radio. But across simulated trips, players who chose this survived 32% of the time, versus 47% for the best choice.",
+"B": "Fast if the jam moves. It doesn't, always. Across simulated trips, this choice led to the most survivals (47%)."
+},
+"SEA-01M": {
+"A": "Food and water for days, but the lines are long and tense. Across simulated trips, this choice led to the most survivals (88%).",
+"B": "Leave before the roads clog. Mild weather makes the early escape easier. But across simulated trips, players who chose this survived 67% of the time, versus 88% for the best choice."
+},
+"SEA-01N": {
+"B": "Warm, with a snack bar, but crowded with travelers. Across simulated trips, this choice led to the most survivals (69%).",
+"D": "Required by law and life-saving on the pass. But across simulated trips, players who chose this survived 56% of the time, versus 69% for the best choice."
+},
+"SEA-02M": {
+"A": "Partial prep. The player will regret it in Montana. Sets NO_WINTER_GEAR. Across simulated trips, this choice led to the most survivals (54%).",
+"D": "Montana and the Dakotas will be far colder. Gear up now. But across simulated trips, players who chose this survived 41% of the time, versus 54% for the best choice."
+},
+"SEA-02N": {
+"B": "Warm, locked and safe, with clean drinking water. But across simulated trips, players who chose this survived 96% of the time, versus 100% for the best choice.",
+"C": "Works, but slowly. Across simulated trips, this choice led to the most survivals (100%)."
+},
+"SEA-06M": {
+"B": "Avoid a city of 2.7 million. But across simulated trips, players who chose this survived 73% of the time, versus 89% for the best choice.",
+"C": "Time lost while the jams build. Across simulated trips, this choice led to the most survivals (89%)."
+},
+"SEA5-01M": {
+"A": "He tightens a loose belt, gives you rope, and tells you marinas keep small boats. But across simulated trips, players who chose this survived 82% of the time, versus 91% for the best choice.",
+"B": "Stalls are abandoned and full. Across simulated trips, this choice led to the most survivals (91%)."
+},
+"SEA5-02N": {
+"A": "Ranchers trade. But across simulated trips, players who chose this survived 56% of the time, versus 59% for the best choice.",
+"C": "Cold and quiet. Across simulated trips, this choice led to the most survivals (59%)."
+},
+"SLC-04M": {
+"B": "Fine, but the player has no spare tire for the rest of the trip. Across simulated trips, this choice led to the most survivals (78%).",
+"C": "A spare tire saves the player from a blowout later. Sets SPARE_TIRE. But across simulated trips, players who chose this survived 75% of the time, versus 78% for the best choice."
+},
+"SLC5-01M": {
+"A": "Chains are worth their weight in Wyoming. But across simulated trips, players who chose this survived 83% of the time, versus 89% for the best choice.",
+"B": "Blankets, food bars, hand warmers. Across simulated trips, this choice led to the most survivals (89%)."
+}
+}
