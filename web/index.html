@@ -693,11 +693,52 @@ body.end-on #game .side,body.end-on #game .breaking{display:none}
   .card.end.reveal .three{margin:8px auto}.card.end.reveal .three div{padding:8px 12px}.card.end.reveal .three b{font-size:20px}
   .rank-banner{padding:6px 18px;margin:2px auto}.rank-banner .name-entry{margin-top:4px}.hook{margin:6px 0 0}
 }
+/* v16: new menu: home screen, pages with a Back button, fades between screens */
+#gear,.leg-btn,.leg-pop{display:none!important}
+#fade-black{position:fixed;inset:0;background:#000;z-index:200;opacity:0;pointer-events:none;transition:opacity .35s ease}
+#fade-black.on{opacity:1;pointer-events:auto}
+.screen{position:relative;min-height:100vh;box-sizing:border-box}
+#home{display:flex;flex-direction:column;align-items:center;padding:clamp(40px,9vh,90px) 20px 0}
+#home.hidden{display:none}
+.home-logo{font-family:"Black Ops One",Impact,sans-serif;font-weight:400;font-size:clamp(56px,9.5vw,128px);line-height:1;letter-spacing:.02em;color:var(--red);text-align:center;text-shadow:0 6px 0 #000,0 0 40px rgba(0,0,0,.8)}
+.home-nav{margin-top:clamp(28px,7vh,64px);display:flex;flex-direction:column;align-items:center;gap:clamp(6px,1.6vh,14px)}
+.home-item{background:none;border:0;padding:6px 24px;font-family:"Black Ops One",Impact,sans-serif;font-size:clamp(28px,3.6vw,42px);letter-spacing:.02em;color:#c7d0d7;text-shadow:0 2px 0 #000,0 0 18px rgba(0,0,0,.7);transition:transform .15s,color .15s}
+.home-item:hover,.home-item:focus-visible{transform:scale(1.08);color:var(--ink)}
+.home-item.go{color:#78dc64;text-shadow:0 2px 0 #000,0 0 22px rgba(120,220,100,.45)}.home-item.go:hover{color:#94ea82}
+.home-item.gold{color:var(--sand);text-shadow:0 2px 0 #000,0 0 22px rgba(232,194,122,.4)}.home-item.gold:hover{color:#f3d699}
+.home-credit{position:absolute;left:0;right:0;bottom:10px;margin:0 auto;max-width:1100px;padding:0 20px;text-align:center;font-size:11px;line-height:1.4;color:#93a1ad}
+.back-btn{position:absolute;top:18px;left:18px;z-index:30;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px 0 14px;border:0;border-radius:14px;background:#78dc64;color:#0b0f12;font:700 18px Inter,sans-serif;box-shadow:0 0 0 3px rgba(120,220,100,.25),0 6px 18px rgba(0,0,0,.5)}
+.back-btn:hover{background:#94ea82}
+.mini-logo{font-family:"Black Ops One",Impact,sans-serif;font-weight:400;font-size:clamp(34px,4.4vw,56px);line-height:1;letter-spacing:.02em;color:var(--red);text-align:center;text-shadow:0 4px 0 #000,0 0 30px rgba(0,0,0,.8);padding-top:22px;margin:0}
+#title .mini-logo{padding-top:16px}
+#title .menu{height:auto;max-height:none;min-height:calc(100vh - 80px);padding-top:4px}
+#title .menu .hero-map{margin-top:8px}
+.start-box{display:flex;flex-direction:column;gap:8px}
+.start-box #start-hint{margin:0;font-size:15px;color:#c7d0d7}
+.big-start{min-height:68px;border:0;border-radius:16px;background:#78dc64;color:#0b0f12;font-family:"Black Ops One",Impact,sans-serif;font-size:32px;letter-spacing:.04em;box-shadow:0 0 0 4px rgba(120,220,100,.25),0 10px 30px rgba(0,0,0,.5);transition:transform .12s,filter .12s}
+.big-start:hover:not(:disabled){filter:brightness(1.08);transform:translateY(-1px)}
+.big-start:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+.page{padding:0 24px 30px}
+.page-sub{text-align:center;font-family:"Black Ops One",Impact,sans-serif;font-weight:400;font-size:28px;letter-spacing:.03em;margin:12px 0 0}.page-sub.gold{color:var(--sand)}
+.leg-grid{max-width:1180px;margin:18px auto 0;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+@media(max-width:900px){.leg-grid{grid-template-columns:1fr}.back-btn{top:10px;left:10px}.mini-logo{padding-top:70px}}
+.leg-top table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+.leg-top th{text-align:left;font-size:12px;color:var(--muted);font-weight:600;padding:6px 10px}
+.leg-top td{padding:8px 10px;border-top:1px solid var(--line)}
+.leg-top td.sc{text-align:right;font-weight:800;color:var(--sand);font-variant-numeric:tabular-nums}.leg-top th.sc{text-align:right}
+.leg-top td.rk{font-weight:800;color:var(--muted)}.leg-top tr.r1 td.rk{color:var(--sand)}.leg-top tr.r2 td.rk{color:#c7d0d7}.leg-top tr.r3 td.rk{color:#d99a6c}
+.leg-badges .bdg{display:flex;align-items:center;gap:10px;padding:7px 12px;margin-top:6px;border-radius:10px;background:var(--s1);border:1px solid var(--line);color:#6b7782;font-size:14px;font-weight:600}
+.leg-badges .bdg.got{background:var(--s3);border-color:var(--sand);color:var(--ink)}
+.leg-badges .bdg span{margin-left:auto;font-size:12px;font-weight:500}.leg-badges .bdg.got span{color:var(--sand)}
+.settings-page{max-width:640px;margin:22px auto 0}
+.tut-dont{display:flex;align-items:center;gap:10px;font-size:15px;color:#c7d0d7;cursor:pointer;margin-top:10px}
+.tut-dont input{width:20px;height:20px;accent-color:#78dc64;margin:0}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js" async></script>
 <script src="https://cdn.jsdelivr.net/npm/datamaps@0.5.9/dist/datamaps.usa.min.js" async></script>
 </head>
 <body>
+<div id="fade-black" aria-hidden="true"></div>
 <audio id="music" src="music.mp3" loop preload="none"></audio>
 <canvas id="bg" aria-hidden="true"></canvas><div id="glow" aria-hidden="true"></div>
 <button class="gear" id="gear" type="button" aria-label="Settings" title="Settings">⚙</button>
@@ -707,13 +748,35 @@ body.end-on #game .side,body.end-on #game .breaking{display:none}
   <div class="seg small leg-diff" role="group" aria-label="Difficulty"><button id="legN" type="button" aria-pressed="true">Normal</button><button id="legH" type="button" aria-pressed="false">Hard · ×1.5</button></div>
   <div id="legends"></div>
 </div>
-<section id="title">
+<section id="home" class="screen">
+  <h1 class="home-logo">Zombie Escape</h1>
+  <nav class="home-nav" aria-label="Main menu">
+    <button type="button" class="home-item go" id="home-start">Start</button>
+    <button type="button" class="home-item" id="home-howto">How to Play</button>
+    <button type="button" class="home-item gold" id="home-legends">Legends of the Road</button>
+    <button type="button" class="home-item" id="home-settings">Settings</button>
+  </nav>
+  <p class="home-credit">Music: “Zombie Ambiance” (supplied by the project team). Map outlines: U.S. Census Bureau via datamaps. Data: U.S. Census Bureau, NOAA NCEI, OpenStreetMap/OSRM, CDC/ATSDR SVI 2022. The outbreak is fictional. <span id="music-hint">Music starts when you click or press a key.</span></p>
+</section>
+<section id="legends-screen" class="screen page hidden">
+  <button class="back-btn" type="button" data-back="home"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Back</button>
+  <h1 class="mini-logo">Zombie Escape</h1>
+  <h2 class="page-sub gold">Legends of the Road</h2>
+  <div class="leg-grid">
+    <div class="card leg-top"><div class="row" style="justify-content:space-between"><h3>Your top 10 scores</h3><span class="hint">Saved on this device</span></div><div id="leg-top"></div></div>
+    <div class="card leg-badges"><h3>Badges</h3><p class="hint" id="leg-badge-count"></p><div id="leg-badges"></div></div>
+  </div>
+</section>
+<section id="settings-screen" class="screen page hidden">
+  <button class="back-btn" type="button" data-back="home"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Back</button>
+  <h1 class="mini-logo">Zombie Escape</h1>
+  <div class="card settings-page" id="settings-page"></div>
+</section>
+<section id="title" class="screen hidden">
+  <button class="back-btn" type="button" data-back="home"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Back</button>
+  <h1 class="mini-logo">Zombie Escape</h1>
   <div class="wrap menu">
     <div class="menu-left">
-      <div class="brand">
-        <h1 class="logo">Zombie Escape<span>Choose to Survive</span></h1>
-        <p class="tagline">Real roads. Real weather. A spreading outbreak.<br>Can you make it?</p>
-      </div>
       <div class="menu-controls">
         <div class="seg" role="group" aria-label="Game length"><button id="mDemo" aria-pressed="false" title="A short taste of the game: 4 scenes and 1 mini game">Demo</button><button id="m5" aria-pressed="false">5 days</button><button id="m7" aria-pressed="true">7 days</button></div>
         <div class="pd" role="group" aria-label="Players and difficulty">
@@ -721,13 +784,13 @@ body.end-on #game .side,body.end-on #game .breaking{display:none}
           <div class="pd-row"><div class="seg small" role="group" aria-label="Difficulty"><button id="dNormal" aria-pressed="true" title="Normal supplies">Normal</button><button id="dHard" aria-pressed="false" title="20% fewer supplies, injuries hurt more, tougher mini games, 30 seconds per choice; score ×1.5">Hard · ×1.5</button></div>
           <div class="slider-row" title="More than one player: take turns on this device"><input type="range" id="players" min="1" max="5" step="1" value="1" aria-label="Number of players"><b id="players-n">1</b><span class="hint" id="players-hint">player</span></div></div>
         </div>
-        <div class="howstart"><button class="btn ghost small" id="howto-open" type="button">How to play</button><button class="btn small start-red" id="start-go" type="button" disabled>Start</button><span class="hint" id="start-hint">Pick a route first.</span></div>
       </div>
       <h2 class="pick">Pick your route</h2>
       <div class="cities" id="cities"></div>
     </div>
     <div class="menu-right">
       <div class="hero-map map" id="hero-map" aria-label="Map of the seven routes"></div>
+      <div class="start-box"><p class="hint" id="start-hint">Pick a route first.</p><button class="big-start" id="start-go" type="button" disabled>Start</button></div>
       <div class="card panel devonly" id="progress-card">
         <h3>Your progress <span class="hint">(developer mode)</span></h3>
         <div class="progress-map map" id="progress-map" aria-label="Routes you've beaten"></div>
@@ -736,7 +799,6 @@ body.end-on #game .side,body.end-on #game .breaking{display:none}
         <div class="row" style="margin-top:10px" id="perk-row"></div>
       </div>
     </div>
-    <p class="credit">Music: “Zombie Ambiance” (supplied by the project team). Map outlines: U.S. Census Bureau via datamaps. Data: U.S. Census Bureau, NOAA NCEI, OpenStreetMap/OSRM, CDC/ATSDR SVI 2022. The outbreak is fictional. <span class="hint" id="music-hint">Music starts when you click or press a key.</span></p>
   </div>
 </section>
 
@@ -791,6 +853,7 @@ body.end-on #game .side,body.end-on #game .breaking{display:none}
 <script src="data.js"></script>
 <script src="sim.js"></script>
 <script src="minigames.js"></script>
+<script src="us-states.js"></script>
 <script src="game.js"></script>
 </body>
 </html>

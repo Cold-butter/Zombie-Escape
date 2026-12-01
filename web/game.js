@@ -206,9 +206,9 @@
     card.querySelector("#m-yes").onclick = () => { closeModal(); exitToMenu(); };
     card.querySelector("#m-no").onclick = closeModal; card.querySelector("#m-no").focus();
   }
-  function openSettings() {
-    softPause(true);
-    const card = openModal(`<div class="row" style="justify-content:space-between"><h2 style="font-size:26px">Settings</h2><button class="btn ghost small" id="s-close">Close</button></div>
+  function openSettings(target) {
+    if (!target) softPause(true); else { $("modal-card").innerHTML = ""; $("modal").classList.add("hidden"); }   // v16: the menu has its own Settings page
+    const card = (target ? (html) => { target.innerHTML = html; return target; } : openModal)(`<div class="row" style="justify-content:space-between"><h2 style="font-size:26px">Settings</h2><button class="btn ghost small" id="s-close">Close</button></div>
       <h3 style="font-size:16px;margin:14px 0 6px">Sound</h3>
       <div class="row"><label class="switch"><input type="checkbox" id="s-music"> Music</label><input type="range" id="s-vm" min="0" max="1" step="0.05" aria-label="Music volume"></div>
       <div class="row"><label class="switch"><input type="checkbox" id="s-fx"> Sound effects</label><input type="range" id="s-vf" min="0" max="1" step="0.05" aria-label="Effects volume"></div>
@@ -251,12 +251,13 @@
     q("#devgo").onclick = tryUnlock; q("#devpw").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); tryUnlock(); } });
     q("#dev-toggle").checked = dev; q("#dev-toggle").onchange = (e) => setDev(e.target.checked);
     q("#s-close").onclick = closeModal; musicState();
+    if (target) { q("#s-close").remove(); card.querySelectorAll("p.hint").forEach((x) => { if (/game clock is stopped/.test(x.textContent)) x.remove(); }); }
   }
   function exitToMenu() {
     softPaused = false;
     if (paused) { pausedTotal += performance.now() - pauseStart; paused = false; }
     hideVeil(); gen++; current = null; keyHandler = null; keyUpHandler = null; queue.length = 0; healthLog = []; storyWhy = null; group = null; oddsJob++; heartbeatOn = false; document.body.classList.remove("mg-on");
-    lastResume = -1e9; pauseLabel(); sfx("click"); titleScreen(); window.scrollTo(0, 0);
+    lastResume = -1e9; pauseLabel(); sfx("click"); showHome(); window.scrollTo(0, 0);
   }
   const stale = (g) => g !== current;
   const never = () => new Promise(() => {});
@@ -484,11 +485,13 @@
   let STATES = null, statesTried = false; const STATE_C = {};
   async function loadStates() {
     if (STATES || statesTried) return STATES;
-    for (let i = 0; i < 40 && !(window.topojson && window.Datamap && window.Datamap.prototype.usaTopo); i++) await sleep(150);
+    const local = window.__ZE_STATES;   // v16: bundled outlines (us-states.js), so the map works without internet
+    if (!local) for (let i = 0; i < 40 && !(window.topojson && window.Datamap && window.Datamap.prototype.usaTopo); i++) await sleep(150);
     statesTried = true;
     try {
-      const topo = window.Datamap.prototype.usaTopo, key = Object.keys(topo.objects)[0], fc = window.topojson.feature(topo, topo.objects[key]);
-      STATES = fc.features.filter((f) => f.id !== "AK" && f.id !== "HI" && f.geometry).map((f) => {
+      const feats = local ? local.map((f) => ({ id: f.id, properties: { name: f.name }, geometry: { type: "MultiPolygon", coordinates: f.p } }))
+        : (() => { const topo = window.Datamap.prototype.usaTopo, key = Object.keys(topo.objects)[0]; return window.topojson.feature(topo, topo.objects[key]).features; })();
+      STATES = feats.filter((f) => f.id !== "AK" && f.id !== "HI" && f.geometry).map((f) => {
         const polys = f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates;
         let big = polys[0][0]; polys.forEach((pl) => { if (pl[0].length > big.length) big = pl[0]; });   // label at the main ring's average point
         const pp = big.map(([lo, la]) => proj(lo, la)); STATE_C[f.id] = [pp.reduce((a, q) => a + q[0], 0) / pp.length, pp.reduce((a, q) => a + q[1], 0) / pp.length];
@@ -605,11 +608,39 @@
   }
 
   // ================================================================ title screen
+  // v16: menu screens. Every move between them fades to black and back.
+  const SCREENS = ["home", "title", "legends-screen", "settings-screen"];
+  function menuReset() {
+    document.body.classList.remove("end-on", "playing"); demo = null; demoBar(false);
+    $("game").classList.add("hidden"); keyHandler = null; BG.setDanger(0);
+  }
+  function showOnly(id) { menuReset(); SCREENS.forEach((x) => $(x).classList.toggle("hidden", x !== id)); window.scrollTo(0, 0); }
+  let fading = false;
+  async function fadeSwap(fn) {
+    const f = $("fade-black"); if (!f || fading) { fn(); return; }
+    fading = true; f.classList.add("on"); await sleep(360);
+    try { await fn(); } finally { await sleep(80); f.classList.remove("on"); await sleep(360); fading = false; }
+  }
+  function showHome(fade) { const go = () => { showOnly("home"); musicState(); }; return fade === false ? go() : fadeSwap(go); }
+  function goStart() { return fadeSwap(() => titleScreen()); }
+  function goLegends() { return fadeSwap(async () => { showOnly("legends-screen"); await legendsPage(); }); }
+  function goSettings() { return fadeSwap(() => { showOnly("settings-screen"); openSettings($("settings-page")); }); }
+  function goHowTo() { return fadeSwap(() => { tutorial({ menu: true }); }); }
+  async function legendsPage() {
+    const box = $("leg-top"); box.innerHTML = `<p class="hint">Loading…</p>`;
+    const A = await allAttempts();
+    const top = A.list.filter((r) => r.score != null).sort((a, b) => b.score - a.score).slice(0, 10);
+    const route = (code) => { const c = B.content.cities.find((x) => x.code === code); return c ? `${c.start} → ${c.end}` : code; };
+    box.innerHTML = top.length ? `<table><thead><tr><th>#</th><th class="sc">Score</th><th>Days</th><th>Route</th><th>Ending</th></tr></thead><tbody>${top.map((r, i) =>
+      `<tr class="r${i + 1}"><td class="rk">${i + 1}</td><td class="sc">${fmt(r.score)}</td><td>${r.mode} days${r.hard ? " · Hard" : ""}</td><td>${esc(route(r.city))}</td><td class="hint">${esc(END_NAME[r.ending] || r.ending || "")}</td></tr>`).join("")}</tbody></table>`
+      : `<p class="hint" style="margin-top:10px">No scores yet. Finish a 5-day or 7-day game and your best 10 show up here.</p>`;
+    const badges = store.get("ze_badges", []), all = Object.entries(BADGE_NAMES);
+    $("leg-badge-count").textContent = `${all.filter(([k]) => badges.includes(k)).length} of ${all.length} earned`;
+    $("leg-badges").innerHTML = all.map(([k, n]) => { const got = badges.includes(k);
+      return `<div class="bdg ${got ? "got" : ""}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${got ? "#e8c27a" : "#4a5560"}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14.5L7 22l5-3 5 3-1.5-7.5"/></svg>${esc(n)}<span>${got ? "Earned" : "Locked"}</span></div>`; }).join("");
+  }
   async function titleScreen() {
-    document.body.classList.remove("end-on");
-    demo = null; demoBar(false);
-    $("title").classList.remove("hidden"); $("game").classList.add("hidden"); $("gear").classList.remove("hidden"); keyHandler = null;
-    document.body.classList.remove("playing"); BG.setDanger(0);
+    showOnly("title");
     $("m7").setAttribute("aria-pressed", !playDemo && mode === 7); $("m5").setAttribute("aria-pressed", !playDemo && mode === 5); $("mDemo").setAttribute("aria-pressed", playDemo);
     const sg = $("start-go"), sh = $("start-hint");
     const refreshStart = () => { sg.disabled = !selCity; const c = selCity && B.content.cities.find((x) => x.code === selCity); sh.textContent = c ? `${playDemo ? "Demo" : mode + "-day game"} · ${c.start} to ${c.end}` : "Pick a route first."; };
@@ -646,7 +677,11 @@
     const setHard = (h) => { hard = h; store.set("ze_hard", hard); $("dNormal").setAttribute("aria-pressed", !hard); $("dHard").setAttribute("aria-pressed", hard); sfx("select"); };
     $("dNormal").onclick = () => setHard(false); $("dHard").onclick = () => setHard(true);
     $("dNormal").setAttribute("aria-pressed", !hard); $("dHard").setAttribute("aria-pressed", hard);
-    $("howto-open").onclick = () => tutorial();
+    $("home-start").onclick = () => { sfx("select"); goStart(); };
+    $("home-howto").onclick = () => { sfx("select"); goHowTo(); };
+    $("home-legends").onclick = () => { sfx("select"); goLegends(); };
+    $("home-settings").onclick = () => { sfx("select"); goSettings(); };
+    document.querySelectorAll("[data-back]").forEach((b) => (b.onclick = () => { sfx("click"); showHome(); }));
     $("pausebtn").onclick = () => setPause(!paused);
     $("detbtn").onclick = () => { const d = $("details"), open = d.classList.toggle("hidden") === false; $("detbtn").setAttribute("aria-expanded", open); sfx("click"); };
     $("leg-btn").onclick = (e) => { e.stopPropagation(); const pop = $("leg-pop"), open = pop.classList.toggle("hidden") === false; $("leg-btn").setAttribute("aria-expanded", open); if (open) legends(); sfx("click"); };
@@ -755,7 +790,7 @@
   }
   const roadMsg = (g, extra) => [{ kind: "", text: "You drive 212 miles in 4.3 h (7.6 gal of fuel)." }, Object.assign({ kind: "bad", health: -8, source: "road accident", why: "you hit a patch of ice and spun into the ditch", to: g.stops[1].short || g.stops[1].label, cause: "Speed through the whiteout" }, extra || {})];
   async function presenterJump(v) {
-    if (v === "menu") { current = null; titleScreen(); return; }
+    if (v === "menu") { current = null; showHome(); return; }
     if (v === "demo") { closeModal(); startDemo(); return; }
     if (v === "intro:tutorial") { await tutorial(); return; }
     if (v === "intro:story") { const ov = await storyScreen(); ov.remove(); return; }
@@ -916,23 +951,28 @@
         ["Keep driving through the night", "You save time, but you don't rest, and icy roads at night make crashes more likely.", [["saves time", "up"], ["crash risk", "down"]]]],
       lesson: "The cold matters. Below 32°F you lose health outdoors or without heat, unless you have a coat or winter gear. Snow and ice slow you down and make crashes more likely, especially at night. Check the weather bubble on the right." },
   ];
-  function tutorial() {
+  function tutorial(opts = {}) {
     return new Promise((resolve) => {
-      const ov = el("div", "stage-over fadein"); document.body.appendChild(ov);
+      const ov = el("div", "stage-over" + (opts.menu ? "" : " fadein")); document.body.appendChild(ov);
       let step = 0; const total = PRACTICE.length + 2;
-      let gone = false;
-      const finish = () => { if (gone) return; gone = true; keyHandler = null; fadeTo(ov, 1, 0, 500).then(() => { ov.remove(); resolve(); }); };
+      let gone = false, dont = false;
+      const finish = () => { if (gone) return; gone = true; keyHandler = null; if (dont) store.set("ze_skip_tut", true);
+        if (opts.menu) { fadeSwap(() => { ov.remove(); showOnly("home"); }).then(resolve); return; }   // v16: back to the home screen through black
+        fadeTo(ov, 1, 0, 500).then(() => { ov.remove(); resolve(); }); };
       const frame = (inner, nextLabel, onNext) => {
         ov.innerHTML = `<div class="tut"><div class="top"><span class="step">How to play · ${step + 1} of ${total}</span><button class="btn ghost small" id="t-skip" type="button">Skip the tutorial</button></div>${inner}
           <div class="ctrl">${nextLabel ? `<button class="btn" id="t-next" type="button">${nextLabel}</button>` : ""}</div><p class="note">Practice only: nothing you do here changes your real game.</p></div>`;
-        ov.querySelector("#t-skip").onclick = finish;
+        if (opts.menu) { const sk = ov.querySelector("#t-skip"); sk.remove(); const bb = el("button", "back-btn", `<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Back`); bb.type = "button"; bb.style.position = "fixed"; bb.onclick = finish; ov.prepend(bb); }
+        else { ov.querySelector("#t-skip").onclick = finish;   // v16: only before a game can the player turn the tutorial off for this device
+          const lb = el("label", "tut-dont", `<input type="checkbox" id="t-dont"> Don’t show this again on this device`); ov.querySelector(".tut").appendChild(lb);
+          const cb = lb.querySelector("input"); cb.checked = dont; cb.onchange = () => { dont = cb.checked; }; }
         const nb = ov.querySelector("#t-next"); if (nb) { nb.onclick = onNext; keyHandler = (e) => { if (e.key === "Enter") { onNext(); return true; } }; } else keyHandler = null;
       };
       const show = () => {
         if (step === 0) return frame(`<h2>What's where</h2><p>Your stats run down the left side. News is at the top, your choices are in the middle, and the weather, side mission and route are on the right.</p>
           <div class="tmap"><div class="a">LEFT<br>Points · Gates seal in · Day and time · Health · Food · Water · Fuel</div><div class="b">BREAKING news: how bad the outbreak is</div><div class="c">Weather: January cold and snow</div><div class="e">The story and your 4 choices</div><div class="d">Side mission and your route</div></div>
           <p>Get to the safe zone before the gates seal.</p>`, "Practice a choice ›", () => { step++; show(); });
-        if (step > PRACTICE.length) return frame(`<h2>You're ready</h2><p>Watch your four bars, read the BREAKING news, and check the weather. There's no single right answer: every choice is a trade-off, and you never lose points for a decision.</p>`, "Start my run ›", finish);
+        if (step > PRACTICE.length) return frame(`<h2>You're ready</h2><p>Watch your four bars, read the BREAKING news, and check the weather. There's no single right answer: every choice is a trade-off, and you never lose points for a decision.</p>`, opts.menu ? "Back to menu" : "Start my run ›", finish);
         const P = PRACTICE[step - 1];
         frame(`<h2>Practice ${step}: ${esc(P.title)}</h2><div class="chips"><span>${esc(P.info)}</span></div><p>${esc(P.text)}</p><div class="opts">${P.options.map((o, i) => `<button type="button" data-i="${i}"><b>${"ABCD"[i]}</b> ${esc(o[0])}</button>`).join("")}</div><div id="t-fb"></div>`, "", null);
         const pick = (i) => {
@@ -967,8 +1007,7 @@
   async function introFlow(g) {   // tutorial → fade to black → backstory → fade to black → Day 1 card → the dashboard fades in
     const cur = curtain(94, true);
     try {
-      await tutorial(); if (stale(g)) return;
-      await sleep(400);
+      if (!store.get("ze_skip_tut", false)) { await tutorial(); if (stale(g)) return; await sleep(400); }   // v16: players can turn this off for their device
       const ov = await storyScreen(); if (stale(g)) { ov.remove(); return; }
       await fadeTo(ov, 1, 0, 700); ov.remove();
       hud(g); renderMap($("map"), g);
@@ -1023,7 +1062,7 @@
     c.innerHTML = `<div class="tbc" style="opacity:0"><h1>Zombie <span>Escape</span></h1><h2>TO BE CONTINUED…</h2><p class="text" style="color:#cfd8df">That was the demo. Play the full game to find out what happens next.</p>
       <div class="row" style="justify-content:center;gap:10px"><button class="btn" id="tbc-5">Play 5 days</button><button class="btn" id="tbc-7">Play 7 days</button><button class="btn ghost" id="tbc-menu">Main menu</button></div></div>`;
     fadeTo(c.querySelector(".tbc"), 0, 1, 900); sfx("thump"); playerDemoOn = false;
-    const toMenu = (m) => { c.remove(); current = null; if (m) { mode = m; playDemo = false; store.set("ze_mode", m); store.set("ze_demo", false); } titleScreen(); };
+    const toMenu = (m) => { c.remove(); current = null; if (m) { mode = m; playDemo = false; store.set("ze_mode", m); store.set("ze_demo", false); } if (m) titleScreen(); else showHome(); };
     c.querySelector("#tbc-5").onclick = () => toMenu(5); c.querySelector("#tbc-7").onclick = () => toMenu(7); c.querySelector("#tbc-menu").onclick = () => toMenu(null);
   }
   async function startGame(code, opts = {}) {
@@ -2275,7 +2314,7 @@
     const row = el("div", "controls"), again = el("button", "btn", "Play again as a group"), menu = el("button", "btn ghost", "Main menu");
     const code = group.code, n = group.n, names = group.names.slice();
     again.onclick = () => { group = { n, idx: 0, code, results: [], names }; current = null; askPlayerName(code); };
-    menu.onclick = () => { group = null; current = null; titleScreen(); window.scrollTo(0, 0); };
+    menu.onclick = () => { group = null; current = null; showHome(); };
     row.append(again, menu); card.appendChild(row);
     screen().innerHTML = ""; screen().appendChild(card); window.scrollTo(0, 0); if (group.results && group.results.some((r) => r.ending === "VICTORY")) confetti(); sfx("win");
   }
@@ -2291,5 +2330,5 @@
     return { real: pick(current), replay: snapR };
   }
   window.__ZE_TEST = { fx: FX, runLookup, startDemo, presenterJump, setPresenter, trace: () => trace, push: (it) => { queue.push(it); return flush(current); }, showScene: (sc, kind) => { UI.choose(current, sc, sc.options, kind || "main"); return true; }, replayState, playMinigame: (n, t, m) => { const g = new Z.Game(B, "SLC", 1, null, m || 7); current = g; $("title").classList.add("hidden"); $("game").classList.remove("hidden"); hud(g); return playMinigame(n, t, false, g); }, setPause, K };
-  bindTitle(); titleScreen();
+  bindTitle(); showHome(false);
 })();

@@ -29,13 +29,14 @@ def main():
         for m, ci, code in runs:
             page.goto("http://127.0.0.1:8765/index.html")
             page.evaluate("() => { window.__ZE_SIM_MINIGAMES = true; localStorage.setItem('ze_seen_howto', 'true');localStorage.setItem('ze_test_quick','1'); return 1; }")
-            page.click("#m5" if m == 5 else "#m7")
-            if ci == 1:   # one route per mode in developer mode, then switch it off and on with the toggle
-                page.click("#gear"); page.fill("#devpw", "$@lt3d_Butter"); page.click("#devgo")
+            if ci == 1:   # one route per mode in developer mode, then switch it off and on with the toggle (v16: Settings is a page off the home screen)
+                page.click("#home-settings"); page.wait_for_timeout(900); page.fill("#devpw", "$@lt3d_Butter"); page.click("#devgo")
                 assert page.locator("#dev-toggle").is_checked()
                 page.click("#dev-toggle-row"); assert not page.locator("#dev-toggle").is_checked()
                 page.click("#dev-toggle-row"); assert page.locator("#dev-toggle").is_checked()
-                page.click("#s-close")
+                page.click("#settings-screen [data-back]"); page.wait_for_timeout(900)
+            page.click("#home-start"); page.wait_for_timeout(900)   # v16: home screen first, then the Start screen
+            page.click("#m5" if m == 5 else "#m7")
             if ci == 0:
                 page.wait_for_timeout(600)
                 page.screenshot(path=os.path.join(OUT, f"title_{m}.png"), full_page=True)
@@ -61,9 +62,10 @@ def main():
                         paused_once = True
                     if ci == 2 and not paused_once and step > 3:   # pause -> exit to main menu -> start the same city again
                         page.keyboard.press("p"); page.wait_for_timeout(200)
-                        page.click("text=Exit to main menu"); page.click("text=Yes, exit"); page.wait_for_timeout(300)
-                        if page.locator("#title.hidden").count() or not page.locator(".city").count(): errors.append("exit to menu failed")
+                        page.click("text=Exit to main menu"); page.click("text=Yes, exit"); page.wait_for_timeout(1000)   # v16: the menu fades in
+                        if page.locator("#home.hidden").count(): errors.append("exit to menu failed")
                         paused_once = True
+                        page.click("#home-start"); page.wait_for_timeout(900)
                         page.locator(".city").nth(ci).click(); page.wait_for_timeout(300)
                         continue
                     if ci == 3 and step == 2:   # settings: unit switch updates the scene text in place

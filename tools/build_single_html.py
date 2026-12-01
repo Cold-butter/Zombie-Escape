@@ -6,7 +6,7 @@ html = open(os.path.join(WEB, "index.html"), encoding="utf-8").read()
 def inline(m):
     js = open(os.path.join(WEB, m.group(1)), encoding="utf-8").read().replace("</script", "<\\/script")
     return f"<script>\n/* ---- {m.group(1)} ---- */\n{js}\n</script>"
-out = re.sub(r'<script src="([a-z]+\.js)"></script>', inline, html)
+out = re.sub(r'<script src="([a-z-]+\.js)"></script>', inline, html)
 path = os.path.join(WEB, "zombie_escape_full_game.html")
 open(path, "w", encoding="utf-8").write(out)
 print(f"Wrote {path} ({os.path.getsize(path) / 1024:.0f} KB)")
