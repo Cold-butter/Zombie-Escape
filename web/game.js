@@ -609,7 +609,7 @@
 
   // ================================================================ title screen
   // v16: menu screens. Every move between them fades to black and back.
-  const SCREENS = ["home", "title", "legends-screen", "settings-screen"];
+  const SCREENS = ["home", "title", "legends-screen", "settings-screen", "credits-screen"];
   function menuReset() {
     document.body.classList.remove("end-on", "playing"); demo = null; demoBar(false);
     $("game").classList.add("hidden"); keyHandler = null; BG.setDanger(0);
@@ -625,6 +625,7 @@
   function goStart() { return fadeSwap(() => titleScreen()); }
   function goLegends() { return fadeSwap(async () => { showOnly("legends-screen"); await legendsPage(); }); }
   function goSettings() { return fadeSwap(() => { showOnly("settings-screen"); openSettings($("settings-page")); }); }
+  function goCredits() { return fadeSwap(() => { showOnly("credits-screen"); }); }
   function goHowTo() { return fadeSwap(() => { tutorial({ menu: true }); }); }
   async function legendsPage() {
     const box = $("leg-top"); box.innerHTML = `<p class="hint">Loading…</p>`;
@@ -681,6 +682,7 @@
     $("home-howto").onclick = () => { sfx("select"); goHowTo(); };
     $("home-legends").onclick = () => { sfx("select"); goLegends(); };
     $("home-settings").onclick = () => { sfx("select"); goSettings(); };
+    $("home-credits").onclick = () => { sfx("select"); goCredits(); };
     document.querySelectorAll("[data-back]").forEach((b) => (b.onclick = () => { sfx("click"); showHome(); }));
     $("pausebtn").onclick = () => setPause(!paused);
     $("detbtn").onclick = () => { const d = $("details"), open = d.classList.toggle("hidden") === false; $("detbtn").setAttribute("aria-expanded", open); sfx("click"); };
@@ -934,10 +936,10 @@
   //      Nothing here touches your real game: it runs on its own throwaway Game.
   const RATE = { BEST: ["Best", "100", "best"], OKAY: ["Okay", "50", "okay"], RISKY: ["Risky", "150 if unhurt, 0 if hurt", "risky"], WORST: ["Bad", "0", "bad"] };
   const PRACTICE = [
-    { title: "Low on water", day: 6, I: 0.06, grow: 1.1, temp: 34, snow: 8, hi: () => $("v-water") && $("v-water").closest(".meter"),
+    { title: "Low on water", day: 6, I: 0.06, grow: 1.1, temp: 34, snow: 8,
       set: (g) => { g.water = 19; },
       news: (c) => [`${c}: Moderate`, "Radio, safe zone: “Gates open. Screening takes about 1 hour.”"],
-      coach: ["Check your stats first", "Look at <b>Water</b> on the left (blinking red): less than a day left. When food or water runs out, you lose health every hour. Keep that in mind as you choose."],
+      coach: ["Check your stats first", "Look at <b>Water</b> on the left: less than a day left. When food or water runs out, you lose health every hour. Keep that in mind as you choose."],
       text: "You pull over at a small corner store. The door is open and the lights are off. Something is moving in the back room.",
       options: [
         { text: "Grab water from the cooler by the door and leave", rating: "BEST", hours: 0.5, story: "You grab two cases by the door and you're back in the car in a minute. Nothing followed you.", fx: [["supplies", 0, 0, 45, 0], ["hunger & thirst", 0, -2, -3, 0]] },
@@ -945,9 +947,9 @@
         { text: "Skip it and keep driving", rating: "OKAY", hours: 1.5, miles: 70, story: "You save time, but your water keeps running down with every mile.", fx: [["hunger & thirst", 0, -5, -6, 0], ["fuel used driving", 0, 0, 0, -2.5]] },
         { text: "Trade some fuel with the owner for food and water", rating: "OKAY", hours: 0.5, story: "The owner swaps you food and water for a few gallons of gas. A fair deal, with no risk.", fx: [["trade", 0, 15, 30, -3]] }],
       lesson: ["Watch your stats move", "Your stats slid into the middle and counted to their new values: <b class=\"pos\">green</b> went up, <b class=\"neg\">red</b> went down. Most choices trade one thing for another."] },
-    { title: "The danger is rising", day: 34, set: (g) => { g.water = Math.max(g.water, 50); g.food = Math.max(g.food, 40); }, I: 0.18, grow: 1.8, temp: 30, snow: 8, hi: () => $("breaking"), hi2: () => document.querySelector("#route-card .dangerline"),
+    { title: "The danger is rising", day: 34, set: (g) => { g.water = Math.max(g.water, 50); g.food = Math.max(g.food, 40); }, I: 0.18, grow: 1.8, temp: 30, snow: 8,
       news: (c) => [`${c}: High and rising fast`, "Radio: “Stay away from crowds. Shelters in town are filling up.”"],
-      coach: ["Read the BREAKING news", "The red banner at the top says the outbreak here is <b>High and rising fast</b>. <b>Danger here</b> (right side, also blinking) is how many people around you are infected. The higher it is, the more likely a crowd hides one."],
+      coach: ["Read the BREAKING news", "The red banner at the top says the outbreak here is <b>High and rising fast</b>. <b>Danger here</b> (right side) is how many people around you are infected. The higher it is, the more likely a crowd hides one."],
       text: "A church in town is handing out hot meals tonight. The line is long and people are packed in tight. You could use more food.",
       options: [
         { text: "Line up for a hot meal with the crowd", rating: "RISKY", hurt: true, odds: 35, hours: 1.5, story: "A man in line was infected. He grabs your arm before people pull him away. In a real game, a scratch must be treated within 3 turns.", fx: [["supplies", 0, 25, 10, 0], ["injury", -20, 0, 0, 0]] },
@@ -955,9 +957,9 @@
         { text: "Drive out tonight on the open highway", rating: "OKAY", hours: 2.5, miles: 120, story: "You leave before it gets worse. It costs fuel, but you put miles between you and the outbreak.", fx: [["fuel used driving", 0, 0, 0, -4], ["hunger & thirst", 0, -3, -4, 0]] },
         { text: "Wait a day for things to calm down", rating: "WORST", hours: 24, worse: 0.32, story: "It doesn't calm down. A day later the danger is Severe, and you used a full day of food and water waiting.", fx: [["hunger & thirst", 0, -26, -32, 0]] }],
       lesson: ["Danger changes the odds", "When danger is rising, avoid crowds and keep moving. Waiting rarely helps: the outbreak spreads and the clock keeps running toward the gates sealing."] },
-    { title: "Below freezing", col: "yellow", day: 38, night: true, set: (g) => { g.water = Math.max(g.water, 45); g.food = Math.max(g.food, 40); }, I: 0.06, grow: 1.1, temp: 14, snow: 20, hi: () => $("weather"),
+    { title: "Below freezing", day: 38, night: true, set: (g) => { g.water = Math.max(g.water, 45); g.food = Math.max(g.food, 40); }, I: 0.06, grow: 1.1, temp: 14, snow: 20,
       news: (c) => [`${c}: Moderate`, "Radio: “Snow tonight. Roads icy after dark.”"],
-      coach: ["Check the weather", "The blinking yellow bubble at the top right says <b>14°F, bitter cold</b>. Below 32°F you lose health every hour you're outside or without heat, unless you have a coat or winter gear."],
+      coach: ["Check the weather", "The weather bubble at the top right says <b>14°F, bitter cold</b>. Below 32°F you lose health every hour you're outside or without heat, unless you have a coat or winter gear."],
       text: "It's night and 14°F outside. Snow is coming down, and you need to rest before you drive on.",
       options: [
         { text: "Sleep in the car with the heater running", rating: "BEST", hours: 8, story: "Warm and safe all night, but the heater burns fuel.", fx: [["car heater", 0, 0, 0, -2.5], ["rest", 10, 0, 0, 0], ["hunger & thirst", 0, -9, -11, 0]] },
@@ -968,7 +970,8 @@
   ];
   function tutorial(opts = {}) {
     return new Promise((resolve) => {
-      const save = { pts, snap, lowWarned, hb: heartbeatOn }, total = PRACTICE.length + 3;   // what's where · points and luck · 3 practice choices · ready
+      // v17.1: the overview, scoring and "ready" steps are pop-ups; the three practice choices run on the real game screen
+      const save = { pts, snap, lowWarned, hb: heartbeatOn }, total = PRACTICE.length + 3;
       let gone = false, dont = false, step = 0;
       const pg = new Z.Game(B, opts.code || "JAC", 12345, null, opts.mode || 7);
       if (pg.SL && pg.SL.vehicles && pg.tankNow) { pg.veh = pg.SL.vehicles.start; pg.fuel = Math.min(14, pg.tankNow()); }
@@ -979,66 +982,56 @@
       pts = { choice: 0, streakPts: 0, speed: 0, minigame: 0, cur: 0, best: 0, risky: 0, wins: 0, games: 0, shown: 0, recent: [] }; lowWarned = { food: true, water: true, fuel: true };
       const county = () => placeTitle(pg);
       const draw = () => { hud(pg); const rn = $("runno"); if (rn) rn.textContent = "Practice run"; };
-      const unhi = () => document.querySelectorAll(".tut-hi").forEach((x) => x.classList.remove("tut-hi", "hi-red", "hi-yellow", "hi-green"));
-      const hiOn = (col, ...xs) => { unhi(); xs.forEach((x) => x && x.classList.add("tut-hi", "hi-" + col)); };   // red: a problem, yellow: be careful, green: just look here
+      const ov = el("div", "stage-over"); document.body.appendChild(ov);
+      let popOn = true;
+      const popShow = async () => { if (popOn) return; popOn = true; ov.style.display = ""; await fadeTo(ov, 0, 1, 450); };
+      const popHide = async () => { if (!popOn) return; popOn = false; await fadeTo(ov, 1, 0, 450); if (!popOn) ov.style.display = "none"; };
+      let bb = null;
       const cleanup = () => {
-        unhi(); unlendAll(); screen().innerHTML = ""; document.querySelectorAll(".pop,.flash").forEach((x) => x.remove());
+        unlendAll(); screen().innerHTML = ""; document.querySelectorAll(".pop,.flash").forEach((x) => x.remove());
         const bk = $("breaking"); if (bk) bk.classList.add("hidden");
-        document.body.classList.remove("tut-on"); keyHandler = null;
+        document.body.classList.remove("tut-on"); keyHandler = null; ov.remove(); if (bb) bb.remove();
         pts = save.pts; snap = save.snap; lowWarned = save.lowWarned; heartbeatOn = save.hb;
       };
       const finish = () => { if (gone) return; gone = true; keyHandler = null; if (dont) store.set("ze_skip_tut", true);
         if (opts.menu) { fadeSwap(() => { cleanup(); showOnly("home"); musicState(); }).then(resolve); return; }   // back to the home screen through black
-        const cur = opts.cur; (cur ? fadeTo(cur, 0, 1, 500) : Promise.resolve()).then(() => { cleanup(); resolve(); }); };
-      // the coach note at the top of the middle column
-      const coach = (title, html, extra = "") => {
-        const c = el("div", "coach", `<div class="ctop"><span class="step">How to play · ${step + 1} of ${total}</span>${opts.menu ? "" : `<button class="btn ghost small" id="t-skip" type="button">Skip the tutorial</button>`}</div>
-          <h3>${title}</h3><p>${html}</p>${extra}`);
-        const sk = c.querySelector("#t-skip"); if (sk) sk.onclick = finish;
-        return c;
+        const cur = opts.cur, done = () => { cleanup(); resolve(); };
+        if (popOn) { if (cur) cur.getAnimations().forEach((a) => a.cancel()), (cur.style.opacity = 1); fadeTo(ov, 1, 0, 500).then(done); }
+        else (cur ? fadeTo(cur, 0, 1, 500) : Promise.resolve()).then(done); };
+      const dontBox = () => { if (opts.menu) return null; const lb = el("label", "tut-dont", `<input type="checkbox"> Don’t show this again on this device`); const cb = lb.querySelector("input"); cb.checked = dont; cb.onchange = () => { dont = cb.checked; }; return lb; };
+      const onNext = (btn, go) => { let done = false; const fire = () => { if (done || gone) return; done = true; keyHandler = null; sfx("click"); go(); };
+        btn.onclick = fire; keyHandler = (e) => { if (e.key === "Enter") { fire(); return true; } }; btn.focus({ preventScroll: true }); };
+      // ---- pop-up steps
+      const frame = (inner, nextLabel, go) => {
+        ov.innerHTML = `<div class="tut"><div class="top"><span class="step">How to play · ${step + 1} of ${total}</span>${opts.menu ? "" : `<button class="btn ghost small" id="t-skip" type="button">Skip the tutorial</button>`}</div>${inner}
+          <div class="ctrl"><button class="btn" id="t-next" type="button">${nextLabel}</button></div><p class="note">Practice only: nothing you do here changes your real game.</p></div>`;
+        const sk = ov.querySelector("#t-skip"); if (sk) sk.onclick = finish;
+        const d = dontBox(); if (d) ov.querySelector(".tut").appendChild(d);
+        onNext(ov.querySelector("#t-next"), go);
       };
-      const foot = () => {   // practice note, plus (before a game only) the opt-out
-        const f = el("div", "tut-foot", `<span class="hint">Practice only: nothing you do here changes your real game.</span>`);
-        if (!opts.menu) { const lb = el("label", "tut-dont", `<input type="checkbox" id="t-dont"> Don’t show this again on this device`); const cb = lb.querySelector("input"); cb.checked = dont; cb.onchange = () => { dont = cb.checked; }; f.appendChild(lb); }
-        return f;
-      };
-      const put = (...nodes) => { screen().innerHTML = ""; nodes.forEach((n) => n && screen().appendChild(n)); window.scrollTo({ top: 0, behavior: "smooth" }); };
-      const nextBtn = (card, label, go) => { const row = el("div", "controls"); const b = el("button", "btn", label); b.id = "t-next"; b.type = "button"; row.append(b, el("span", "hint", "Enter to continue")); card.appendChild(row);
-        let done = false; const fire = () => { if (done || gone) return; done = true; keyHandler = null; sfx("click"); go(); }; b.onclick = fire; keyHandler = (e) => { if (e.key === "Enter") { fire(); return true; } }; b.focus({ preventScroll: true }); };
-      // ---- step 1: what's where, one area at a time on the real screen
-      const TOUR = [
-        [() => document.querySelector("#game .dash"), "Your stats: left side", "Points, when the gates seal, the day and time, then <b>health, food, water and fuel</b>. Food and water are shown in days.<br><span class=\"hint\">Blinking boxes show where to look: <b style=\"color:#78dc64\">green</b> just look, <b style=\"color:#f2c14e\">yellow</b> be careful, <b style=\"color:#ff5b4f\">red</b> a problem.</span>"],
-        [() => $("breaking"), "BREAKING news: top", "How bad the outbreak is where you are right now, plus radio news from the road."],
-        [() => document.querySelector("#game .side"), "Weather and route: right side", "The weather where you are, any side mission, and your route with the danger at each stop."],
-        [() => null, "Your choices: middle", "Each scene shows up here. Read it, check your stats, and pick one. In a real game there's a timer."]];
-      const tour = (i) => {
-        const [get, t, h] = TOUR[i]; hiOn("green", get());
-        const card = el("div", "card scene tut-card", `<div class="tag">Practice · ${esc(county())}</div><p class="text">${i < 3 ? "Look at the highlighted area." : "Your choices will appear right here."}</p>`);
-        nextBtn(card, i < 3 ? "Next ›" : "How points work ›", () => (i < 3 ? tour(i + 1) : rules()));
-        put(coach(esc(t), h), card, foot());
-      };
-      // ---- step 2: points and luck, as simple as possible
-      const rules = () => {
-        step = 1; unhi();
-        const card = el("div", "card scene tut-card rules", `<div class="tag">Practice · how scoring and luck work</div>
-          <h2>Points</h2><p class="text">We rated every choice by how it helps you survive the trip:</p>
+      const whatsWhere = () => { step = 0; frame(`<h2>What's where</h2><p>Your stats run down the left side. News is at the top, your choices are in the middle, and the weather, side mission and route are on the right.</p>
+          <div class="tmap"><div class="a">LEFT<br>Points · Gates seal in · Day and time · Health · Food · Water · Fuel</div><div class="b">BREAKING news: how bad the outbreak is</div><div class="c">Weather: January cold and snow</div><div class="e">The story and your 4 choices</div><div class="d">Side mission and your route</div></div>
+          <p>Get to the safe zone before the gates seal.</p>`, "How points work ›", rules); };
+      const rules = () => { step = 1; frame(`<h2>Points and luck</h2><p>We rated every choice by how well it helps you survive the trip:</p>
           <div class="rate-grid">${Object.values(RATE).map(([n, p, c]) => `<div class="rate ${c}"><b>${n}</b><span>${p}${/^\d+$/.test(p) ? " points" : ""}</span></div>`).join("")}</div>
-          <p class="text small">Bonuses: 3 good choices in a row (streak), answering in under 10 seconds, winning mini games, and side missions. You never lose points for a choice.</p>
-          <h2>Luck</h2>
-          <ul class="luck"><li><b>Risky choices roll the dice.</b> Each one has a chance of getting you hurt or scratched. The same choice can go fine one game and badly the next.</li>
+          <p class="small">Bonuses: 3 good choices in a row, answering in under 10 seconds, winning mini games, and side missions. You never lose points for a choice.</p>
+          <ul class="luck"><li><b>Risky choices roll the dice.</b> The same choice can go fine one game and badly the next.</li>
           <li><b>Danger, night and the cold</b> make bad rolls more likely.</li>
-          <li><b>Every second choice</b> rolls for a mini game (once a day). Good choices tilt the roll toward an easier game; risky ones toward a harder one.</li></ul>`);
-        nextBtn(card, "Practice a choice ›", () => scene(0));
-        put(coach("Points and luck", "Why the same choice can score or hurt differently from game to game."), card, foot());
+          <li><b>Every second choice</b> rolls for a mini game (once a day). Good choices tilt it toward an easier game.</li></ul>`, "Practice a choice ›", () => popHide().then(() => !gone && scene(0)).catch(() => {})); scene(0, true); };
+      // ---- live steps: the three practice choices on the real game screen
+      const coach = (title, html) => {
+        const c = el("div", "coach", `<div class="ctop"><span class="step">How to play · ${step + 1} of ${total}</span>${opts.menu ? "" : `<button class="btn ghost small" id="t-skip" type="button">Skip the tutorial</button>`}</div><h3>${title}</h3><p>${html}</p>`);
+        const sk = c.querySelector("#t-skip"); if (sk) sk.onclick = finish; return c;
       };
-      // ---- steps 3-5: practice choices on the live screen
-      const scene = (k) => {
-        step = 2 + k; const P = PRACTICE[k];
-        pg.hour = Math.max(pg.hour, P.day); h0 = pg.hour; I = P.I; grow = P.grow; wx = [P.temp, P.snow];
-        if (P.night) while (!pg.isNight()) pg.hour += 1;
-        if (P.set) P.set(pg);
+      const foot = () => { const f = el("div", "tut-foot", `<span class="hint">Practice only: nothing you do here changes your real game.</span>`); const d = dontBox(); if (d) f.appendChild(d); return f; };
+      const put = (...nodes) => { screen().innerHTML = ""; nodes.forEach((n) => n && screen().appendChild(n)); window.scrollTo({ top: 0, behavior: "smooth" }); };
+      const nextBtn = (card, label, go) => { const row = el("div", "controls"); const b = el("button", "btn", label); b.id = "t-next"; b.type = "button"; row.append(b, el("span", "hint", "Enter to continue")); card.appendChild(row); onNext(b, go); };
+      const scene = (k, prep) => {   // prep: draw it behind the pop-up, without taking the keys
+        const P = PRACTICE[k];
+        if (!prep || k > 0) { pg.hour = Math.max(pg.hour, P.day); if (P.night) while (!pg.isNight()) pg.hour += 1; h0 = pg.hour; I = P.I; grow = P.grow; wx = [P.temp, P.snow]; if (P.set) P.set(pg); }
+        else { pg.hour = P.day; h0 = pg.hour; I = P.I; grow = P.grow; wx = [P.temp, P.snow]; if (P.set) P.set(pg); }
+        if (!prep) step = 2 + k;
         draw(); setBreaking(pg, P.news(county()));
-        hiOn(P.col || "red", P.hi(), P.hi2 && P.hi2());
         const card = el("div", "card scene");
         card.appendChild(el("div", "tag", `Practice · Day ${pg.day()} · ${partOfDay(pg)}`));
         card.appendChild(el("h2", "", esc(county())));
@@ -1048,6 +1041,7 @@
         card.appendChild(list);
         card.appendChild(el("div", "controls", `<span class="hint">A B C D or 1–4 to choose · practice: no timer</span>`));
         put(coach(esc(P.coach[0]), P.coach[1]), card, foot());
+        if (prep) return;
         let picked = false;
         keyHandler = (e) => { const i = "ABCD1234".indexOf(String(e.key).toUpperCase()); if (i < 0) return; pick(i % 4); return true; };
         const pick = async (i) => {
@@ -1063,7 +1057,7 @@
           const got = o.rating === "BEST" ? 100 : o.rating === "OKAY" ? 50 : o.rating === "RISKY" && !o.hurt ? 150 : 0;
           pts.choice += got; pts.cur = got ? pts.cur + 1 : 0;
           if (o.hurt) { if (o.fx.some((x) => x[0] === "road accident")) setTimeout(() => FX.crash(), 200); sfx("bad"); } else if (got) sfx("good");
-          unhi(); draw();
+          draw();
           const R = RATE[o.rating];
           const card2 = el("div", "card");
           card2.appendChild(el("div", "tag", esc(county())));
@@ -1083,23 +1077,18 @@
           });
         };
       };
-      // ---- last step: ready
-      const ready = () => {
-        step = total - 1; unhi();
-        const card = el("div", "card scene tut-card", `<div class="tag">Practice complete · ${fmt(liveScore(pg))} practice points</div><h2>You're ready</h2>
-          <p class="text">Check your stats on the left, read the BREAKING news, and look at the weather before you choose. There's no single right answer: every choice is a trade-off, and risky ones roll the dice.</p>
-          <p class="text">Get to the safe zone before the gates seal.</p>`);
-        nextBtn(card, opts.menu ? "Back to menu" : "Start my run ›", finish);
-        put(coach("That's the game", "Your real run starts with full supplies and a timer on each choice (turn the timer off with Relaxed mode in Settings)."), card, foot());
-      };
-      // set the stage: the real game screen, practice stats
+      const ready = () => { step = total - 1;
+        frame(`<h2>You're ready</h2><p>Check your stats on the left, read the BREAKING news, and look at the weather before you choose. There's no single right answer: every choice is a trade-off, and risky ones roll the dice.</p>
+          <p>Your real run starts with full supplies and a timer on each choice (turn the timer off with Relaxed mode in Settings). Get to the safe zone before the gates seal.</p>`, opts.menu ? "Back to menu" : "Start my run ›", finish);
+        popShow(); };
+      // set the stage: the real game screen sits behind the pop-up
       if (opts.menu) { SCREENS.forEach((x) => $(x).classList.add("hidden")); $("title").classList.add("hidden"); }
       $("game").classList.remove("hidden"); document.body.classList.add("playing", "tut-on");
-      snap = snapshot(pg); draw(); setBreaking(pg, PRACTICE[0].news(county()));
-      if (opts.menu) { const bb = el("button", "back-btn", `<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg> Back`); bb.type = "button"; bb.id = "tut-back"; bb.style.position = "fixed"; bb.style.zIndex = "96"; bb.onclick = () => { bb.remove(); finish(); }; document.body.appendChild(bb);
-        const rm = () => { if (gone) bb.remove(); else setTimeout(rm, 300); }; rm(); }
-      tour(0);
-      if (opts.cur) fadeTo(opts.cur, 1, 0, 700);
+      snap = snapshot(pg); draw();
+      if (opts.menu) { bb = el("button", "back-btn", `<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg> Back`); bb.type = "button"; bb.style.position = "fixed"; bb.style.zIndex = "96"; bb.onclick = finish; document.body.appendChild(bb); }
+      whatsWhere();
+      if (!opts.menu) ov.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600 });
+      if (opts.cur) setTimeout(() => { if (!gone) opts.cur.getAnimations().forEach((a) => a.cancel()), (opts.cur.style.opacity = 0); }, 650);
     });
   }
   // v13.3: smooth fades. One black curtain sits under the intro, so the dashboard never shows until it fades in at the end.

@@ -526,6 +526,7 @@ button.opt.demo-pick{border-color:#7cc4ff;box-shadow:0 0 0 2px rgba(124,196,255,
 .tut{width:min(860px,94vw);max-height:94vh;overflow:auto;background:#121a20;border:1px solid #26333d;border-radius:22px;padding:22px 26px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
 .tut .top{display:flex;justify-content:space-between;align-items:center;gap:12px}.tut .step{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#7cc4ff}
 .tut h2{font:900 28px Sora,Inter,sans-serif;margin:6px 0 8px}.tut p{font-size:16.5px;line-height:1.55;color:#d6dde2}
+.tut .small{font-size:14px;color:#aeb9c2}.tut .luck{font-size:15.5px}
 .tut .note{font-size:13px;color:#93a1ad;margin-top:6px}
 .tut .opts{display:grid;gap:8px;margin:12px 0}.tut .opts button{text-align:left;font:600 16px Inter;padding:12px 14px;border-radius:12px;border:1px solid #33414d;background:#18222a;color:#eef2f4;cursor:pointer}
 .tut .opts button:hover{border-color:#7cc4ff}.tut .opts button.pick{border-color:#4fd1a1;background:rgba(79,209,161,.12)}
@@ -731,15 +732,18 @@ body.end-on #game .side,body.end-on #game .breaking{display:none}
 .leg-badges .bdg{display:flex;align-items:center;gap:10px;padding:7px 12px;margin-top:6px;border-radius:10px;background:var(--s1);border:1px solid var(--line);color:#6b7782;font-size:14px;font-weight:600}
 .leg-badges .bdg.got{background:var(--s3);border-color:var(--sand);color:var(--ink)}
 .leg-badges .bdg span{margin-left:auto;font-size:12px;font-weight:500}.leg-badges .bdg.got span{color:var(--sand)}
+.credits-page{max-width:760px;margin:22px auto 30px;text-align:left}.credits-page h2{font:900 28px Sora,Inter,sans-serif;margin:0 0 6px}
+.credits-page h3{font:800 19px Sora,Inter,sans-serif;color:#e8c27a;margin:20px 0 8px;padding-top:12px;border-top:1px solid #26323c}
+.cr-row{display:grid;gap:3px;padding:9px 0;border-bottom:1px solid rgba(38,50,60,.6)}.cr-row b{color:#eef2f4;font-size:15.5px}.cr-row span{color:#c7d0d7;font-size:14.5px;line-height:1.5}.cr-row i{color:#93a1ad;font-style:normal;font-weight:700}
+.seir{display:flex;align-items:stretch;gap:6px;margin:10px 0;flex-wrap:wrap}.seir div{flex:1;min-width:110px;background:#18222a;border:1px solid #2c3944;border-radius:12px;padding:8px 10px;text-align:center;font-size:14px;font-weight:700}
+.seir div b{display:block;font:900 24px Sora,Inter,sans-serif;color:#78dc64}.seir div small{display:block;font-weight:500;color:#93a1ad;font-size:12px}.seir i{align-self:center;font-style:normal;color:#93a1ad;font-size:20px}
+.cr-list{padding-left:20px;font-size:14.5px;line-height:1.55;color:#d6dde2}.cr-list li{margin:5px 0}
 .settings-page{max-width:640px;margin:22px auto 0}
 .coach{background:linear-gradient(180deg,#1c2630,#141c23);border:1.5px solid #e8c27a;border-radius:16px;padding:12px 16px 13px;margin-bottom:12px;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:fadein .45s ease-out}
 .coach .ctop{display:flex;justify-content:space-between;align-items:center;gap:10px}.coach .step{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#e8c27a}
 .coach h3{font:800 19px Sora,Inter,sans-serif;margin:4px 0 3px;color:#eef2f4}.coach p{font-size:15.5px;line-height:1.5;margin:0;color:#d6dde2}
 .coach b.pos{color:#4fd1a1}.coach b.neg{color:#ff8f7a}
 .tut-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px}.tut-foot .tut-dont{margin-top:0}
-.tut-hi{--hc:232,194,122;outline:3px solid rgba(var(--hc),1)!important;outline-offset:2px;border-radius:14px;animation:tuthi 1.8s ease-in-out infinite;position:relative;z-index:3}
-.tut-hi.hi-red{--hc:255,91,79}.tut-hi.hi-yellow{--hc:242,193,78}.tut-hi.hi-green{--hc:120,220,100}
-@keyframes tuthi{0%,100%{outline-color:rgba(var(--hc),1);box-shadow:0 0 22px 4px rgba(var(--hc),.45),inset 0 0 0 999px rgba(var(--hc),.08)}50%{outline-color:rgba(var(--hc),.15);box-shadow:0 0 0 0 rgba(var(--hc),0),inset 0 0 0 999px rgba(var(--hc),0)}}
 body.tut-on #game .corner{visibility:hidden}
 .opt.chosen{border-color:#e8c27a!important;background:rgba(232,194,122,.12)!important}
 .rate-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 10px}.rate{border-radius:12px;padding:10px 12px;background:#18222a;border:1px solid #2c3944}
@@ -777,6 +781,7 @@ body.tut-on #game .corner{visibility:hidden}
     <button type="button" class="home-item" id="home-howto">How to Play</button>
     <button type="button" class="home-item gold" id="home-legends">Legends of the Road</button>
     <button type="button" class="home-item" id="home-settings">Settings</button>
+    <button type="button" class="home-item" id="home-credits">Credits</button>
   </nav>
   <p class="home-credit">Music: “Zombie Ambiance” (supplied by the project team). Map outlines: U.S. Census Bureau via datamaps. Data: U.S. Census Bureau, NOAA NCEI, OpenStreetMap/OSRM, CDC/ATSDR SVI 2022. The outbreak is fictional. <span id="music-hint">Music starts when you click or press a key.</span></p>
 </section>
@@ -793,6 +798,36 @@ body.tut-on #game .corner{visibility:hidden}
   <button class="back-btn" type="button" data-back="home"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Back</button>
   <h1 class="mini-logo">Zombie Escape</h1>
   <div class="card settings-page" id="settings-page"></div>
+</section>
+<section id="credits-screen" class="screen page hidden">
+  <button class="back-btn" type="button" data-back="home"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Back</button>
+  <h1 class="mini-logo">Zombie Escape</h1>
+  <div class="card credits-page">
+    <h2>Credits</h2>
+    <p class="hint">Zombie Escape was made by Mateo Aceves-Lewis, Tania Alenchery, McKenzie Rogers and Genesis Vasquez for ACC 380K (Predictive Analytics). The outbreak is fictional; the places, weather and roads are real.</p>
+
+    <h3>Music</h3>
+    <div class="cr-row"><b>“Zombie Ambiance”</b><span>Background music, supplied by the project team. Plays on the menus and during the game.</span></div>
+
+    <h3>Data sources</h3>
+    <div class="cr-row"><b>U.S. Census Bureau: county population (2023) and land area (TIGERweb)</b><span><i>Why:</i> crowded places spread an outbreak faster. <i>How:</i> population ÷ land area gives people per square mile, which speeds up or slows down the outbreak in each county.</span></div>
+    <div class="cr-row"><b>NOAA NCEI U.S. Climate Normals, 1991–2020</b><span><i>Why:</i> the trip happens in January. <i>How:</i> each stop's real January temperature and snowfall set the weather bubble, cold damage, slower snowy driving and crash risk.</span></div>
+    <div class="cr-row"><b>OpenStreetMap, through the OSRM routing engine</b><span><i>Why:</i> the trip should be the real distance. <i>How:</i> road miles between every pair of stops on all 7 routes (2,230 to 2,416 miles in all).</span></div>
+    <div class="cr-row"><b>CDC/ATSDR Social Vulnerability Index (SVI), 2022</b><span><i>Why:</i> some places have a harder time evacuating. <i>How:</i> high-SVI counties can trigger gridlock scenes, counties with many residents 65+ trigger the nursing home scene, and age nudges the outbreak speed.</span></div>
+    <div class="cr-row"><b>Published disease studies and CDC rabies guidance</b><span><i>Why:</i> to compare our zombie to real diseases. <i>How:</i> real R0 values (measles, flu, COVID-19, rabies) appear next to the zombie's, and rabies is the model for “treat a bite before symptoms start.”</span></div>
+    <div class="cr-row"><b>EPA fueleconomy.gov</b><span><i>Why:</i> realistic gas use. <i>How:</i> each vehicle's real miles per gallon and tank size.</span></div>
+    <div class="cr-row"><b>U.S. Census Bureau state outlines (via the datamaps library)</b><span><i>Why and how:</i> draws the states on the route maps. Display only.</span></div>
+
+    <h3>SEIR model structure</h3>
+    <p>The outbreak uses SEIR, a standard epidemic model. Every county's population is split into four groups that always add up to 100%:</p>
+    <div class="seir"><div><b>S</b>Susceptible<small>not exposed yet</small></div><i>→</i><div><b>E</b>Exposed<small>bitten, not showing it yet</small></div><i>→</i><div><b>I</b>Infectious<small>turned and spreading</small></div><i>→</i><div><b>R</b>Removed<small>no longer spreading</small></div></div>
+    <ul class="cr-list">
+      <li><b>S → E:</b> spread rate β × S × I. β starts at 1.5 per day and is adjusted for each county by density (Census), January cold (NOAA) and age (SVI), then rises 2% a day through the week.</li>
+      <li><b>E → I:</b> σ = 1 per day (about a 1-day incubation).</li>
+      <li><b>I → R:</b> γ = 0.15 per day, so R0 = β ÷ γ = 10 at the base rate.</li>
+      <li>Solved hour by hour for 16 days. The Infectious share where you are sets the danger level, your infection chance and how scarce supplies are.</li>
+    </ul>
+  </div>
 </section>
 <section id="title" class="screen hidden">
   <button class="back-btn" type="button" data-back="home"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Back</button>

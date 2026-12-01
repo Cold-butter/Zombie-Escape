@@ -17,10 +17,11 @@ def serve():
 
 
 def through_intro(pg, errors, tag):
-    pg.wait_for_selector(".coach", timeout=8000); pg.wait_for_timeout(800)   # v17: the tutorial runs on the real game screen
+    pg.wait_for_selector(".tut", timeout=8000); pg.wait_for_timeout(800)   # v17.1: pop-ups, then practice on the real game screen
     pg.screenshot(path=os.path.join(OUT, f"v13_{tag}_tutorial.png"))
-    for _ in range(5):                                   # what's where (4 areas), then points and luck
-        pg.click("#t-next"); pg.wait_for_timeout(250)
+    for _ in range(2):                                   # what's where, then points and luck
+        pg.click("#t-next"); pg.wait_for_timeout(300)
+    pg.wait_for_timeout(500)
     for _ in range(3):                                   # three practice scenes
         pg.wait_for_selector("#screen button.opt", timeout=4000)
         pg.locator("#screen button.opt").first.click(); pg.wait_for_selector(".changed-tag", timeout=4000)
@@ -90,7 +91,7 @@ def main():
         print("demo scenes:", scenes, "mini games:", games)
         # ---- a normal 7-day run: the same intro, then the game screen
         pg.click("#tbc-7"); pg.wait_for_timeout(300); pg.locator(".city").nth(0).click(); pg.click("#start-go")
-        pg.wait_for_selector(".coach"); pg.click("#t-skip")            # skipping the tutorial is allowed
+        pg.wait_for_selector(".tut"); pg.click("#t-skip")            # skipping the tutorial is allowed
         pg.wait_for_timeout(650)   # v17: the practice screen fades to black first
         # v13.3: from here until the dashboard fades in, something black must cover the screen the whole time
         COVER = "() => [...document.querySelectorAll('.curtain,.story,.stage-over')].some(e => getComputedStyle(e).opacity > 0.95 && e.getBoundingClientRect().width >= innerWidth - 1)"
