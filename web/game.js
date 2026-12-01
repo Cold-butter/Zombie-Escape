@@ -930,61 +930,176 @@
     keyHandler = null; if (bed) bed.stop();
     return ov;
   }
-  // ---- tutorial: what's where, then 3 practice scenes that never touch your real game
+  // ---- v17 tutorial: the real game screen with practice stats. Coach notes sit at the top; your stats slide in and count up or down.
+  //      Nothing here touches your real game: it runs on its own throwaway Game.
+  const RATE = { BEST: ["Best", "100", "best"], OKAY: ["Okay", "50", "okay"], RISKY: ["Risky", "150 if unhurt, 0 if hurt", "risky"], WORST: ["Bad", "0", "bad"] };
   const PRACTICE = [
-    { title: "The corner store", info: "Health 100 · Food 40 · Water 25 · Fuel 10 gal", text: "You pull over at a small corner store. The door is open and the lights are off. Something is moving in the back room.",
-      options: [["Grab water from the cooler by the door and leave", "Water goes up with only a small risk: you're quick, near the exit, and can see what you're doing.", [["+ water", "up"], ["small risk", "down"]]],
-        ["Search the dark back room for canned food", "Food goes up a lot, but searching a place you can't see is how most players get hurt.", [["+ food", "up"], ["health risk", "down"]]],
-        ["Skip it and keep driving", "Nothing gained and nothing lost, but your water stays low. Running out of food or water costs health later.", [["no change", ""], ["water stays low", "down"]]],
-        ["Trade some fuel with the owner for food and water", "A fair trade with almost no risk: you give up fuel to get food and water.", [["+ food, + water", "up"], ["− fuel", "down"]]]],
-      lesson: "Most choices trade one thing for another. Searching unknown places raises food and water but risks your health. Trades cost supplies. Skipping saves time but can leave you short." },
-    { title: "The danger is rising", info: "Danger here: High and rising (+80% tomorrow)", text: "The news says the outbreak in this town is High and spreading fast. A crowded church is handing out hot meals tonight. The highway out of town is still open.",
-      options: [["Line up for a hot meal with the crowd", "Food goes up, but with danger rising, a crowd is the most likely place to get scratched.", [["+ food", "up"], ["infection risk", "down"]]],
-        ["Take a meal to go and eat in your car", "Food goes up while you keep your distance from the crowd. Less risk.", [["+ food", "up"], ["less exposure", "up"]]],
-        ["Drive out tonight on the open highway", "You leave before it gets worse. You use fuel and lose some sleep, but avoid the crowd.", [["− fuel", "down"], ["avoid the outbreak", "up"]]],
-        ["Wait a day for things to calm down", "Rising danger means tomorrow will be worse, not better. Waiting usually costs you.", [["− time", "down"], ["more infected tomorrow", "down"]]]],
-      lesson: "Danger is how many people around you are infected. The higher it is, the more likely a crowd hides someone who is infected, and one scratch can end your run. When danger is rising, avoid crowds and keep moving." },
-    { title: "Below freezing", info: "14°F · bitter cold · snow on the roads", text: "It's night and 14°F outside. You need to rest before you drive on.",
-      options: [["Sleep in the car with the heater running", "Warm and safe, but the heater burns fuel all night.", [["rested", "up"], ["− fuel", "down"]]],
-        ["Sleep in the car with the engine off to save gas", "Saves fuel, but below freezing you lose health every hour you're cold, unless you have a coat or winter gear.", [["fuel saved", "up"], ["− health from the cold", "down"]]],
-        ["Break into a cabin with a wood stove", "Warm and no fuel used, but searching an unknown cabin in the dark is risky.", [["warm", "up"], ["health risk", "down"]]],
-        ["Keep driving through the night", "You save time, but you don't rest, and icy roads at night make crashes more likely.", [["saves time", "up"], ["crash risk", "down"]]]],
-      lesson: "The cold matters. Below 32°F you lose health outdoors or without heat, unless you have a coat or winter gear. Snow and ice slow you down and make crashes more likely, especially at night. Check the weather bubble on the right." },
+    { title: "Low on water", day: 6, I: 0.06, grow: 1.1, temp: 34, snow: 8, hi: () => $("v-water") && $("v-water").closest(".meter"),
+      set: (g) => { g.water = 19; },
+      news: (c) => [`${c}: Moderate`, "Radio, safe zone: “Gates open. Screening takes about 1 hour.”"],
+      coach: ["Check your stats first", "Look at <b>Water</b> on the left (blinking red): less than a day left. When food or water runs out, you lose health every hour. Keep that in mind as you choose."],
+      text: "You pull over at a small corner store. The door is open and the lights are off. Something is moving in the back room.",
+      options: [
+        { text: "Grab water from the cooler by the door and leave", rating: "BEST", hours: 0.5, story: "You grab two cases by the door and you're back in the car in a minute. Nothing followed you.", fx: [["supplies", 0, 0, 45, 0], ["hunger & thirst", 0, -2, -3, 0]] },
+        { text: "Search the dark back room for canned food", rating: "RISKY", hurt: true, odds: 30, hours: 1, story: "You find canned food, but something lunges at you in the dark. You get away with a bad cut, and you still have almost no water.", fx: [["supplies", 0, 35, 0, 0], ["injury", -18, 0, 0, 0], ["hunger & thirst", 0, -3, -4, 0]] },
+        { text: "Skip it and keep driving", rating: "OKAY", hours: 1.5, miles: 70, story: "You save time, but your water keeps running down with every mile.", fx: [["hunger & thirst", 0, -5, -6, 0], ["fuel used driving", 0, 0, 0, -2.5]] },
+        { text: "Trade some fuel with the owner for food and water", rating: "OKAY", hours: 0.5, story: "The owner swaps you food and water for a few gallons of gas. A fair deal, with no risk.", fx: [["trade", 0, 15, 30, -3]] }],
+      lesson: ["Watch your stats move", "Your stats slid into the middle and counted to their new values: <b class=\"pos\">green</b> went up, <b class=\"neg\">red</b> went down. Most choices trade one thing for another."] },
+    { title: "The danger is rising", day: 34, set: (g) => { g.water = Math.max(g.water, 50); g.food = Math.max(g.food, 40); }, I: 0.18, grow: 1.8, temp: 30, snow: 8, hi: () => $("breaking"), hi2: () => document.querySelector("#route-card .dangerline"),
+      news: (c) => [`${c}: High and rising fast`, "Radio: “Stay away from crowds. Shelters in town are filling up.”"],
+      coach: ["Read the BREAKING news", "The red banner at the top says the outbreak here is <b>High and rising fast</b>. <b>Danger here</b> (right side, also blinking) is how many people around you are infected. The higher it is, the more likely a crowd hides one."],
+      text: "A church in town is handing out hot meals tonight. The line is long and people are packed in tight. You could use more food.",
+      options: [
+        { text: "Line up for a hot meal with the crowd", rating: "RISKY", hurt: true, odds: 35, hours: 1.5, story: "A man in line was infected. He grabs your arm before people pull him away. In a real game, a scratch must be treated within 3 turns.", fx: [["supplies", 0, 25, 10, 0], ["injury", -20, 0, 0, 0]] },
+        { text: "Take a meal to go and eat in your car", rating: "BEST", hours: 1, story: "You grab a plate at the door and eat with the doors locked. Food without the crowd.", fx: [["supplies", 0, 20, 8, 0]] },
+        { text: "Drive out tonight on the open highway", rating: "OKAY", hours: 2.5, miles: 120, story: "You leave before it gets worse. It costs fuel, but you put miles between you and the outbreak.", fx: [["fuel used driving", 0, 0, 0, -4], ["hunger & thirst", 0, -3, -4, 0]] },
+        { text: "Wait a day for things to calm down", rating: "WORST", hours: 24, worse: 0.32, story: "It doesn't calm down. A day later the danger is Severe, and you used a full day of food and water waiting.", fx: [["hunger & thirst", 0, -26, -32, 0]] }],
+      lesson: ["Danger changes the odds", "When danger is rising, avoid crowds and keep moving. Waiting rarely helps: the outbreak spreads and the clock keeps running toward the gates sealing."] },
+    { title: "Below freezing", col: "yellow", day: 38, night: true, set: (g) => { g.water = Math.max(g.water, 45); g.food = Math.max(g.food, 40); }, I: 0.06, grow: 1.1, temp: 14, snow: 20, hi: () => $("weather"),
+      news: (c) => [`${c}: Moderate`, "Radio: “Snow tonight. Roads icy after dark.”"],
+      coach: ["Check the weather", "The blinking yellow bubble at the top right says <b>14°F, bitter cold</b>. Below 32°F you lose health every hour you're outside or without heat, unless you have a coat or winter gear."],
+      text: "It's night and 14°F outside. Snow is coming down, and you need to rest before you drive on.",
+      options: [
+        { text: "Sleep in the car with the heater running", rating: "BEST", hours: 8, story: "Warm and safe all night, but the heater burns fuel.", fx: [["car heater", 0, 0, 0, -2.5], ["rest", 10, 0, 0, 0], ["hunger & thirst", 0, -9, -11, 0]] },
+        { text: "Sleep in the car with the engine off to save gas", rating: "WORST", hours: 8, story: "You save gas, but the cold gets into the car. You wake up stiff and shaking.", fx: [["cold", -15, 0, 0, 0], ["hunger & thirst", 0, -9, -11, 0]] },
+        { text: "Break into a cabin with a wood stove", rating: "RISKY", hurt: false, odds: 30, hours: 8, story: "The cabin was empty this time, and the stove kept you warm all night. In the dark, it could just as easily have gone the other way.", fx: [["rest", 10, 0, 0, 0], ["hunger & thirst", 0, -9, -11, 0]] },
+        { text: "Keep driving through the night", rating: "RISKY", hurt: true, odds: 25, hours: 4, miles: 180, story: "You make good time until the car slides on black ice into a guardrail. You're shaken up, and you never rested.", fx: [["fuel used driving", 0, 0, 0, -6], ["road accident", -12, 0, 0, 0], ["hunger & thirst", 0, -4, -6, 0]] }],
+      lesson: ["Cold, snow and night all matter", "Heat costs fuel, the cold costs health, and icy roads at night make crashes more likely."] },
   ];
   function tutorial(opts = {}) {
     return new Promise((resolve) => {
-      const ov = el("div", "stage-over" + (opts.menu ? "" : " fadein")); document.body.appendChild(ov);
-      let step = 0; const total = PRACTICE.length + 2;
-      let gone = false, dont = false;
+      const save = { pts, snap, lowWarned, hb: heartbeatOn }, total = PRACTICE.length + 3;   // what's where · points and luck · 3 practice choices · ready
+      let gone = false, dont = false, step = 0;
+      const pg = new Z.Game(B, opts.code || "JAC", 12345, null, opts.mode || 7);
+      if (pg.SL && pg.SL.vehicles && pg.tankNow) { pg.veh = pg.SL.vehicles.start; pg.fuel = Math.min(14, pg.tankNow()); }
+      pg.hard = false; pg.mission = null; pg.food = 65; pg.health = 100;
+      let I = 0.06, grow = 1.1, h0 = 0, wx = [34, 8];
+      pg.local = function () { return [0, 0, this.hour >= h0 + 20 ? Math.min(0.6, I * grow) : I]; };
+      pg.weather = () => wx;
+      pts = { choice: 0, streakPts: 0, speed: 0, minigame: 0, cur: 0, best: 0, risky: 0, wins: 0, games: 0, shown: 0, recent: [] }; lowWarned = { food: true, water: true, fuel: true };
+      const county = () => placeTitle(pg);
+      const draw = () => { hud(pg); const rn = $("runno"); if (rn) rn.textContent = "Practice run"; };
+      const unhi = () => document.querySelectorAll(".tut-hi").forEach((x) => x.classList.remove("tut-hi", "hi-red", "hi-yellow", "hi-green"));
+      const hiOn = (col, ...xs) => { unhi(); xs.forEach((x) => x && x.classList.add("tut-hi", "hi-" + col)); };   // red: a problem, yellow: be careful, green: just look here
+      const cleanup = () => {
+        unhi(); unlendAll(); screen().innerHTML = ""; document.querySelectorAll(".pop,.flash").forEach((x) => x.remove());
+        const bk = $("breaking"); if (bk) bk.classList.add("hidden");
+        document.body.classList.remove("tut-on"); keyHandler = null;
+        pts = save.pts; snap = save.snap; lowWarned = save.lowWarned; heartbeatOn = save.hb;
+      };
       const finish = () => { if (gone) return; gone = true; keyHandler = null; if (dont) store.set("ze_skip_tut", true);
-        if (opts.menu) { fadeSwap(() => { ov.remove(); showOnly("home"); }).then(resolve); return; }   // v16: back to the home screen through black
-        fadeTo(ov, 1, 0, 500).then(() => { ov.remove(); resolve(); }); };
-      const frame = (inner, nextLabel, onNext) => {
-        ov.innerHTML = `<div class="tut"><div class="top"><span class="step">How to play · ${step + 1} of ${total}</span><button class="btn ghost small" id="t-skip" type="button">Skip the tutorial</button></div>${inner}
-          <div class="ctrl">${nextLabel ? `<button class="btn" id="t-next" type="button">${nextLabel}</button>` : ""}</div><p class="note">Practice only: nothing you do here changes your real game.</p></div>`;
-        if (opts.menu) { const sk = ov.querySelector("#t-skip"); sk.remove(); const bb = el("button", "back-btn", `<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Back`); bb.type = "button"; bb.style.position = "fixed"; bb.onclick = finish; ov.prepend(bb); }
-        else { ov.querySelector("#t-skip").onclick = finish;   // v16: only before a game can the player turn the tutorial off for this device
-          const lb = el("label", "tut-dont", `<input type="checkbox" id="t-dont"> Don’t show this again on this device`); ov.querySelector(".tut").appendChild(lb);
-          const cb = lb.querySelector("input"); cb.checked = dont; cb.onchange = () => { dont = cb.checked; }; }
-        const nb = ov.querySelector("#t-next"); if (nb) { nb.onclick = onNext; keyHandler = (e) => { if (e.key === "Enter") { onNext(); return true; } }; } else keyHandler = null;
+        if (opts.menu) { fadeSwap(() => { cleanup(); showOnly("home"); musicState(); }).then(resolve); return; }   // back to the home screen through black
+        const cur = opts.cur; (cur ? fadeTo(cur, 0, 1, 500) : Promise.resolve()).then(() => { cleanup(); resolve(); }); };
+      // the coach note at the top of the middle column
+      const coach = (title, html, extra = "") => {
+        const c = el("div", "coach", `<div class="ctop"><span class="step">How to play · ${step + 1} of ${total}</span>${opts.menu ? "" : `<button class="btn ghost small" id="t-skip" type="button">Skip the tutorial</button>`}</div>
+          <h3>${title}</h3><p>${html}</p>${extra}`);
+        const sk = c.querySelector("#t-skip"); if (sk) sk.onclick = finish;
+        return c;
       };
-      const show = () => {
-        if (step === 0) return frame(`<h2>What's where</h2><p>Your stats run down the left side. News is at the top, your choices are in the middle, and the weather, side mission and route are on the right.</p>
-          <div class="tmap"><div class="a">LEFT<br>Points · Gates seal in · Day and time · Health · Food · Water · Fuel</div><div class="b">BREAKING news: how bad the outbreak is</div><div class="c">Weather: January cold and snow</div><div class="e">The story and your 4 choices</div><div class="d">Side mission and your route</div></div>
-          <p>Get to the safe zone before the gates seal.</p>`, "Practice a choice ›", () => { step++; show(); });
-        if (step > PRACTICE.length) return frame(`<h2>You're ready</h2><p>Watch your four bars, read the BREAKING news, and check the weather. There's no single right answer: every choice is a trade-off, and you never lose points for a decision.</p>`, opts.menu ? "Back to menu" : "Start my run ›", finish);
-        const P = PRACTICE[step - 1];
-        frame(`<h2>Practice ${step}: ${esc(P.title)}</h2><div class="chips"><span>${esc(P.info)}</span></div><p>${esc(P.text)}</p><div class="opts">${P.options.map((o, i) => `<button type="button" data-i="${i}"><b>${"ABCD"[i]}</b> ${esc(o[0])}</button>`).join("")}</div><div id="t-fb"></div>`, "", null);
-        const pick = (i) => {
-          const o = P.options[i]; ov.querySelectorAll(".opts button").forEach((b, j) => { b.classList.toggle("pick", j === i); b.disabled = true; });
-          ov.querySelector("#t-fb").innerHTML = `<div class="fb">${esc(o[1])}<div class="chips">${o[2].map(([t, c]) => `<span class="${c}">${esc(t)}</span>`).join("")}</div></div><div class="fb"><b>Lesson:</b> ${esc(P.lesson)}</div>`;
-          const c = ov.querySelector(".ctrl"); c.innerHTML = `<button class="btn" id="t-next" type="button">${step === PRACTICE.length ? "Finish ›" : "Next practice ›"}</button>`;
-          const go = () => { step++; show(); }; c.querySelector("#t-next").onclick = go; keyHandler = (e) => { if (e.key === "Enter") { go(); return true; } };
+      const foot = () => {   // practice note, plus (before a game only) the opt-out
+        const f = el("div", "tut-foot", `<span class="hint">Practice only: nothing you do here changes your real game.</span>`);
+        if (!opts.menu) { const lb = el("label", "tut-dont", `<input type="checkbox" id="t-dont"> Don’t show this again on this device`); const cb = lb.querySelector("input"); cb.checked = dont; cb.onchange = () => { dont = cb.checked; }; f.appendChild(lb); }
+        return f;
+      };
+      const put = (...nodes) => { screen().innerHTML = ""; nodes.forEach((n) => n && screen().appendChild(n)); window.scrollTo({ top: 0, behavior: "smooth" }); };
+      const nextBtn = (card, label, go) => { const row = el("div", "controls"); const b = el("button", "btn", label); b.id = "t-next"; b.type = "button"; row.append(b, el("span", "hint", "Enter to continue")); card.appendChild(row);
+        let done = false; const fire = () => { if (done || gone) return; done = true; keyHandler = null; sfx("click"); go(); }; b.onclick = fire; keyHandler = (e) => { if (e.key === "Enter") { fire(); return true; } }; b.focus({ preventScroll: true }); };
+      // ---- step 1: what's where, one area at a time on the real screen
+      const TOUR = [
+        [() => document.querySelector("#game .dash"), "Your stats: left side", "Points, when the gates seal, the day and time, then <b>health, food, water and fuel</b>. Food and water are shown in days.<br><span class=\"hint\">Blinking boxes show where to look: <b style=\"color:#78dc64\">green</b> just look, <b style=\"color:#f2c14e\">yellow</b> be careful, <b style=\"color:#ff5b4f\">red</b> a problem.</span>"],
+        [() => $("breaking"), "BREAKING news: top", "How bad the outbreak is where you are right now, plus radio news from the road."],
+        [() => document.querySelector("#game .side"), "Weather and route: right side", "The weather where you are, any side mission, and your route with the danger at each stop."],
+        [() => null, "Your choices: middle", "Each scene shows up here. Read it, check your stats, and pick one. In a real game there's a timer."]];
+      const tour = (i) => {
+        const [get, t, h] = TOUR[i]; hiOn("green", get());
+        const card = el("div", "card scene tut-card", `<div class="tag">Practice · ${esc(county())}</div><p class="text">${i < 3 ? "Look at the highlighted area." : "Your choices will appear right here."}</p>`);
+        nextBtn(card, i < 3 ? "Next ›" : "How points work ›", () => (i < 3 ? tour(i + 1) : rules()));
+        put(coach(esc(t), h), card, foot());
+      };
+      // ---- step 2: points and luck, as simple as possible
+      const rules = () => {
+        step = 1; unhi();
+        const card = el("div", "card scene tut-card rules", `<div class="tag">Practice · how scoring and luck work</div>
+          <h2>Points</h2><p class="text">We rated every choice by how it helps you survive the trip:</p>
+          <div class="rate-grid">${Object.values(RATE).map(([n, p, c]) => `<div class="rate ${c}"><b>${n}</b><span>${p}${/^\d+$/.test(p) ? " points" : ""}</span></div>`).join("")}</div>
+          <p class="text small">Bonuses: 3 good choices in a row (streak), answering in under 10 seconds, winning mini games, and side missions. You never lose points for a choice.</p>
+          <h2>Luck</h2>
+          <ul class="luck"><li><b>Risky choices roll the dice.</b> Each one has a chance of getting you hurt or scratched. The same choice can go fine one game and badly the next.</li>
+          <li><b>Danger, night and the cold</b> make bad rolls more likely.</li>
+          <li><b>Every second choice</b> rolls for a mini game (once a day). Good choices tilt the roll toward an easier game; risky ones toward a harder one.</li></ul>`);
+        nextBtn(card, "Practice a choice ›", () => scene(0));
+        put(coach("Points and luck", "Why the same choice can score or hurt differently from game to game."), card, foot());
+      };
+      // ---- steps 3-5: practice choices on the live screen
+      const scene = (k) => {
+        step = 2 + k; const P = PRACTICE[k];
+        pg.hour = Math.max(pg.hour, P.day); h0 = pg.hour; I = P.I; grow = P.grow; wx = [P.temp, P.snow];
+        if (P.night) while (!pg.isNight()) pg.hour += 1;
+        if (P.set) P.set(pg);
+        draw(); setBreaking(pg, P.news(county()));
+        hiOn(P.col || "red", P.hi(), P.hi2 && P.hi2());
+        const card = el("div", "card scene");
+        card.appendChild(el("div", "tag", `Practice · Day ${pg.day()} · ${partOfDay(pg)}`));
+        card.appendChild(el("h2", "", esc(county())));
+        card.appendChild(el("p", "text", esc(P.text)));
+        const list = el("div", "opts"), LET = "ABCD";
+        const btns = P.options.map((o, i) => { const b = el("button", "opt", `<span class="k">${LET[i]}</span><span>${esc(o.text)}</span>`); b.type = "button"; b.onclick = () => pick(i); list.appendChild(b); return b; });
+        card.appendChild(list);
+        card.appendChild(el("div", "controls", `<span class="hint">A B C D or 1–4 to choose · practice: no timer</span>`));
+        put(coach(esc(P.coach[0]), P.coach[1]), card, foot());
+        let picked = false;
+        keyHandler = (e) => { const i = "ABCD1234".indexOf(String(e.key).toUpperCase()); if (i < 0) return; pick(i % 4); return true; };
+        const pick = async (i) => {
+          if (picked || gone) return; picked = true; keyHandler = null; sfx("click");
+          btns.forEach((b, j) => { b.disabled = true; b.classList.toggle("chosen", j === i); });
+          const o = P.options[i];
+          await sleep(350); if (gone) return;
+          snap = snapshot(pg);
+          for (const [src, h, f, w, fu] of o.fx) pg.change(src, h, f, w, fu);
+          if (o.miles) pg.miles = Math.min(pg.totalMi - 1, pg.miles + o.miles);
+          pg.hour += o.hours;
+          if (o.worse) { I = o.worse; grow = 1.2; h0 = pg.hour; setBreaking(pg, [`${county()}: Severe and still rising`, "Radio: “Do not stop in town.”"]); }
+          const got = o.rating === "BEST" ? 100 : o.rating === "OKAY" ? 50 : o.rating === "RISKY" && !o.hurt ? 150 : 0;
+          pts.choice += got; pts.cur = got ? pts.cur + 1 : 0;
+          if (o.hurt) { if (o.fx.some((x) => x[0] === "road accident")) setTimeout(() => FX.crash(), 200); sfx("bad"); } else if (got) sfx("good");
+          unhi(); draw();
+          const R = RATE[o.rating];
+          const card2 = el("div", "card");
+          card2.appendChild(el("div", "tag", esc(county())));
+          card2.appendChild(el("div", "chose", `You chose: <b>${esc(o.text)}</b>`));
+          card2.appendChild(el("p", "explain", esc(o.story)));
+          const luck = o.rating === "BEST" ? `<b>Best choice: +100 points.</b> One of the smartest choices for surviving the trip.` : o.rating === "OKAY" ? `<b>Okay choice: +50 points.</b> A sensible, safe choice.` : o.rating === "WORST" ? `<b>Bad choice: 0 points.</b> Other choices were safer for the trip.` : o.hurt ? `<b>Risky choice, bad roll.</b> It had about a ${o.odds}% chance of going wrong, and this time it did, so 0 points. Next game the same choice might go fine.` : `<b>Risky choice, lucky roll.</b> It had about a ${o.odds}% chance of going wrong, but you got away unhurt: +150 points. Next game you might not be so lucky.`;
+          card2.appendChild(el("div", "why tut-luck " + (o.rating === "RISKY" ? (o.hurt ? "neg" : "pos") : R[2]), luck));
+          card2.appendChild(el("div", "tag changed-tag", `What changed · ${esc(whereNow(pg))}`));
+          card2.appendChild(statTiles(pg, false, got));
+          const why = changeLines(pg); if (why) card2.appendChild(why);
+          put(coach(esc(P.lesson[0]), P.lesson[1]), card2, foot());
+          lendStats(card2);
+          nextBtn(card2, k + 1 < PRACTICE.length ? "Next practice ›" : "Finish ›", async () => {
+            card2.querySelectorAll(".controls").forEach((x) => x.remove());
+            await returnStats(card2); if (gone) return;
+            if (k + 1 < PRACTICE.length) scene(k + 1); else ready();
+          });
         };
-        ov.querySelectorAll(".opts button").forEach((b) => (b.onclick = () => pick(+b.dataset.i)));
-        keyHandler = (e) => { const i = "ABCD1234".indexOf(e.key.toUpperCase()) % 4; if ("ABCD1234".includes(e.key.toUpperCase()) && i >= 0) { pick(i); return true; } };
       };
-      show();
+      // ---- last step: ready
+      const ready = () => {
+        step = total - 1; unhi();
+        const card = el("div", "card scene tut-card", `<div class="tag">Practice complete · ${fmt(liveScore(pg))} practice points</div><h2>You're ready</h2>
+          <p class="text">Check your stats on the left, read the BREAKING news, and look at the weather before you choose. There's no single right answer: every choice is a trade-off, and risky ones roll the dice.</p>
+          <p class="text">Get to the safe zone before the gates seal.</p>`);
+        nextBtn(card, opts.menu ? "Back to menu" : "Start my run ›", finish);
+        put(coach("That's the game", "Your real run starts with full supplies and a timer on each choice (turn the timer off with Relaxed mode in Settings)."), card, foot());
+      };
+      // set the stage: the real game screen, practice stats
+      if (opts.menu) { SCREENS.forEach((x) => $(x).classList.add("hidden")); $("title").classList.add("hidden"); }
+      $("game").classList.remove("hidden"); document.body.classList.add("playing", "tut-on");
+      snap = snapshot(pg); draw(); setBreaking(pg, PRACTICE[0].news(county()));
+      if (opts.menu) { const bb = el("button", "back-btn", `<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg> Back`); bb.type = "button"; bb.id = "tut-back"; bb.style.position = "fixed"; bb.style.zIndex = "96"; bb.onclick = () => { bb.remove(); finish(); }; document.body.appendChild(bb);
+        const rm = () => { if (gone) bb.remove(); else setTimeout(rm, 300); }; rm(); }
+      tour(0);
+      if (opts.cur) fadeTo(opts.cur, 1, 0, 700);
     });
   }
   // v13.3: smooth fades. One black curtain sits under the intro, so the dashboard never shows until it fades in at the end.
@@ -1007,7 +1122,7 @@
   async function introFlow(g) {   // tutorial → fade to black → backstory → fade to black → Day 1 card → the dashboard fades in
     const cur = curtain(94, true);
     try {
-      if (!store.get("ze_skip_tut", false)) { await tutorial(); if (stale(g)) return; await sleep(400); }   // v16: players can turn this off for their device
+      if (!store.get("ze_skip_tut", false)) { cur.style.pointerEvents = "none"; await tutorial({ cur, code: g.code, mode: g.mode }); cur.style.pointerEvents = ""; if (stale(g)) return; await sleep(400); }   // v16: players can turn this off for their device
       const ov = await storyScreen(); if (stale(g)) { ov.remove(); return; }
       await fadeTo(ov, 1, 0, 700); ov.remove();
       hud(g); renderMap($("map"), g);
@@ -1078,7 +1193,7 @@
     g.hard = demo ? false : hard; applyPerk(g, demo || pdemo ? "" : startPerk);
     if (g.SL && g.SL.vehicles && g.tankNow) { g.veh = g.SL.vehicles.start; g.fuel = Math.min(g.fuel, g.tankNow()); }   // show the real starting tank from the first frame
     runId = newRunId(); runDetail = [];
-    current = g; queue.length = 0; healthLog = []; runLog = []; moments = []; visited = []; forkStats = null; storyWhy = null; paused = false; softPaused = false; pausedTotal = 0; lastResume = -1e9;
+    current = g; queue.length = 0; leadPrev = null; healthLog = []; runLog = []; moments = []; visited = []; forkStats = null; storyWhy = null; paused = false; softPaused = false; pausedTotal = 0; lastResume = -1e9;
     trace = { code, seed, mode, hard, perk: startPerk, choices: [], games: [], parts: [], opts: [] };
     pts = { choice: 0, streakPts: 0, speed: 0, minigame: 0, cur: 0, best: 0, risky: 0, wins: 0, games: 0, shown: 0, recent: [] };
     oddsHist = []; oddsJob++; lowWarned = {}; setOdds(null);
@@ -1652,6 +1767,34 @@
     snap = snapshot(g);
   }
 
+  // v17: a short lead-in line so scenes read as one trip: why you're in the car, out of it, or on foot
+  let leadPrev = null;
+  const LEAD_KINDS = ["main", "local", "event", "callback", "detour", "surprise", "story", "companion", "fallback", "branch"];
+  const ROAD_RE = /\b(road|roads|highway|interstate|I-\d+|pass|canyon|bridge|traffic|cars?|truck|gauge|tank|shoulder|driv\w*|lanes?|turnpike|ramps?|pileup|interchange|checkpoint|spike strip|tire|engine|windshield|exit|route|freeway|blizzard|whiteout|gas station|toll)\b/i;
+  const pickOne = (id, list) => { let h = 0; for (const c of String(id)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return list[h % list.length]; };
+  function leadFor(g, s, kind) {
+    if (!LEAD_KINDS.includes(kind) || !g.place || !g.stops) return "";
+    const pl = g.place, atStop = pl.a === pl.b, key = `${pl.a}-${pl.b}`, town = String((g.stops[atStop ? pl.a : pl.b] || {}).label || "town").split(",")[0];
+    const from = String((g.stops[pl.a] || {}).label || "town").split(",")[0];
+    const road = ROAD_RE.test(String(s.text || "")), car = !!g.vehicle, prev = leadPrev;
+    leadPrev = { key, road, car, id: s.id };
+    if (!prev) return "";
+    const moved = prev.key !== key, id = s.id || "";
+    if (!car) {
+      if (prev.car) return "With no car now, you go on on foot.";
+      return moved ? pickOne(id, [`On foot, you make it to ${atStop ? town : "the next stretch of road"}.`, "You keep walking, staying off the open road when you can.", `Hours of walking later, you reach ${atStop ? town : "another stretch of road"}.`]) : "";
+    }
+    if (road) {
+      if (!prev.road && !moved) return pickOne(id, [`Back in the car, you head out of ${from}.`, "You get back in the car and pull onto the road.", "You lock up, start the engine, and drive on."]);
+      if (!prev.road) return pickOne(id, ["Back in the car, you keep driving.", "You get back on the road.", "You climb back in the car and drive on."]);
+      if (moved && atStop) return pickOne(id, [`You drive on toward ${town}.`, `Back on the road toward ${town}.`]);
+      return "";
+    }
+    // a place: a store, a shelter, a landmark. Say why you stopped and got out.
+    if (atStop && moved) return pickOne(id, [`You reach ${town}, park on a side street, and get out to look around on foot.`, `You roll into ${town} and leave the car where you can see it. You go the rest of the way on foot.`, `In ${town}, you park near the edge of town and walk in to see what's left.`, `You pull into ${town} and ask a man boarding up his window where to find supplies. He points you here.`]);
+    if (atStop) return prev.road ? pickOne(id, [`Before you leave ${town}, you stop and get out to check one more place.`, `You circle back through ${town} and park to take a look.`]) : pickOne(id, [`Still in ${town}, you drive a few blocks to check another spot.`, `You walk a few more blocks through ${town}.`]);
+    return pickOne(id, ["Down the road, something makes you pull over and get out.", `A few hours out of ${from}, you stop the car and get out to take a look.`, "Driving on, you pull off the road to check it out on foot.", "You need a break from the road, so you pull off and get out."]);
+  }
   const UI = {
     async choose(g, s, opts, kind) {
       if (stale(g)) return never();
@@ -1668,6 +1811,7 @@
         const tp = tip(trace && trace.choices.length === 0 ? "first" : { route: "route", mission: "mission", rescue: "rescue", wound: "wound" }[kind] || "") ;   // v15: the Details tip is gone with the Details button if (tp) card.appendChild(tp);
         s.__where = PLACE_KINDS.includes(kind) ? placeTitle(g) : null;
         card.appendChild(el("h2", "", s.__where ? esc(s.__where) : T(s.title)));
+        { const ld = leadFor(g, s, kind); if (ld) card.appendChild(el("div", "lead", esc(ld))); }
         if (s.because) card.appendChild(el("div", "because", T(s.because)));
         if (kind === "wound") card.appendChild(el("div", "because", `Turns left to treat it: <b>${g.woundDue}</b>. ${g.flags.some((f) => B.cure_flags.includes(f)) ? "You have medicine." : "You don't have medicine, but a pharmacy or clinic in town can treat it."}`));
         const rk = /^RS-WATER/.test(s.id) ? "water" : "food", rd = fmtD(toDays(g, rk, Math.max(0, rk === "water" ? g.water : g.food)));   // v14: rescue scenes say how many days you have left

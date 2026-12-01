@@ -17,13 +17,16 @@ def serve():
 
 
 def through_intro(pg, errors, tag):
-    pg.wait_for_selector(".tut", timeout=8000)
+    pg.wait_for_selector(".coach", timeout=8000); pg.wait_for_timeout(800)   # v17: the tutorial runs on the real game screen
     pg.screenshot(path=os.path.join(OUT, f"v13_{tag}_tutorial.png"))
+    for _ in range(5):                                   # what's where (4 areas), then points and luck
+        pg.click("#t-next"); pg.wait_for_timeout(250)
     for _ in range(3):                                   # three practice scenes
-        pg.click("#t-next"); pg.wait_for_selector(".tut .opts button", timeout=4000)
-        pg.locator(".tut .opts button").first.click(); pg.wait_for_selector(".tut .fb")
+        pg.wait_for_selector("#screen button.opt", timeout=4000)
+        pg.locator("#screen button.opt").first.click(); pg.wait_for_selector(".changed-tag", timeout=4000)
+        pg.wait_for_timeout(300); pg.click("#t-next"); pg.wait_for_timeout(700)
     pg.screenshot(path=os.path.join(OUT, f"v13_{tag}_practice.png"))
-    pg.click("#t-next"); pg.wait_for_timeout(200); pg.click("#t-next")   # "You're ready" → start
+    pg.click("#t-next")                                  # "You're ready" → start
     pg.wait_for_selector(".story", timeout=5000); pg.wait_for_timeout(2600)
     pg.screenshot(path=os.path.join(OUT, f"v13_{tag}_story.png"))
     texts = []
@@ -47,6 +50,7 @@ def main():
         b = p.chromium.launch()
         pg = b.new_page(viewport={"width": 1440, "height": 900}); pg.on("pageerror", lambda e: errors.append(str(e)))
         pg.goto("http://127.0.0.1:8790/index.html"); pg.wait_for_timeout(600)
+        pg.click("#home-start"); pg.wait_for_timeout(1000)   # v16: the home screen comes first
         order = [pg.locator("#mDemo").locator("xpath=..").locator("button").nth(i).inner_text() for i in range(3)]
         if order != ["Demo", "5 days", "7 days"]: errors.append(f"menu order {order}")
         if not pg.locator("#start-go[disabled]").count(): errors.append("Start game should wait for a route")
@@ -86,7 +90,8 @@ def main():
         print("demo scenes:", scenes, "mini games:", games)
         # ---- a normal 7-day run: the same intro, then the game screen
         pg.click("#tbc-7"); pg.wait_for_timeout(300); pg.locator(".city").nth(0).click(); pg.click("#start-go")
-        pg.wait_for_selector(".tut"); pg.click("#t-skip")            # skipping the tutorial is allowed
+        pg.wait_for_selector(".coach"); pg.click("#t-skip")            # skipping the tutorial is allowed
+        pg.wait_for_timeout(650)   # v17: the practice screen fades to black first
         # v13.3: from here until the dashboard fades in, something black must cover the screen the whole time
         COVER = "() => [...document.querySelectorAll('.curtain,.story,.stage-over')].some(e => getComputedStyle(e).opacity > 0.95 && e.getBoundingClientRect().width >= innerWidth - 1)"
         def watch(ms):

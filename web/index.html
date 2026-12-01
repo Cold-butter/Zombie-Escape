@@ -235,6 +235,7 @@ body.mg-on .mg-simple{font-size:15px;padding:6px 12px;margin:2px 0 6px}
 body.devmode .odds{display:inline-flex}
 .odds .gauge{width:90px;height:8px;border-radius:5px;background:var(--s3);overflow:hidden}.odds .gauge b{display:block;height:100%;background:var(--safe);transition:width .6s}
 .odds .delta.up{color:var(--safe)}.odds .delta.down{color:var(--red)}.odds .hint{font-size:12px}
+.lead{font-style:italic;color:#c9b48a;font-size:15.5px;margin:-2px 0 6px}
 .because{background:rgba(124,196,255,.1);border-left:3px solid var(--ice);padding:8px 12px;border-radius:8px;margin:8px 0;color:var(--ice);font-weight:600}
 .changes{display:grid;gap:4px;margin:10px 0 2px;font-size:14px}.changes div{color:var(--muted)}.changes b.pos{color:var(--safe)}.changes b.neg{color:var(--red)}
 .flash{position:absolute;right:0;top:-18px;font-size:18px;font-weight:900;text-shadow:0 2px 8px rgba(0,0,0,.7);animation:popup 2.6s ease-out forwards;z-index:3}
@@ -731,6 +732,23 @@ body.end-on #game .side,body.end-on #game .breaking{display:none}
 .leg-badges .bdg.got{background:var(--s3);border-color:var(--sand);color:var(--ink)}
 .leg-badges .bdg span{margin-left:auto;font-size:12px;font-weight:500}.leg-badges .bdg.got span{color:var(--sand)}
 .settings-page{max-width:640px;margin:22px auto 0}
+.coach{background:linear-gradient(180deg,#1c2630,#141c23);border:1.5px solid #e8c27a;border-radius:16px;padding:12px 16px 13px;margin-bottom:12px;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:fadein .45s ease-out}
+.coach .ctop{display:flex;justify-content:space-between;align-items:center;gap:10px}.coach .step{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#e8c27a}
+.coach h3{font:800 19px Sora,Inter,sans-serif;margin:4px 0 3px;color:#eef2f4}.coach p{font-size:15.5px;line-height:1.5;margin:0;color:#d6dde2}
+.coach b.pos{color:#4fd1a1}.coach b.neg{color:#ff8f7a}
+.tut-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px}.tut-foot .tut-dont{margin-top:0}
+.tut-hi{--hc:232,194,122;outline:3px solid rgba(var(--hc),1)!important;outline-offset:2px;border-radius:14px;animation:tuthi 1.8s ease-in-out infinite;position:relative;z-index:3}
+.tut-hi.hi-red{--hc:255,91,79}.tut-hi.hi-yellow{--hc:242,193,78}.tut-hi.hi-green{--hc:120,220,100}
+@keyframes tuthi{0%,100%{outline-color:rgba(var(--hc),1);box-shadow:0 0 22px 4px rgba(var(--hc),.45),inset 0 0 0 999px rgba(var(--hc),.08)}50%{outline-color:rgba(var(--hc),.15);box-shadow:0 0 0 0 rgba(var(--hc),0),inset 0 0 0 999px rgba(var(--hc),0)}}
+body.tut-on #game .corner{visibility:hidden}
+.opt.chosen{border-color:#e8c27a!important;background:rgba(232,194,122,.12)!important}
+.rate-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 10px}.rate{border-radius:12px;padding:10px 12px;background:#18222a;border:1px solid #2c3944}
+.rate b{display:block;font:800 16px Sora,Inter,sans-serif}.rate span{font-size:13px;color:#c7d0d7}
+.rate.best b{color:#4fd1a1}.rate.okay b{color:#7cc4ff}.rate.risky b{color:#e8c27a}.rate.bad b{color:#ff8f7a}
+.tut-card .text.small{font-size:14px;color:#aeb9c2}.tut-card.rules h2{font-size:20px;margin:6px 0 2px}
+.luck{margin:6px 0 4px;padding-left:20px;font-size:15px;line-height:1.5;color:#d6dde2}.luck li{margin:4px 0}
+.tut-luck{border-left:4px solid #7cc4ff;padding:8px 12px;border-radius:10px;background:#18222a;margin:8px 0}.tut-luck.pos,.tut-luck.best{border-color:#4fd1a1}.tut-luck.neg,.tut-luck.bad{border-color:#ff8f7a}.tut-luck.risky{border-color:#e8c27a}
+@media (max-width:700px){.rate-grid{grid-template-columns:1fr 1fr}}
 .tut-dont{display:flex;align-items:center;gap:10px;font-size:15px;color:#c7d0d7;cursor:pointer;margin-top:10px}
 .tut-dont input{width:20px;height:20px;accent-color:#78dc64;margin:0}
 /* v16.1: the title is always Black Ops One in red */
