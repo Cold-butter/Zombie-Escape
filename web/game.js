@@ -1059,7 +1059,7 @@
     c.innerHTML = ""; await sleep(800);
     p = beat("What now?", true); p.style.opacity = 1; await sleep(1500);
     await fadeTo(p, 1, 0, 700); await sleep(400);   // v14.2: "What now?" fades out, then the end screen fades in
-    c.innerHTML = `<div class="tbc" style="opacity:0"><h1>Zombie <span>Escape</span></h1><h2>TO BE CONTINUED…</h2><p class="text" style="color:#cfd8df">That was the demo. Play the full game to find out what happens next.</p>
+    c.innerHTML = `<div class="tbc" style="opacity:0"><h1>Zombie Escape</h1><h2>TO BE CONTINUED…</h2><p class="text" style="color:#cfd8df">That was the demo. Play the full game to find out what happens next.</p>
       <div class="row" style="justify-content:center;gap:10px"><button class="btn" id="tbc-5">Play 5 days</button><button class="btn" id="tbc-7">Play 7 days</button><button class="btn ghost" id="tbc-menu">Main menu</button></div></div>`;
     fadeTo(c.querySelector(".tbc"), 0, 1, 900); sfx("thump"); playerDemoOn = false;
     const toMenu = (m) => { c.remove(); current = null; if (m) { mode = m; playDemo = false; store.set("ze_mode", m); store.set("ze_demo", false); } if (m) titleScreen(); else showHome(); };

@@ -733,6 +733,10 @@ body.end-on #game .side,body.end-on #game .breaking{display:none}
 .settings-page{max-width:640px;margin:22px auto 0}
 .tut-dont{display:flex;align-items:center;gap:10px;font-size:15px;color:#c7d0d7;cursor:pointer;margin-top:10px}
 .tut-dont input{width:20px;height:20px;accent-color:#78dc64;margin:0}
+/* v16.1: the title is always Black Ops One in red */
+.tbc h1,#game .dlogo{font-family:"Black Ops One",Impact,sans-serif!important;font-weight:400!important;color:var(--red)!important;letter-spacing:.02em}
+.tbc h1{font-size:64px;line-height:1;text-shadow:0 4px 0 #000,0 0 30px rgba(0,0,0,.8)}
+#game .dlogo{font-size:21px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js" async></script>
 <script src="https://cdn.jsdelivr.net/npm/datamaps@0.5.9/dist/datamaps.usa.min.js" async></script>
@@ -806,7 +810,7 @@ body.end-on #game .side,body.end-on #game .breaking{display:none}
   <div class="g3">
     <!-- v13: the dashboard runs down the left side, in this order: points, gates, day and time, health, food, water, fuel, run number -->
     <aside class="dash hud" aria-label="Your stats">
-      <div class="dlogo">Zombie <span>Escape</span></div>
+      <div class="dlogo">Zombie Escape</div>
       <div class="dbox pts-box"><div class="dlbl">Points</div><span class="score-chip" title="Your points so far"><b id="score">0</b><span class="streak" id="streak"></span></span></div>
       <div class="dbox gates-box"><div class="dlbl">Gates seal in</div><b id="gates-h">160 h</b><small id="gates-sub">Day 7 at midnight</small></div>
       <div class="dday"><div class="when" id="when">Day 1 08:00</div><div class="where" id="where"></div></div>
