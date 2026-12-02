@@ -819,7 +819,7 @@
     if (!on) { if (box) box.remove(); return; }
     if (box) return;
     const games = Object.keys(INFO).concat(["Pick the Lock", "Hotwire the Vehicle", "Backpack Packing", "Radio Frequency Tuning", "Steady Hand", "Panic Typing", "Heartbeat Stealth", "Quick-Draw Reaction"]).filter((n, i, a) => a.indexOf(n) === i);
-    JUMPS[2][1] = games.map((n) => ["mini:" + n, n]);
+    JUMPS.find((j) => j[0] === "Mini games")[1] = games.map((n) => ["mini:" + n, n]);   // v24: by name (index 2 was overwriting "Start of a run")
     box = el("div", "presenter-jump"); box.id = "presenter-jump";
     box.innerHTML = `<label for="pj-sel">Walkthrough</label><select id="pj-sel"><option value="">Jump to a screen…</option>${JUMPS.map(([gname, items]) => `<optgroup label="${gname}">${items.map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join("")}</optgroup>`).join("")}<option value="menu">Main menu</option></select>`;
     document.body.appendChild(box);
@@ -844,7 +844,7 @@
     if (v === "demo") { closeModal(); startDemo(); return; }
     if (v === "intro:tutorial") { await tutorial(); return; }
     if (v === "intro:story") { const ov = await storyScreen(); ov.remove(); return; }
-    if (v === "intro:cliff") { await cliffhanger(); return; }
+    if (v === "intro:cliff") { const g = await stageGame(); if (!g) return; sampleStyle(g, "DEMO"); g.hour = 30; g.miles = g.totalMi * 0.3; g.health = 72; g.place.a = Math.min(2, g.stops.length - 2); await cliffhanger(g); return; }   // v24: a sample demo run behind it
     const g = await stageGame(); if (!g || stale(g)) return;
     const P = g.SL.pools, done = async () => { if (!stale(g)) presenterNext(); };
     try {
@@ -882,7 +882,15 @@
     } catch (e) { console.warn("presenter jump", e); }
     await done();
   }
+  function sampleStyle(g, k) {   // v24: a believable play style for a jump-to ending, so the outlook panel can show
+    const S = { VICTORY: [12, 2, 1, 2, 6, 5, 2], DENIED: [12, 6, 3, 4, 5, 3, 1], TOO_LATE: [12, 5, 2, 5, 5, 3, 1], STRANDED: [10, 3, 1, 2, 6, 1, 1],
+      TURNED: [9, 4, 3, 2, 4, 3, 4], TURNEDBITE: [9, 4, 3, 2, 4, 3, 4] }[k] || [8, 4, 2, 3, 4, 2, 1];
+    const [n, risky, crowd, night, offers, took, help] = S; styleLog = [];
+    for (let i = 0; i < n; i++) styleLog.push({ kind: "main", rating: i < risky ? "RISKY" : i % 3 ? "BEST" : "OKAY", crowd: i >= n - crowd, night: i % 4 === 1 && i / 4 < night, offered: i < offers, took: i < took, help: i % 5 === 2 && Math.floor(i / 5) < help || (help > 2 && i === n - 1), bite: false });
+    if (k === "TURNED" || k === "TURNEDBITE") g.events.push({ type: "infected", hour: 50 });
+  }
   async function stageEnding(g, k) {
+    sampleStyle(g, k);
     const log = (why, source, n = 3) => { for (let i = 0; i < n; i++) healthLog.push({ hour: g.hour, why, amount: 12, source }); };
     g.hour = 96; g.miles = g.totalMi * 0.6;
     if (k === "VICTORY") { g.miles = g.totalMi; g.hour = g.arrivalHour = 150; g.health = 86; g.victoryType = "ALONE"; g.end("VICTORY", ""); }
@@ -1196,9 +1204,9 @@
     const card = el("div", "card"); card.innerHTML = `<div class="tag">${esc(FINALE.title)}</div><div class="chose">You chose: <b>${esc(sc.options.find((o) => o.letter === L).text)}</b></div><p class="explain">${esc(story)}</p><div class="alert"><b>You've been scratched.</b> Its nails rake across your forearm.</div>`;
     screen().innerHTML = ""; screen().appendChild(card); sfx("infected"); setTimeout(() => FX.scratch(), 250);
     await sleep(9100); if (stale(g)) return;   // v14: time to read how it happened (1.5 s shorter than v13.1)
-    await cliffhanger();
+    await cliffhanger(g);
   }
-  async function cliffhanger() {   // exact timings from the team's script
+  async function cliffhanger(g) {   // exact timings from the team's script
     const c = el("div", "cliff"); c.style.opacity = 0; document.body.appendChild(c);
     c.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 900, fill: "forwards" }); await sleep(900);
     const beat = (text, big) => { c.innerHTML = `<p class="${big ? "cliff-big" : ""}">${esc(text)}</p>`; return c.firstChild; };
@@ -1212,10 +1220,50 @@
     p = beat("What now?", true); p.style.opacity = 1; await sleep(1500);
     await fadeTo(p, 1, 0, 700); await sleep(400);   // v14.2: "What now?" fades out, then the end screen fades in
     c.innerHTML = `<div class="tbc" style="opacity:0"><h1>Zombie Escape</h1><h2>TO BE CONTINUED…</h2><p class="text" style="color:#cfd8df">That was the demo. Play the full game to find out what happens next.</p>
+      ${g ? `<button class="btn gold" id="tbc-stats">📊 See your demo stats</button>` : ""}
       <div class="row" style="justify-content:center;gap:10px"><button class="btn" id="tbc-5">Play 5 days</button><button class="btn" id="tbc-7">Play 7 days</button><button class="btn ghost" id="tbc-menu">Main menu</button></div></div>`;
     fadeTo(c.querySelector(".tbc"), 0, 1, 900); sfx("thump"); playerDemoOn = false;
     const toMenu = (m) => { c.remove(); current = null; if (m) { mode = m; playDemo = false; store.set("ze_mode", m); store.set("ze_demo", false); } if (m) titleScreen(); else showHome(); };
     c.querySelector("#tbc-5").onclick = () => toMenu(5); c.querySelector("#tbc-7").onclick = () => toMenu(7); c.querySelector("#tbc-menu").onclick = () => toMenu(null);
+    const sb = c.querySelector("#tbc-stats"); if (sb) sb.onclick = () => { sfx("click"); demoStats(g, toMenu); };   // v24: the demo's own end-of-run stats
+  }
+  function demoStats(g, toMenu) {   // v24: the normal end-screen breakdown for the demo, plus tips for a full run
+    document.querySelectorAll(".demo-stats").forEach((x) => x.remove());
+    const ov = el("div", "demo-stats"), card = el("div", "card end reveal ds-card");
+    const bd = breakdown(g), parts = bd.parts.filter(([k, v]) => v || k === "Survived"), lastDay = 7, c = styleOf();
+    card.appendChild(el("div", "tag", `Demo · ${esc(g.city.start)} → ${esc(g.city.end)} · not saved to Legends of the Road`));
+    const h = el("h2", "verdict big-verdict", "YOUR DEMO STATS"); h.style.color = "#ffd166"; card.appendChild(h);
+    card.appendChild(el("p", "text why1", `You made it ${Math.round(g.miles / g.totalMi * 100)}% of the way before the scratch. In the full game, reaching the safe zone adds <b>+1,000</b>.`));
+    card.appendChild(el("div", "score-reveal", `<span class="lbl">Demo score</span><b id="ds-tot">0</b><div class="chips">${parts.filter(([, v]) => v).map(([k, v]) => `<span>${esc(k)} <i>+${fmt(v)}</i></span>`).join("")}</div>`));
+    const daysMade = Math.min(lastDay, g.hour / 24);
+    card.appendChild(el("div", "three", `<div><span>Days on the road</span><b>${daysMade.toFixed(1)} <small>of ${lastDay}</small></b></div><div><span>${UL("Miles traveled", "Km traveled")}</span><b>${U(uDn, g.miles)} <small>${Math.round(g.miles / g.totalMi * 100)}%</small></b></div><div><span>Health left</span><b>${Math.round(g.health)} <small>of 100</small></b></div>`));
+    let O = null; try { O = outlook(g); } catch (e) { console.warn("outlook", e); }
+    const ol = outlookPanel(g, { demo: true }); if (ol) ol.forEach((n) => card.appendChild(n));
+    // your choices, by rating
+    const ch = styleLog.filter((x) => x.kind !== "wound"), RC = [["BEST", "#4fd1a1"], ["OKAY", "#e8c27a"], ["RISKY", "#ff8f7a"], ["WORST", "#ff5b4f"]];
+    const cnt = RC.map(([r, col]) => [r, col, ch.filter((x) => x.rating === r).length]), nC = Math.max(1, ch.length);
+    card.appendChild(el("div", "sec ds-choices", `<h3 style="font-size:20px">Your ${ch.length} choices</h3><div class="ds-bar">${cnt.filter((x) => x[2]).map(([r, col, n]) => `<i style="flex:${n};background:${col}" title="${r}: ${n}"></i>`).join("")}</div><div class="ds-leg">${cnt.map(([r, col, n]) => `<span><i style="background:${col}"></i>${r[0] + r.slice(1).toLowerCase()} <b>${n}</b></span>`).join("")}</div>`));
+    // the score, line by line, and what's left in the pack
+    const bdBox = el("div", "breakdown"); parts.forEach(([k, v]) => bdBox.appendChild(el("div", "", `<span>${esc(k)}${k === "Survived" ? ' <small class="hint">(full game only)</small>' : ""}</span><b>+${fmt(v)}</b>`)));
+    bdBox.appendChild(el("div", "total", `<span>Demo score</span><b>${fmt(bd.total)}</b>`));
+    const sec = el("div", "sec", `<h3 style="font-size:20px">Your score, line by line</h3>`); sec.appendChild(bdBox); card.appendChild(sec);
+    const dF = toDays(g, "food", g.food), dW = toDays(g, "water", g.water);
+    card.appendChild(el("div", "big tiles", `<div class="tile"><span>Health</span><b>${Math.round(g.health)}</b></div><div class="tile"><span>Food</span><b>${fmtD(dF)}</b></div><div class="tile"><span>Water</span><b>${fmtD(dW)}</b></div><div class="tile"><span>Fuel</span><b>${U(uV, g.fuel)}</b></div><div class="tile"><span>${UL("Miles left", "Km left")}</span><b>${U(uDn, Math.max(0, g.totalMi - g.miles))}</b></div><div class="tile"><span>Best streak</span><b>${pts ? pts.best : 0}</b></div>`));
+    // tips for the full run (a few, only the ones that fit how they played)
+    const tips = [], pc = (x) => Math.round(x * 100), ts = Math.round((g.p.treatment_success || 0.9) * 10);
+    tips.push(`<b>Treat a scratch the first turn you can.</b> In the full game you get a few turns before it turns you, and treatment works ${ts} times out of 10. Hang on to medkits.`);
+    if (O) O.changes.filter(([w, p]) => !/wounds/.test(w) && p - O.mid >= 0.03).slice(0, 2).forEach(([w, p]) => tips.push(`<b>${esc(w[0].toUpperCase() + w.slice(1))}.</b> Playing that way would raise your long-run odds from about ${pc(O.mid)}% to ${pc(p)}%.`));
+    const low = [["water", dW], ["food", dF]].sort((a, b) => a[1] - b[1])[0];
+    if (low[1] < 2.5) tips.push(`<b>Watch your ${low[0]}.</b> You were down to ${fmtD(low[1])} by the end of the demo, and the full run is ${lastDay} days. Take ${low[0]} when it's offered.`);
+    if (ch.length && cnt[0][2] / ch.length < 0.5) tips.push(`<b>Look for the safer pick.</b> Only ${cnt[0][2]} of your ${ch.length} choices were the best option. Best choices score the most points and cause the fewest wounds.`);
+    if (pts && !pts.minigame) tips.push(`<b>Don't skip the mini games.</b> Winning them adds bonus points and sometimes supplies.`);
+    if (tips.length < 3) tips.push(`<b>Plan your fuel.</b> Towns are where you refill, and you'll need more than one tank to reach ${esc(g.city.end)}.`);
+    card.appendChild(el("div", "ds-tips", `<h3>Tips for your full run</h3><ul>${tips.slice(0, 4).map((t) => `<li>${t}</li>`).join("")}</ul>`));
+    const row = el("div", "controls"); const b5 = el("button", "btn", "Play 5 days"), b7 = el("button", "btn", "Play 7 days"), bb = el("button", "btn ghost", "‹ Back");
+    b5.onclick = () => { ov.remove(); toMenu(5); }; b7.onclick = () => { ov.remove(); toMenu(7); }; bb.onclick = () => { ov.remove(); sfx("click"); };
+    row.append(b5, b7, bb); card.appendChild(row);
+    ov.appendChild(card); document.body.appendChild(ov); ov.scrollTop = 0;
+    setTimeout(() => { const tb = $("ds-tot"); if (!tb) return; const t0 = performance.now(); (function up() { const f = Math.min(1, (performance.now() - t0) / 1100), e = 1 - Math.pow(1 - f, 3); tb.textContent = fmt(Math.round(bd.total * e)); if (f < 1) requestAnimationFrame(up); })(); }, 600);
   }
   async function startGame(code, opts = {}) {
     { const bk = $("breaking"); if (bk) bk.classList.add("hidden"); }
@@ -2402,7 +2450,7 @@
     const q = (p) => sims[Math.min(sims.length - 1, Math.floor(p * sims.length))];
     let mid = odds(point, where), lo = q(0.1), hi = q(0.9);
     // the single change that helps most
-    const changes = [["staying out of crowds", { crowd: 0.02 }], ["picking fewer risky options", { risky: 0.08 }], ["not driving at night", { night: 0.03 }], ["taking water and food whenever it's offered", { supply: 0.95 }], ["treating wounds the first turn you can", { treat: 1 }]]
+    const changes = [["staying out of crowds", { crowd: 0.02 }], ["picking fewer risky options", { risky: 0.08 }], ["not driving at night", { night: 0.03 }], ["taking water and food whenever it's offered", { supply: 0.95 }], ["treating wounds the first turn you can", { treat: 1 }]].filter(([w]) => c.wounds || !/wounds/.test(w))   // v24: no wound tip without wounds
       .map(([w, ch]) => [w, odds(Object.assign({}, point, ch), where)]).sort((a, b) => b[1] - a[1]);
     const best = changes[0][1] - mid >= 0.05 ? changes[0] : null;
     // the best place to sit it out, among the stops you passed
@@ -2437,15 +2485,18 @@
     if (r <= 0.2 && cr <= 0.15) return ARCH.plan;
     return ARCH.stdy;
   }
-  function outlookPanel(g) {
+  function outlookPanel(g, opt = {}) {
     let O; try { O = outlook(g); } catch (e) { console.warn("outlook", e); return null; }
     const c = O.c, A = archOf(c), pc = (x) => Math.round(x * 100);
     const lvl = O.turned ? ["Outbreak survival · 0%", "#ff5b4f"] : O.mid >= 0.65 ? ["High odds", "#4fd1a1"] : O.mid >= 0.4 ? ["Medium odds", "#e8c27a"] : ["Low odds", "#ff8f7a"];
     const range = O.turned ? "" : ` · about ${pc(Math.min(O.lo, O.mid))}–${pc(Math.max(O.hi, O.mid))}%`;
     const word = (current && current.infection && current.infection.kind === "bite") ? "bite" : "scratch";
+    const cureP = word === "bite" && current.p.bite_treatment_success != null ? current.p.bite_treatment_success : (current.p.treatment_success || 0.9);   // v24: bites cure less often
+    const cureTxt = Math.abs(cureP - 0.75) < 0.01 ? "3 times in 4" : `${Math.round(cureP * 10)} times out of 10`;
     const bp = O.places[0], tip = O.best ? `<b class="go">${esc(O.best[0][0].toUpperCase() + O.best[0].slice(1))}</b> would raise you to about ${pc(O.best[1])}%.` : bp && bp.i !== O.where && bp.p - O.mid >= 0.03 ? `Settling near <b class="go">${esc(bp.label)}</b> would raise you to about ${pc(bp.p)}%.` : "Keep playing the way you did.";
     let line;
-    if (O.turned) line = `What would have saved you: <b class="go">treating the ${word} the first turn you could</b>. Treatment works ${Math.round((current.p.treatment_success || 0.9) * 10)} times out of 10.`;
+    if (opt.demo) line = `If you play the full game the same way. ${tip}`;
+    else if (O.turned) line = `What would have saved you: <b class="go">treating the ${word} the first turn you could</b>. Treatment works ${cureTxt}.`;
     else if (!O.made) line = `If you had made it, playing the same way. ${tip}`;
     else if (O.mid >= 0.65) line = `You'd likely outlast the outbreak. ${tip}`;
     else if (c.risky / Math.max(1, c.n) >= 0.4) line = `You made it, but the dice carried you. ${tip}`;
@@ -2462,10 +2513,10 @@
       <p class="o-line">${line}</p>
       <div class="o-more hidden">
         ${O.turned ? "" : `<div class="o-seg">${[0, 1, 2, 3, 4].map((k) => `<span style="${k < segs ? `background:${lvl[1]}` : ""}"></span>`).join("")}</div>
-        <p class="o-cmp">Odds of lasting until this outbreak burns out (<b>about Day ${O.dEnd}</b>)${O.made ? "" : " if you had reached the safe zone"}. Better than <b>${O.better}%</b> of other play styles on this route.</p>`}
+        <p class="o-cmp">Odds of lasting until this outbreak burns out (<b>about Day ${O.dEnd}</b>)${O.made ? "" : opt.demo ? " if you reach the safe zone" : " if you had reached the safe zone"}. Better than <b>${O.better}%</b> of other play styles on this route.</p>`}
         <div class="o-tags">${tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div>
         ${!O.turned && bp ? `<div class="o-place"><span class="pin">📍</span><span>Of the places you passed, <b>${esc(bp.label)}</b> (${fmt(Math.round(bp.density))} people/sq mi, ${Math.round(bp.temp)}°F in January) gives you the best odds: <b>about ${pc(bp.p)}%</b>.${bp.temp < 25 ? " Pack for the cold." : ""}</span></div>` : ""}
-        ${O.turned ? `<div class="o-save">Once you turn, there's no long term. Players who treat a ${word} on the first turn they can are cured ${Math.round((current.p.treatment_success || 0.9) * 10)} times out of 10.</div>` : ""}
+        ${O.turned ? `<div class="o-save">Once you turn, there's no long term. Players who treat a ${word} on the first turn they can are cured ${cureTxt}.</div>` : ""}
         <p class="o-fine">A prediction from the game's own outbreak model, not a real-life survival rating.</p>
       </div>`;
     const wb = box.querySelector(".o-why"), more = box.querySelector(".o-more");
@@ -2513,7 +2564,7 @@
     card.appendChild(el("div", "stamp-row", `<span class="title-badge stamp">🏅 ${esc(ttl)}</span><span class="hint">${esc(tdesc)}</span>`));
     const daysMade = Math.min(lastDay, g.hour / 24);
     card.appendChild(el("div", "three", `<div><span>Days survived</span><b>${daysMade.toFixed(1)} <small>of ${lastDay}</small></b></div><div><span>${UL("Miles traveled", "Km traveled")}</span><b>${U(uDn, g.miles)} <small>${Math.round(g.miles / g.totalMi * 100)}%</small></b></div><div><span>Helping others</span><b>+${fmt(g.bonus || 0)} <small>pts</small></b></div>`));
-    if (!stagedRun && !playerDemoOn) { const ol = outlookPanel(g); if (ol) ol.forEach((n) => card.appendChild(n)); }   // v19: long-term outlook
+    if (!playerDemoOn && (!stagedRun || styleLog.length)) { const ol = outlookPanel(g); if (ol && stagedRun) ol[0].appendChild(el("p", "o-fine", "Jump-to screen: the outlook uses a sample play style.")); if (ol) ol.forEach((n) => card.appendChild(n)); }   // v19: long-term outlook
     const rankBox = el("div", "rank-banner", `<p class="hint">Checking your rank…</p>`); card.appendChild(rankBox);
     const newBadges = recordProgress(g);
     if (newBadges.length) card.appendChild(el("div", "new-badges", `<span class="hint">New badge${newBadges.length > 1 ? "s" : ""}:</span> ${newBadges.map((b) => `<span class="badge got">★ ${esc(BADGE_NAMES[b])}</span>`).join(" ")}`));
@@ -2584,8 +2635,9 @@
       const routeRuns = A.list.filter((r) => r.city === g.code && r.mode === g.mode).sort((a, b) => b.score - a.score), rp = routeRuns.findIndex((r) => r.t === rec.t && r.me) + 1 || routeRuns.filter((r) => r.score > rec.score).length + 1;
       const above = rp > 1 ? routeRuns[rp - 2] : null, gap = above ? Math.max(1, above.score - rec.score) : 0;
       rankBox.classList.toggle("gold", rp === 1);
-      rankBox.innerHTML = rp === 1 ? `<b>${routeRuns.length > 1 ? "NEW #1 ON THIS ROUTE!" : "FIRST RUN ON THIS ROUTE: YOU'RE #1!"}</b>` : `<b>#${rp} of ${routeRuns.length} on this route</b><span>${fmt(gap)} points from #${rp - 1}</span>`;
-      if (place <= 10 && !group) {
+      const saved = routeRuns.some((r) => r.t === rec.t && r.me), total = routeRuns.length + (saved ? 0 : 1);   // v24: a run that isn't saved (developer runs) still counts itself
+      rankBox.innerHTML = rp === 1 ? `<b>${total > 1 ? "NEW #1 ON THIS ROUTE!" : "FIRST RUN ON THIS ROUTE: YOU'RE #1!"}</b>` : `<b>#${rp} of ${total} on this route</b><span>${fmt(gap)} points from #${rp - 1}</span>`;
+      if (place <= 10 && !group && saved) {
         const ne = el("div", "name-entry", `<span class="hint">Top 10! Your name on Legends of the Road:</span><input type="text" maxlength="12" placeholder="Nickname" autocomplete="off"><button class="btn small">Save</button><span class="hint"></span>`);
         const inp = ne.querySelector("input"), msg = ne.querySelectorAll("span")[1]; inp.value = rec.name || store.get("ze_nick", "");
         const save = async () => { const v = cleanName(inp.value); if (!v) { msg.textContent = "Type a nickname first."; return; } if (!okName(v)) { msg.textContent = "Please pick a different nickname."; return; } await renameAttempt(rec, v); msg.textContent = "Saved."; sfx("good"); };
