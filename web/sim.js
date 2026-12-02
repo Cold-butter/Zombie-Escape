@@ -672,7 +672,7 @@
       if (x.wet) { this.wet = true; this.msgs.push({ kind: "bad", text: "Your clothes are wet: the cold hurts more until you dry off." }); }
       if (x.dry) this.wet = false;
       if (x.car) this.carChange(x.car);
-      if (x.newcar) { this.vehicle = true; this.car = x.newcar[0]; this.fuel = Math.max(this.fuel, x.newcar[1]); this.msgs.push({ kind: "good", text: "You have a different car now." }); }
+      if (x.newcar) { this.vehicle = true; this.car = x.newcar[0]; if (this.fuel < x.newcar[1]) this.change("new car's tank", 0, 0, 0, x.newcar[1] - this.fuel);   /* v20: logged */ this.msgs.push({ kind: "good", text: "You have a different car now." }); }
       if (x.noise && !this.flags.includes("ALERTED")) this.flags.push("ALERTED");
       if (x.foodpct) this.change(`trade (${scene.id})`, 0, this.food * x.foodpct / 100);
       if (x.treat) {
@@ -856,10 +856,10 @@
         await ui.message(this, "Fuel", [{ kind: "good", text: `A station in ${name} still has gas. You fill up enough to reach the next stop.` }]);
         return;
       }
-      if (i - this.warnPlace < 2) {   // warned already today: just stop for gas
-        this.msgs = []; this.change("fuel found in town", 0, 0, 0, Math.max(need + 1, this.tankNow() * 0.9) - this.fuel); this.fillSpare(need);
+      if (i - this.warnPlace < (this.p.fuel_scene_gap != null ? this.p.fuel_scene_gap : 2)) {   // warned recently: just stop for gas (v20: the gap is a parameter)
+        this.msgs = []; this.change("fuel found in town", 0, 0, 0, need + (this.p.auto_fill_margin_gal != null ? this.p.auto_fill_margin_gal : 1.5) - this.fuel); this.fillSpare(need);   // v20: just enough to reach the next stop
         this.advance(0.5, "gas stop");
-        await ui.message(this, "Fuel", [{ kind: "", text: `Your tank won't reach the next stop, so you stop for gas in ${name} and fill up (30 min).` }].concat(this.msgs));
+        await ui.message(this, "Fuel", [{ kind: "", text: `Your tank won't reach the next stop, so you stop for gas in ${name} and get just enough to make it (30 min).` }].concat(this.msgs));
         return;
       }
       if (this.fallbacks.low_fuel) {
@@ -977,7 +977,7 @@
       this.lateArrival = this.hour - target.nominal >= 10;   // v8: 6 p.m. or later on the stop's day
       if (i % 2 === 0 && this.vehicle) {
         let gal = this.rng.get("town_fuel").uniform(p.town_fuel_min, p.town_fuel_max);
-        if (this.R) gal *= this.supplyFactor() * this.leg.townfind * (this.R.town_fuel_mult != null ? this.R.town_fuel_mult : 1);
+        if (this.R) gal *= this.supplyFactor() * this.leg.townfind * (this.R.town_fuel_mult != null ? this.R.town_fuel_mult : 1) * (p.town_fuel_scale != null ? p.town_fuel_scale : 1);
         const got = this.change("fuel scavenged in town", 0, 0, 0, gal)[3];
         this.fuelOuts = 0;
         let fd = 0, wt = 0;
@@ -994,9 +994,9 @@
           const txt = bits.length === 1 ? bits[0] : bits.slice(0, -1).join(", ") + " and " + bits[bits.length - 1];
           await ui.message(this, "In town", [{ kind: "good", text: `You scavenge ${txt}.` }]);
         }
-      } else if (this.vehicle && this.R && this.R.town_fuel_mid) {   // v11: the midday stops have a little gas too
+      } else if (this.vehicle && this.R && this.R.town_fuel_mid && (p.town_fuel_midday != null ? p.town_fuel_midday : 1) > 0) {   // v11: the midday stops have a little gas too
         let gal = this.rng.get("town_fuel_mid").uniform(p.town_fuel_min, p.town_fuel_max);
-        gal *= this.supplyFactor() * this.leg.townfind * this.R.town_fuel_mid;
+        gal *= this.supplyFactor() * this.leg.townfind * this.R.town_fuel_mid * (p.town_fuel_midday != null ? p.town_fuel_midday : 1);
         const got = this.change("fuel scavenged in town", 0, 0, 0, gal)[3];
         if (got > 0.05) await ui.message(this, "On the way", [{ kind: "good", text: `You find ${got.toFixed(1)} gallons of fuel.` }]);
       }

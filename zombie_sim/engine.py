@@ -895,7 +895,8 @@ class Game:
         if x.get("newcar"):
             self.vehicle = True
             self.car = x["newcar"][0]
-            self.fuel = max(self.fuel, x["newcar"][1])
+            if self.fuel < x["newcar"][1]:   # v20: logged like every other fuel change
+                self.change("new car's tank", fuel=x["newcar"][1] - self.fuel)
             self.msgs.append({"kind": "good", "text": "You have a different car now."})
         if x.get("noise") and "ALERTED" not in self.flags:
             self.flags.append("ALERTED")
@@ -1165,12 +1166,12 @@ class Game:
             self.change("fuel found in town", fuel=need - self.fuel + 1.0)
             ui.message(self, "Fuel", [{"kind": "good", "text": f"A station in {name} still has gas. You fill up enough to reach the next stop."}])
             return
-        if i - self.warn_place < 2:      # warned already today: just stop for gas
+        if i - self.warn_place < self.p.get("fuel_scene_gap", 2):      # warned recently: just stop for gas (v20: the gap is a parameter)
             self.msgs = []
-            self.change("fuel found in town", fuel=max(need + 1.0, self.tank_now() * 0.9) - self.fuel)
+            self.change("fuel found in town", fuel=need + self.p.get("auto_fill_margin_gal", 1.5) - self.fuel)   # v20: just enough to reach the next stop
             self.fill_spare(need)
             self.advance(0.5, "gas stop")
-            ui.message(self, "Fuel", [{"kind": "", "text": f"Your tank won't reach the next stop, so you stop for gas in {name} and fill up (30 min)."}] + self.msgs)
+            ui.message(self, "Fuel", [{"kind": "", "text": f"Your tank won't reach the next stop, so you stop for gas in {name} and get just enough to make it (30 min)."}] + self.msgs)
             return
         if "low_fuel" in self.fallbacks:
             self.warn_place = i
@@ -1310,7 +1311,7 @@ class Game:
         if i % 2 == 0 and self.vehicle:          # Morning stops are towns: scavenge some fuel
             gal = self.rng.get("town_fuel").uniform(p["town_fuel_min"], p["town_fuel_max"])
             if self.R:
-                gal *= self.supply_factor() * self.leg["townfind"] * self.R.get("town_fuel_mult", 1.0)
+                gal *= self.supply_factor() * self.leg["townfind"] * self.R.get("town_fuel_mult", 1.0) * p.get("town_fuel_scale", 1.0)
             got = self.change("fuel scavenged in town", fuel=gal)[3]
             self.fuel_outs = 0
             fd = wt = 0.0
@@ -1329,9 +1330,9 @@ class Game:
                     bits.append(f"{wt:.0f} water")
                 txt = bits[0] if len(bits) == 1 else ", ".join(bits[:-1]) + " and " + bits[-1]
                 ui.message(self, "In town", [{"kind": "good", "text": f"You scavenge {txt}."}])
-        elif self.vehicle and self.R and self.R.get("town_fuel_mid"):   # v11: the midday stops have a little gas too
+        elif self.vehicle and self.R and self.R.get("town_fuel_mid") and p.get("town_fuel_midday", 1.0) > 0:   # v11: the midday stops have a little gas too
             gal = self.rng.get("town_fuel_mid").uniform(p["town_fuel_min"], p["town_fuel_max"])
-            gal *= self.supply_factor() * self.leg["townfind"] * self.R["town_fuel_mid"]
+            gal *= self.supply_factor() * self.leg["townfind"] * self.R["town_fuel_mid"] * p.get("town_fuel_midday", 1.0)
             got = self.change("fuel scavenged in town", fuel=gal)[3]
             if got > 0.05:
                 ui.message(self, "On the way", [{"kind": "good", "text": f"You find {got:.1f} gallons of fuel."}])

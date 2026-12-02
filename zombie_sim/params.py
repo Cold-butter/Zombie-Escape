@@ -53,6 +53,10 @@ PARAMS = {
     "road_damage": 8.0,
     "town_fuel_min": 8.0,            # each Morning stop is a town: the player scavenges U(8, 16) gallons
     "town_fuel_max": 16.0,
+    "town_fuel_scale": 0.6,          # v20: automatic town fuel is 60% of what it was, so the tank visibly drains
+    "town_fuel_midday": 1.0,         # v20: midday stops keep their small find (removing it made low-fuel scenes too common)
+    "auto_fill_margin_gal": 1.5,     # v20: an automatic gas stop adds just enough to reach the next stop, plus this
+    "fuel_scene_gap": 4,             # v20: a low-fuel scene at most once every 4 stops; in between, a one-line gas stop
     "found_vehicle_min_fuel": 6.0,   # a vehicle found in the story is assumed to hold at least 6 gallons
     "max_fallbacks_per_leg": 3,      # after 3 failed fallback scenes on one leg the player is stranded
 
