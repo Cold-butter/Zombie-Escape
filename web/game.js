@@ -2515,7 +2515,7 @@
         ${O.turned ? "" : `<div class="o-seg">${[0, 1, 2, 3, 4].map((k) => `<span style="${k < segs ? `background:${lvl[1]}` : ""}"></span>`).join("")}</div>
         <p class="o-cmp">Odds of lasting until this outbreak burns out (<b>about Day ${O.dEnd}</b>)${O.made ? "" : opt.demo ? " if you reach the safe zone" : " if you had reached the safe zone"}. Better than <b>${O.better}%</b> of other play styles on this route.</p>`}
         <div class="o-tags">${tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div>
-        ${!O.turned && bp ? `<div class="o-place"><span class="pin">📍</span><span>Of the places you passed, <b>${esc(bp.label)}</b> (${fmt(Math.round(bp.density))} people/sq mi, ${Math.round(bp.temp)}°F in January) gives you the best odds: <b>about ${pc(bp.p)}%</b>.${bp.temp < 25 ? " Pack for the cold." : ""}</span></div>` : ""}
+        ${!O.turned && bp ? `<div class="o-place"><span class="pin">📍</span><span>${opt.demo ? "If you stopped and waited it out in" : "If you had stopped and waited it out in"} <b>${esc(bp.label)}</b> (${fmt(Math.round(bp.density))} people/sq mi, ${Math.round(bp.temp)}°F in January), your odds would ${opt.demo ? "be" : "have been"} the best of any town you ${opt.demo ? "have passed so far" : "passed"}: <b>about ${pc(bp.p)}%</b>.${bp.temp < 25 ? " Pack for the cold." : ""}</span></div>` : ""}
         ${O.turned ? `<div class="o-save">Once you turn, there's no long term. Players who treat a ${word} on the first turn they can are cured ${cureTxt}.</div>` : ""}
         <p class="o-fine">A prediction from the game's own outbreak model, not a real-life survival rating.</p>
       </div>`;
