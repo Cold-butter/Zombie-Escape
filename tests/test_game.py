@@ -67,7 +67,7 @@ def test_infection_formula():
     g.hour = 100
     a = {"setting": "open", "activity": "scavenge", "hours": 2.0, "exposure": "medium"}
     b = g.infection_breakdown(a, night=False)
-    expect = 1 - math.exp(-PARAMS["k_by_exposure"]["medium"] * g.local()[2] * 2.0 * 1.0)
+    expect = 1 - math.exp(-PARAMS["k_by_exposure"]["medium"] * g.local()[2] * 2.0 * 1.0 * PARAMS.get("infection_scale", 1.0))   # v21: overall scale
     assert b["p"] == pytest.approx(expect)
     assert g.infection_breakdown(dict(a, exposure="none"), False)["p"] == 0
     assert g.infection_breakdown(dict(a, setting="vehicle"), False)["p"] < b["p"]
@@ -89,7 +89,8 @@ def test_cannot_drive_without_fuel():
         seen = []
 
         def choose(self, game, scene, options, kind):
-            self.seen.append(scene["id"])
+            if not scene["id"].startswith("WD-"):   # v21: a wound scene can come up along the way; it isn't part of this check
+                self.seen.append(scene["id"])
             return "D"     # wait: never fixes the tank
     ui = UI(None)
     g.travel_to(ui, 1)

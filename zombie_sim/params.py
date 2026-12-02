@@ -83,6 +83,8 @@ PARAMS = {
     "k_by_exposure": {"none": 0.0, "low": 0.05, "medium": 0.2, "high": 0.5, "contact": 1.5},
     "setting_mult": {"vehicle": 0.3, "shelter": 0.5, "open": 1.0},
     "night_infection_mult": 1.25,
+    "infection_rating_mult": {"BEST": 0.4, "OKAY": 1.6, "RISKY": 4.0, "WORST": 4.0},   # v21: risky and bad choices carry most of the infection risk
+    "infection_scale": 2.0,      # v21: more wounds overall (about half of typical runs); tuned so careful players still win ~71%
     "gear_mult": 1.0,            # slot for protective gear; the story has no gear item yet, so 1.0
     "bite_share": 0.4,   # v18: when the infected get you, the chance it is a bite rather than a scratch (same rules either way)
     "incubation_hours_player": 36.0,   # player's own hidden incubation before turning

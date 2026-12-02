@@ -540,22 +540,23 @@ class Game:
         return {"base": base, "weather": w, "activity": act, "time": tm, "p": prob,
                 "temp_f": temp, "snow_in": snow, "damage": o["damage"]}
 
-    def infection_breakdown(self, a, night):
+    def infection_breakdown(self, a, night, o=None):
         p = self.p
         S, E, I, R = self.local()
         k = p["k_by_exposure"][a["exposure"]]
         setting = p["setting_mult"][a["setting"]]
         nm = p["night_infection_mult"] if night else 1.0
         gear = p["gear_mult"]
-        lam = k * I * a["hours"] * setting * nm * gear * self.leg["danger"] * self.leg["infx"]
-        return {"k": k, "prevalence": I, "hours": a["hours"], "setting": setting, "night": nm, "gear": gear,
+        rm = (p.get("infection_rating_mult") or {}).get((o or {}).get("rating"), 1.0)   # v21: risky choices carry most of the infection risk
+        lam = k * I * a["hours"] * setting * nm * gear * self.leg["danger"] * self.leg["infx"] * rm * p.get("infection_scale", 1.0)
+        return {"k": k, "prevalence": I, "hours": a["hours"], "setting": setting, "night": nm, "gear": gear, "rating": rm,
                 "p": 1.0 - math.exp(-lam)}
 
     def expected_option(self, scene, o, night):
         """Used by the AI policies and the dominance report: risks, time, supplies for one option."""
         a = self.option_attrs(scene, o)
         inj = self.injury_breakdown(o, a, night)
-        inf = self.infection_breakdown(a, night)
+        inf = self.infection_breakdown(a, night, o)
         harm = (o.get("harm") or {}).get("health", 0)
         sick = self.infection is not None and not self.infection["treated"]
         return {"a": a, "p_injury": inj["p"], "exp_damage": inj["p"] * o["damage"] + harm, "p_infection": inf["p"],
@@ -673,7 +674,7 @@ class Game:
         a = self.option_attrs(scene, o)
         night = (scene.get("time") == "Night") if kind == "main" else self.is_night()
         inj = self.injury_breakdown(o, a, night)
-        inf = self.infection_breakdown(a, night)
+        inf = self.infection_breakdown(a, night, o)
         r_inj = self.rng.get("injury").random()
         r_inf = self.rng.get("infection").random()
         result = {"injury": inj, "infection": inf, "attrs": a, "hurt": False, "infected": False,

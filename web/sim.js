@@ -398,14 +398,15 @@
       const rk = this.R && o.rating === "RISKY" && this.R.risky_inj_mult != null ? this.R.risky_inj_mult : 1;   // v8: risks pay off ~60%
       return { base, weather: w, activity: act, time: tm, p: Math.min(p.injury_cap, base * w * act * tm * rk * this.leg.injx * mx), temp_f: temp, snow_in: snow, damage: o.damage };
     }
-    infectionBreakdown(a, night) {
+    infectionBreakdown(a, night, o) {
       const p = this.p, I = this.local()[2];
       const k = p.k_by_exposure[a.exposure], setting = p.setting_mult[a.setting], nm = night ? p.night_infection_mult : 1, gear = p.gear_mult;
-      const lam = k * I * a.hours * setting * nm * gear * this.leg.danger * this.leg.infx;
-      return { k, prevalence: I, hours: a.hours, setting, night: nm, gear, p: 1 - Math.exp(-lam) };
+      const rm = o && p.infection_rating_mult && p.infection_rating_mult[o.rating] != null ? p.infection_rating_mult[o.rating] : 1;   // v21: risky choices carry most of the infection risk
+      const lam = k * I * a.hours * setting * nm * gear * this.leg.danger * this.leg.infx * rm * (p.infection_scale != null ? p.infection_scale : 1);
+      return { k, prevalence: I, hours: a.hours, setting, night: nm, gear, rating: rm, p: 1 - Math.exp(-lam) };
     }
     expectedOption(scene, o, night) {
-      const a = this.optionAttrs(scene, o), inj = this.injuryBreakdown(o, a, night), inf = this.infectionBreakdown(a, night);
+      const a = this.optionAttrs(scene, o), inj = this.injuryBreakdown(o, a, night), inf = this.infectionBreakdown(a, night, o);
       const harm = (o.harm || {}).health || 0;
       const sick = this.infection != null && !this.infection.treated;
       return { a, p_injury: inj.p, exp_damage: inj.p * o.damage + harm, p_infection: inf.p, hours: a.hours - a.travel_hours_saved,
@@ -515,7 +516,7 @@
       this.outdoors = false;
       const a = this.optionAttrs(scene, o);
       const night = kind === "main" ? scene.time === "Night" : this.isNight();
-      const inj = this.injuryBreakdown(o, a, night), inf = this.infectionBreakdown(a, night);
+      const inj = this.injuryBreakdown(o, a, night), inf = this.infectionBreakdown(a, night, o);
       const rInj = this.rng.get("injury").random(), rInf = this.rng.get("infection").random();
       const result = { injury: inj, infection: inf, attrs: a, hurt: false, infected: false, roll_injury: rInj, roll_infection: rInf, hour_before: this.hour,
         before: { health: this.health, food: this.food, water: this.water, fuel: this.fuel, miles: this.miles, li: this.ledger.length } };
