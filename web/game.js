@@ -2590,17 +2590,17 @@
     try { await loadTowns(); } catch (e) { root.innerHTML = `<p class="hint" style="text-align:center">The county data didn't load. Check your connection and try again.</p>`; return; }
     const pr = townProj();
     root.innerHTML = `<div class="tw-top">
-        <div class="card tw-map"><svg viewBox="0 0 ${pr.W} ${pr.H}" role="img" aria-label="Map of U.S. counties colored by readiness grade" id="tw-svg"><g class="tw-states">${pr.outline}</g><g id="tw-dots"></g><g id="tw-hi"></g></svg>
+        <div class="tw-col"><div class="card tw-map"><svg viewBox="0 0 ${pr.W} ${pr.H}" role="img" aria-label="Map of U.S. counties colored by readiness grade" id="tw-svg"><g class="tw-states">${pr.outline}</g><g id="tw-dots"></g><g id="tw-hi"></g></svg>
           <div class="tw-leg">${GRADE.map(([g, , c]) => `<span><i style="background:${c}"></i>${g}</span>`).join("")}<span class="hint">Readiness grade · one dot per county · tap a dot</span></div></div>
+          <div id="tw-outL" class="tw-col"></div></div>
         <div class="tw-side"><div class="card tw-search"><label for="tw-q">Search a place</label>
           <div class="tw-modes" role="group" aria-label="Search by">${["All", "City", "County", "State", "ZIP"].map((m) => `<button type="button" data-m="${m}" aria-pressed="${m === twMode}">${m}</button>`).join("")}</div>
           <input id="tw-q" type="search" autocomplete="off" placeholder="City, county, state or ZIP">
           <div id="tw-res" class="tw-res" role="listbox" aria-label="Results"></div></div>
           <div id="tw-pick"></div>
-          <div class="card tw-cta"><p>One decision changes everything.<br><b>Ready to play?</b></p><button type="button" class="btn" id="tw-go">Start</button></div></div></div>
-      <div id="tw-out"></div>`;
+          <div id="tw-outR" class="tw-col"></div></div></div>
+      <p class="o-fine" id="tw-foot"></p>`;
     const dots = $("tw-dots"), q = $("tw-q"), res = $("tw-res");
-    $("tw-go").onclick = () => { sfx("select"); goStart(); };
     dots.innerHTML = TW.C.map((c, i) => { const [x, y] = pr.P(c.lon, c.lat, c.st); return `<circle data-i="${i}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.9" fill="${c.grade[2]}"/>`; }).join("");
     dots.onclick = (e) => { const i = e.target.getAttribute && e.target.getAttribute("data-i"); if (i != null) { sfx("click"); pickTown({ kind: "county", c: TW.C[+i] }); } };
     const PH = { All: "City, county, state or ZIP", City: "Type a city", County: "Type a county", State: "Type a state", ZIP: "Type a 5-digit ZIP" };
@@ -2624,7 +2624,7 @@
     }
     q.oninput = search;
     q.onkeydown = (e) => { if (e.key === "Enter" && hits[0]) { e.preventDefault(); pickTown(hits[0]); } };
-    if (sel) pickTown(sel); else if (twSel) pickTown(twSel); else $("tw-out").innerHTML = `<div class="card tw-empty"><p>Search for your town, or tap any dot on the map, to see how it would hold up in the Zombie Escape outbreak.</p></div>`;
+    if (sel) pickTown(sel); else if (twSel) pickTown(twSel); else { $("tw-outR").innerHTML = `<div class="card tw-empty"><p>Search for your town, or tap any dot on the map, to see how it would hold up in the Zombie Escape outbreak.</p>${ctaHTML()}</div>`; wireCta(); }
   }
   function pickTown(h) {
     if (!h) return; twSel = h;
@@ -2650,39 +2650,37 @@
     const odds = S && S.st ? townOdds(S.st, c) : null;
     $("tw-pick").innerHTML = `<div class="card tw-grade"><div class="tw-g" style="border-color:${c.grade[2]};color:${c.grade[2]}">${c.grade[0]}</div>
       <div><span class="tw-k">ZOMBIE READINESS GRADE</span><b>${esc(c.name)}, ${esc(TW.states[c.st] || c.st)}</b><span class="hint">${within ? esc(within) + ". " : ""}Better prepared than ${pc(c.pct)}% of U.S. counties.</span></div></div>`;
-    $("tw-out").innerHTML = `<h2 class="tw-h">${esc(c.name)}, ${esc(TW.states[c.st] || c.st)}: the breakdown</h2>
-      <div class="tw-grid">
-        <div class="card tw-box"><span class="tw-k">THE BASICS · CENSUS 2023</span>
+    $("tw-outL").innerHTML = `<div class="card tw-box"><span class="tw-k">THE BASICS · CENSUS 2023</span>
           <div class="tw-r"><span>Population</span><b>${fmt(c.pop)}</b></div><div class="tw-r"><span>People per sq mi</span><b>${fmt(Math.round(c.dens))}</b></div><div class="tw-r"><span>Land area</span><b>${fmt(Math.round(c.land))} sq mi</b></div>
           <p class="hint">More people packed together means the outbreak spreads faster.</p></div>
-        <div class="card tw-box"><span class="tw-k">VULNERABILITY · CDC SVI 2022</span>
+<div class="card tw-box"><span class="tw-k">THE OUTBREAK HERE · OUR SEIR MODEL</span>
+          ${days.map((x) => `<div class="tw-day"><b>Day ${x.d}</b><span class="tw-bar"><i style="width:${Math.max(2, Math.min(100, x.I / 0.65 * 100))}%;background:${DC[x.w]}"></i></span><span style="color:${DC[x.w]}">${x.w} · ${pc(x.I)}% infected</span></div>`).join("")}
+          <p class="tw-note">Peaks around <b>Day ${c.peakDay}</b> at <b>${pc(c.peak)}%</b> infected, and burns out around <b>Day ${c.endDay}</b>.</p></div>`;
+    $("tw-outR").innerHTML = `<div class="card tw-box"><span class="tw-k">VULNERABILITY · CDC SVI 2022</span>
           <div class="tw-r"><span>Vulnerability score (0 to 1)</span><b>${sv == null ? "—" : sv.toFixed(2)} · ${svWord}</b></div><div class="tw-r"><span>Aged 65 and up</span><b>${c.p65 == null ? "—" : c.p65 + "%"}</b></div><div class="tw-r"><span>Households with no car</span><b>${c.noveh == null ? "—" : c.noveh + "%"}</b></div>
           <p class="hint">How hard a disaster hits a community. Higher scores make supplies harder to find, and an older population helps the outbreak spread a little faster.</p></div>
-      </div>
-      <div class="tw-grid">
-        <div class="card tw-box"><span class="tw-k">THE OUTBREAK HERE · OUR SEIR MODEL</span>
-          ${days.map((x) => `<div class="tw-day"><b>Day ${x.d}</b><span class="tw-bar"><i style="width:${Math.max(2, Math.min(100, x.I / 0.65 * 100))}%;background:${DC[x.w]}"></i></span><span style="color:${DC[x.w]}">${x.w} · ${pc(x.I)}% infected</span></div>`).join("")}
-          <p class="tw-note">Peaks around <b>Day ${c.peakDay}</b> at <b>${pc(c.peak)}%</b> infected, and burns out around <b>Day ${c.endDay}</b>.</p></div>
-        <div class="card tw-box tw-odds">${odds != null ? `<span class="tw-k">YOUR ODDS HERE</span>
+<div class="card tw-box tw-odds">${odds != null ? `<span class="tw-k">YOUR ODDS HERE</span>
             <div class="tw-big">about ${pc(odds)}%</div>
             <p>If you waited out the outbreak here, playing like <b>${esc(S.arch || "you did")}</b> (your last run), about <b>${pc(odds)} out of 100</b> players like you would make it.</p>
             <p class="hint">${c.dens > 1000 ? "Crowded places are where most people get infected." : c.dens < 60 ? "Few neighbors means few chances to get bitten." : "A middle-of-the-road place: your choices matter most."}${sv != null && sv > 0.75 ? " Supplies would be hard to find here." : ""}</p>`
-          : `<span class="tw-k">YOUR ODDS HERE</span><div class="tw-big">?</div><p>See how you'd fare in this area. Play one run and we'll use your play style to work out your odds here.</p>`}</div>
-      </div>
-      <p class="o-fine">Based on Zombie Escape's outbreak model using real Census and CDC data, not a real risk rating. Weather is not part of these ratings.</p>`;
+          : `<span class="tw-k">YOUR ODDS HERE</span><div class="tw-big">?</div><p>See how you'd fare in this area. Play one run and we'll use your play style to work out your odds here.</p>`}${ctaHTML()}</div>`;
+    $("tw-foot").textContent = "Based on Zombie Escape's outbreak model using real Census and CDC data, not a real risk rating. Weather is not part of these ratings.";
+    wireCta();
   }
+  const ctaHTML = () => `<div class="tw-cta"><p>One decision changes everything. <b>Ready to play?</b></p><button type="button" class="btn tw-go">Start</button></div>`;   // shown to every player
+  function wireCta() { document.querySelectorAll("#towns-body .tw-go").forEach((b) => (b.onclick = () => { sfx("select"); goStart(); })); }
   function stateView(st, cs) {
     const name = TW.states[st] || st, pop = cs.reduce((a, c) => a + c.pop, 0), sorted = cs.slice().sort((a, b) => b.pct - a.pct), gr = {};
     cs.forEach((c) => (gr[c.grade[0]] = (gr[c.grade[0]] || 0) + 1));
     $("tw-pick").innerHTML = `<div class="card tw-grade"><div class="tw-g" style="border-color:#ffd166;color:#ffd166;font-size:26px">${esc(st)}</div><div><span class="tw-k">STATE</span><b>${esc(name)}</b><span class="hint">${cs.length} counties · ${fmt(pop)} people</span></div></div>`;
     const li = (c) => `<li><button type="button" data-g="${c.geoid}"><b>${esc(c.name)}</b><span style="color:${c.grade[2]}">Grade ${c.grade[0]}</span></button></li>`;
-    $("tw-out").innerHTML = `<h2 class="tw-h">${esc(name)}: county by county</h2>
-      <div class="card tw-box"><span class="tw-k">GRADES ACROSS THE STATE</span><div class="tw-gbar">${GRADE.map(([g, , col]) => (gr[g] ? `<i style="flex:${gr[g]};background:${col}" title="${g}: ${gr[g]}"></i>` : "")).join("")}</div>
+    $("tw-outL").innerHTML = `<div class="card tw-box"><span class="tw-k">GRADES ACROSS THE STATE</span><div class="tw-gbar">${GRADE.map(([g, , col]) => (gr[g] ? `<i style="flex:${gr[g]};background:${col}" title="${g}: ${gr[g]}"></i>` : "")).join("")}</div>
         <div class="tw-leg">${GRADE.map(([g, , col]) => `<span><i style="background:${col}"></i>${g} ${gr[g] || 0}</span>`).join("")}</div></div>
-      <div class="tw-grid"><div class="card tw-box"><span class="tw-k">BEST PREPARED</span><ul class="tw-list">${sorted.slice(0, 5).map(li).join("")}</ul></div>
-        <div class="card tw-box"><span class="tw-k">LEAST PREPARED</span><ul class="tw-list">${sorted.slice(-5).reverse().map(li).join("")}</ul></div></div>
-      <p class="o-fine">Tap a county for its full breakdown. Based on Zombie Escape's outbreak model, not a real risk rating.</p>`;
-    $("tw-out").querySelectorAll("[data-g]").forEach((b) => (b.onclick = () => { sfx("click"); pickTown({ kind: "county", c: TW.by[b.dataset.g] }); }));
+<div class="card tw-box"><span class="tw-k">BEST PREPARED</span><ul class="tw-list">${sorted.slice(0, 5).map(li).join("")}</ul></div>`;
+    $("tw-outR").innerHTML = `<div class="card tw-box"><span class="tw-k">LEAST PREPARED</span><ul class="tw-list">${sorted.slice(-5).reverse().map(li).join("")}</ul>${ctaHTML()}</div>`;
+    $("tw-foot").textContent = "Tap a county for its full breakdown. Based on Zombie Escape's outbreak model, not a real risk rating.";
+    wireCta();
+    $("towns-body").querySelectorAll("[data-g]").forEach((b) => (b.onclick = () => { sfx("click"); pickTown({ kind: "county", c: TW.by[b.dataset.g] }); }));
   }
   function outlookPanel(g, opt = {}) {
     let O; try { O = outlook(g); } catch (e) { console.warn("outlook", e); return null; }

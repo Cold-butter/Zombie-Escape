@@ -815,7 +815,7 @@ body.tut-on #game .corner{visibility:hidden}
 .tw-map{padding:12px}.tw-map svg{width:100%;height:auto;display:block}.tw-states path{fill:#1b2630;stroke:#33424f;stroke-width:.8}
 #tw-dots circle{cursor:pointer;opacity:.75}#tw-dots.dim circle{opacity:.35}#tw-dots circle:hover{opacity:1}
 .tw-leg{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:13px;color:#cfd8df;margin-top:6px}.tw-leg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
-.tw-side{display:grid;gap:14px}.tw-search{display:grid;gap:10px}.tw-search label{font-size:12px;font-weight:800;letter-spacing:.1em;color:#93a1ad;text-transform:uppercase}
+.tw-side{display:grid;gap:16px;align-content:start}.tw-search{display:grid;gap:10px}.tw-search label{font-size:12px;font-weight:800;letter-spacing:.1em;color:#93a1ad;text-transform:uppercase}
 .tw-modes{display:flex;gap:4px;padding:4px;background:#0f161c;border:1px solid #2a3742;border-radius:12px}.tw-modes button{flex:1;min-height:40px;border:0;border-radius:9px;background:transparent;color:#b8c4cd;font:700 14px Inter,sans-serif;cursor:pointer}.tw-modes button[aria-pressed=true]{background:#eef2f4;color:#0f161c}
 #tw-q{min-height:48px;padding:0 14px;border-radius:12px;border:1px solid #7cc4ff;background:#0f161c;color:#eef2f4;font:600 16px Inter,sans-serif}
 .tw-res{display:grid;border-radius:12px;overflow:hidden;max-height:330px;overflow-y:auto}.tw-res button{display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:46px;padding:0 12px;background:#141d24;border:0;border-top:1px solid #22303a;color:#eef2f4;font:500 15px Inter,sans-serif;text-align:left;cursor:pointer}.tw-res button:hover,.tw-res button:focus-visible{background:#1d2933}.tw-res span{font-size:12px;color:#93a1ad;text-align:right}
@@ -825,8 +825,8 @@ body.tut-on #game .corner{visibility:hidden}
 .tw-day{display:grid;grid-template-columns:56px minmax(0,1fr) 170px;gap:10px;align-items:center}.tw-bar{height:12px;border-radius:6px;background:#22303a;overflow:hidden}.tw-bar i{display:block;height:100%;border-radius:6px}.tw-day span:last-child{font-weight:700;font-size:14px}
 .tw-note{margin:4px 0 0;color:#b8c4cd}.tw-odds{text-align:center;justify-items:center}.tw-big{font:800 52px Sora,Inter,sans-serif;color:var(--sand)}.tw-odds p{margin:0;max-width:440px}
 .tw-gbar{display:flex;height:16px;border-radius:8px;overflow:hidden;gap:2px}.tw-list{list-style:none;margin:0;padding:0;display:grid;gap:4px}.tw-list button{width:100%;display:flex;justify-content:space-between;min-height:42px;padding:0 10px;border-radius:9px;border:1px solid #26323c;background:#121b22;color:#eef2f4;font:500 15px Inter,sans-serif;cursor:pointer}
-.tw-cta{text-align:center;display:grid;gap:12px;justify-items:center}.tw-cta p{margin:0;font-size:18px;line-height:1.4;color:#cfd8df}.tw-cta b{color:#eef2f4;font-size:22px}.tw-cta .btn{min-width:180px;font-size:18px;background:#6fd36a;color:#0b0f13}
-.tw-empty p{margin:0;text-align:center;color:#b8c4cd}
+.tw-col{display:grid;gap:16px;align-content:start}.tw-cta{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin:8px auto 0;padding:10px 14px;border-radius:12px;background:#0f161c;border:1px solid #2a3742;justify-self:center}.tw-cta p{margin:0;font-size:14px;color:#cfd8df}.tw-cta b{color:#eef2f4}.tw-cta .btn{min-height:40px;padding:0 22px;font-size:15px;background:#6fd36a;color:#0b0f13}
+.tw-empty{display:grid;gap:12px}.tw-empty p{margin:0;text-align:center;color:#b8c4cd}
 @media(max-width:900px){.tw-top,.tw-grid{grid-template-columns:1fr}.tw-day{grid-template-columns:52px minmax(0,1fr) 140px}}
 .o-areas{display:grid;gap:10px;margin:12px 0 4px}.o-ar-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.o-ar{border-radius:12px;padding:10px 14px;border:1px solid}.o-ar.good{border-color:rgba(79,209,161,.45);background:rgba(79,209,161,.07)}.o-ar.bad{border-color:rgba(255,91,79,.45);background:rgba(255,91,79,.07)}
 .o-ar h4{margin:0 0 6px;font-size:12px;letter-spacing:.1em;text-transform:uppercase}.o-ar.good h4{color:#4fd1a1}.o-ar.bad h4{color:#ff8f7a}.o-ar ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}.o-ar li{display:grid}.o-ar li span{font-size:13px;color:#b8c4cd}
@@ -993,10 +993,10 @@ body.tut-on #game .corner{visibility:hidden}
 </section>
 <div class="modal hidden" id="modal"><div class="card" id="modal-card"></div></div>
 
-<script src="data.js?v=25"></script>
-<script src="sim.js?v=25"></script>
-<script src="minigames.js?v=25"></script>
-<script src="us-states.js?v=25"></script>
-<script src="game.js?v=25"></script>
+<script src="data.js?v=25.1"></script>
+<script src="sim.js?v=25.1"></script>
+<script src="minigames.js?v=25.1"></script>
+<script src="us-states.js?v=25.1"></script>
+<script src="game.js?v=25.1"></script>
 </body>
 </html>
