@@ -20,7 +20,7 @@
   const TIMER = 45, TIMER_HARD = 30;   // v14: 45 seconds to decide, 30 on Hard (demo, 5-day and 7-day)
   const timerFor = (g) => (g && g.hard ? TIMER_HARD : TIMER);   // v12: more time to read and decide (was 30)   // seconds to answer, counted from when the scene appears (Relaxed mode: no timer)
   let trace = null, pts = null, lastKind = "", chooseAt = 0, oddsJob = 0, oddsHist = [], heartbeatOn = false, lowWarned = {};
-  const queue = []; let snap = null, healthLog = [], storyWhy = null, runLog = [], moments = [], visited = [], forkStats = null;
+  const queue = []; let snap = null, healthLog = [], styleLog = [], storyWhy = null, runLog = [], moments = [], visited = [], forkStats = null;
   let runId = "", runDetail = [];   // v9: a short run number on screen, and every step of the run for the developer lookup
   const newRunId = () => Array.from({ length: 5 }, () => "23456789ABCDEFGHJKMNPQRSTUVWXYZ"[Math.floor(Math.random() * 31)]).join("");
   const P = () => (mode === 5 ? B.params5 : B.params);
@@ -1230,7 +1230,7 @@
     g.hard = demo ? false : hard; applyPerk(g, demo || pdemo ? "" : startPerk);
     if (g.SL && g.SL.vehicles && g.tankNow) { g.veh = g.SL.vehicles.start; g.fuel = Math.min(g.fuel, g.tankNow()); }   // show the real starting tank from the first frame
     runId = newRunId(); runDetail = [];
-    current = g; queue.length = 0; leadPrev = null; healthLog = []; runLog = []; moments = []; visited = []; forkStats = null; storyWhy = null; paused = false; softPaused = false; pausedTotal = 0; lastResume = -1e9;
+    current = g; queue.length = 0; leadPrev = null; healthLog = []; styleLog = []; runLog = []; moments = []; visited = []; forkStats = null; storyWhy = null; paused = false; softPaused = false; pausedTotal = 0; lastResume = -1e9;
     trace = { code, seed, mode, hard, perk: startPerk, choices: [], games: [], parts: [], opts: [] };
     pts = { choice: 0, streakPts: 0, speed: 0, minigame: 0, cur: 0, best: 0, risky: 0, wins: 0, games: 0, shown: 0, recent: [] };
     oddsHist = []; oddsJob++; lowWarned = {}; setOdds(null);
@@ -1923,6 +1923,10 @@
       moments.push({ hour: r.hour_before, scene: s.title, option: o.text, dh: g.health - r.before.health, bonus, idx: trace ? trace.choices.length : 0, infected: !!r.infected, kind: lastKind });
       const own = g.ledger.slice(r.before.li).filter((l) => !TIME_SRC.has(l.source));
       r._after = { food: r.before.food + own.reduce((a, l) => a + l.food, 0), water: r.before.water + own.reduce((a, l) => a + l.water, 0), fuel: r.before.fuel + own.reduce((a, l) => a + l.fuel, 0) };
+      { const h0 = g.hour; g.hour = r.hour_before; const night = lastKind === "main" && s.time ? s.time === "Night" : g.isNight(); g.hour = h0;   // v19: the play style for the outlook
+        const sup = (x) => (x.food || 0) + (x.water || 0) > 0, ex = (r.attrs || {}).exposure;
+        styleLog.push({ kind: lastKind, rating: o.rating, crowd: ex === "high" || ex === "contact", night: night && ((r.attrs || {}).activity === "travel" || (r.attrs || {}).setting === "open"),
+          offered: (s.options || []).some(sup), took: sup(o), help: bonus > 0 || !!(o.x && o.x.comp), bite: r.wound === "bite" }); }
       const n0 = pts ? pts.recent.length : 0;
       scoreChoice(g, s, o, r, bonus);
       const got = pts ? pts.recent.slice(n0) : [];
@@ -2332,6 +2336,161 @@
   }
   const END_COL = { VICTORY: "var(--safe)", DIED: "var(--red)", TURNED: "var(--violet)", TOO_LATE: "var(--sand)", STRANDED: "var(--ice)", DENIED: "var(--muted)" };
   const END_TITLE = { VICTORY: "You survived", DIED: "You didn't make it", TURNED: "You turned", TOO_LATE: "Too late", STRANDED: "Stranded", DENIED: "Turned away" };
+  // ================================================================ v19: long-term outlook (end screen)
+  // Turns the player's choices into a play style, then asks the game's own SEIR outbreak: if you kept
+  // playing like this, what are your odds of lasting until the outbreak burns out? The chance of dying
+  // each day comes from the infected share where you are (the SEIR model), how you play, the cold, and
+  // running short of supplies. The range comes from how sure we can be of a style seen in ~12 choices
+  // (Beta distributions), seeded with the run number so a run always gets the same answer.
+  const OUT_N = 400;
+  function styleOf() {
+    const ch = styleLog.filter((x) => x.kind !== "wound");
+    const n = ch.length, offers = ch.filter((x) => x.offered), inf = g0infections();
+    const cnt = {
+      n, risky: ch.filter((x) => x.rating === "RISKY" || x.rating === "WORST").length, crowd: ch.filter((x) => x.crowd).length,
+      night: ch.filter((x) => x.night).length, offers: offers.length, took: offers.filter((x) => x.took).length, help: ch.filter((x) => x.help).length,
+      wounds: inf.n, quick: inf.quick, bites: inf.bites,
+    };
+    return cnt;
+  }
+  function g0infections() {   // wounds and how fast they were treated (in choices)
+    const ev = current ? current.events : [], infs = ev.filter((e) => e.type === "infected");
+    let quick = 0;
+    infs.forEach((e) => { const t = ev.find((x) => x.type === "treatment" && x.ok && x.hour >= e.hour); if (t && t.hour - e.hour <= 14) quick++; });
+    return { n: infs.length, quick, bites: styleLog.filter((x) => x.bite).length };
+  }
+  function betaSample(rng, a, b) {   // Beta(a, b) from two gamma draws (a, b >= 1)
+    const gam = (k) => { const d = k - 1 / 3, c = 1 / Math.sqrt(9 * d); for (;;) { let x, v; do { const u1 = rng(), u2 = rng(); x = Math.sqrt(-2 * Math.log(u1 || 1e-9)) * Math.cos(6.283185 * u2); v = 1 + c * x; } while (v <= 0); v = v * v * v; const u = rng(); if (u < 1 - 0.0331 * x ** 4 || Math.log(u) < 0.5 * x * x + d * (1 - v + Math.log(v))) return d * v; } };
+    const x = gam(a), y = gam(b); return x / (x + y);
+  }
+  function longTraj(g, i) {   // the same SEIR curve the game uses for stop i, solved out to 150 days
+    const t = g.traj[i], P = Object.assign({}, g.p, { seir_horizon_days: 150 }), s = g.stops[i];
+    return new Z.Trajectory(g.counties[s.geoid].density, g.stations[s.station].tavg_f, g.strength, P, t.am, s.i0);
+  }
+  function burnOut(T, d0) {   // the day the outbreak fades: past its peak and under 0.2% infected (or 5% of the peak)
+    let peak = 0, pd = d0; for (let d = 0; d <= 150; d++) { const I = T.at(d)[2]; if (I > peak) { peak = I; pd = d; } }
+    for (let d = Math.max(pd, Math.ceil(d0) + 7); d <= 150; d++) { const I = T.at(d)[2]; if (I < 0.002 || I < peak * 0.05) return d; }
+    return 150;
+  }
+  function dayHaz(st, I, dm, tempF) {   // one day's chance of dying: infection (more people around = more contact), injuries, supplies, cold
+    const contact = 0.55 + 2.6 * st.crowd + 0.9 * st.night + 1.1 * st.risky + 0.25 * Math.min(st.help, 1);
+    const treat = 0.45 + 0.45 * st.treat;   // quick treatment works 90% of the time; late treatment about half as often
+    const pInf = Math.min(0.9, I * contact * 0.08 * dm * dm);
+    const pInj = 0.0012 + 0.0055 * st.risky + 0.0022 * st.night;
+    const pShort = (0.0004 + 0.018 * (1 - st.supply)) * (1 - 0.06 * Math.min(5, st.helpN));
+    const cold = tempF < 32 ? 0.0006 * (32 - tempF) / 10 : 0;
+    return Math.min(0.95, pInf * (1 - treat) + pInj + pShort + cold);
+  }
+  function liveOdds(st, T, d0, dEnd, tempF) {   // chance of lasting from day d0 to dEnd, playing with style st
+    let surv = 1;
+    for (let d = Math.ceil(d0); d < dEnd; d++) surv *= 1 - dayHaz(st, T.at(d)[2], T.dm, tempF);
+    return surv;
+  }
+  function outlook(g) {
+    const c = styleOf(), seed = Z.fnv1a ? Z.fnv1a("outlook:" + runId) : 12345, rng = Z.Mulberry32 ? (() => { const m = new Z.Mulberry32(seed); return () => m.random(); })() : Math.random;
+    const pr = (k, n) => (k + 1) / (n + 2);   // the "best guess" style (Laplace)
+    const point = { risky: pr(c.risky, c.n), crowd: pr(c.crowd, c.n), night: pr(c.night, c.n), supply: c.offers ? pr(c.took, c.offers) : 0.6, treat: c.wounds ? pr(c.quick, c.wounds) : 0.75, help: pr(c.help, c.n), helpN: c.help };
+    const draw = () => ({ risky: betaSample(rng, c.risky + 1, c.n - c.risky + 1), crowd: betaSample(rng, c.crowd + 1, c.n - c.crowd + 1), night: betaSample(rng, c.night + 1, c.n - c.night + 1),
+      supply: c.offers ? betaSample(rng, c.took + 1, c.offers - c.took + 1) : betaSample(rng, 3, 2), treat: c.wounds ? betaSample(rng, c.quick + 1, c.wounds - c.quick + 1) : betaSample(rng, 3, 1),
+      help: point.help, helpN: c.help });
+    const d0 = g.hour / 24, ended = g.ending === "VICTORY" ? g.stops.length - 1 : Math.min(g.stops.length - 1, g.place.a);
+    const where = g.ending === "VICTORY" || g.ending === "DENIED" || g.ending === "TOO_LATE" ? g.stops.length - 1 : ended;
+    const Ts = {}; const T = (i) => (Ts[i] = Ts[i] || longTraj(g, i));
+    const dEnd = burnOut(T(where), d0), temp = (i) => g.stations[g.stops[i].station].tavg_f;
+    const odds = (st, i) => liveOdds(st, T(i), d0, Math.max(dEnd, burnOut(T(i), d0)), temp(i));
+    const draws = Array.from({ length: OUT_N }, draw), sims = draws.map((st) => odds(st, where)).sort((a, b) => a - b);
+    const q = (p) => sims[Math.min(sims.length - 1, Math.floor(p * sims.length))];
+    let mid = odds(point, where), lo = q(0.1), hi = q(0.9);
+    // the single change that helps most
+    const changes = [["staying out of crowds", { crowd: 0.02 }], ["picking fewer risky options", { risky: 0.08 }], ["not driving at night", { night: 0.03 }], ["taking water and food whenever it's offered", { supply: 0.95 }], ["treating wounds the first turn you can", { treat: 1 }]]
+      .map(([w, ch]) => [w, odds(Object.assign({}, point, ch), where)]).sort((a, b) => b[1] - a[1]);
+    const best = changes[0][1] - mid >= 0.05 ? changes[0] : null;
+    // the best place to sit it out, among the stops you passed
+    const seen = g.ending === "VICTORY" ? g.stops.length : Math.max(1, ended + 1), places = [];
+    for (let i = 0; i < seen; i++) { const s = g.stops[i]; if (places.some((p) => p.geoid === s.geoid)) continue; places.push({ i, geoid: s.geoid, label: s.label.replace(/ safe zone.*$/i, "").replace(/\s*\(.*\)$/, ""), density: g.counties[s.geoid].density, temp: temp(i), p: odds(point, i) }); }
+    places.sort((a, b) => b.p - a.p);
+    // compared with other play styles on this route (random styles, same place)
+    const others = Array.from({ length: 300 }, () => odds({ risky: rng(), crowd: rng(), night: rng(), supply: rng(), treat: rng(), help: rng() * 0.4, helpN: Math.floor(rng() * 4) }, where));
+    const better = Math.round(others.filter((x) => x < mid).length / others.length * 100);
+    // calibration (dev view): predicted odds vs lives actually simulated one by one with the same daily risks
+    const cal = [0, 0, 0, 0, 0].map(() => ({ n: 0, pred: 0, won: 0 }));
+    for (let k = 0; k < 250; k++) {
+      const st = { risky: rng(), crowd: rng(), night: rng(), supply: rng(), treat: rng(), help: rng() * 0.4, helpN: Math.floor(rng() * 4) }, p = odds(st, where), b = Math.min(4, Math.floor(p * 5));
+      const Tw = T(where); let alive = true;
+      for (let d = Math.ceil(d0); d < dEnd && alive; d++) if (rng() < dayHaz(st, Tw.at(d)[2], Tw.dm, temp(where))) alive = false;
+      cal[b].n++; cal[b].pred += p; cal[b].won += alive ? 1 : 0;
+    }
+    const turned = g.ending === "TURNED";
+    if (turned) { mid = 0; lo = 0; hi = 0; }
+    return { c, point, mid, lo, hi, best, places, better, dEnd, where, label: g.stops[where].label, turned, made: g.ending === "VICTORY", cal, n: OUT_N, sims, changes };
+  }
+  const ARCH = {
+    sam: ["🤝", "The Good Samaritan", "SAMARITAN", "#e8c27a"], gam: ["🎲", "The Gambler", "GAMBLER", "#e8c27a"], lit: ["🎒", "The Light Traveler", "TRAVELER", "#7cc4ff"],
+    nite: ["🌙", "The Night Driver", "NIGHT", "#b9a6ff"], plan: ["🧭", "The Planner", "PLANNER", "#4fd1a1"], stdy: ["🛡️", "The Steady Hand", "STEADY", "#7cc4ff"],
+  };
+  function archOf(c) {
+    const r = c.n ? c.risky / c.n : 0, cr = c.n ? c.crowd / c.n : 0, nt = c.n ? c.night / c.n : 0;
+    if (c.help >= 3) return ARCH.sam;
+    if (r >= 0.45) return ARCH.gam;
+    if (c.offers >= 2 && c.took / c.offers < 0.5) return ARCH.lit;
+    if (nt >= 0.35) return ARCH.nite;
+    if (r <= 0.2 && cr <= 0.15) return ARCH.plan;
+    return ARCH.stdy;
+  }
+  function outlookPanel(g) {
+    let O; try { O = outlook(g); } catch (e) { console.warn("outlook", e); return null; }
+    const c = O.c, A = archOf(c), pc = (x) => Math.round(x * 100);
+    const lvl = O.turned ? ["Outbreak survival · 0%", "#ff5b4f"] : O.mid >= 0.65 ? ["High odds", "#4fd1a1"] : O.mid >= 0.4 ? ["Medium odds", "#e8c27a"] : ["Low odds", "#ff8f7a"];
+    const range = O.turned ? "" : ` · about ${pc(Math.min(O.lo, O.mid))}–${pc(Math.max(O.hi, O.mid))}%`;
+    const word = (current && current.infection && current.infection.kind === "bite") ? "bite" : "scratch";
+    const bp = O.places[0], tip = O.best ? `<b class="go">${esc(O.best[0][0].toUpperCase() + O.best[0].slice(1))}</b> would raise you to about ${pc(O.best[1])}%.` : bp && bp.i !== O.where && bp.p - O.mid >= 0.03 ? `Settling near <b class="go">${esc(bp.label)}</b> would raise you to about ${pc(bp.p)}%.` : "Keep playing the way you did.";
+    let line;
+    if (O.turned) line = `What would have saved you: <b class="go">treating the ${word} the first turn you could</b>. Treatment works ${Math.round((current.p.treatment_success || 0.9) * 10)} times out of 10.`;
+    else if (!O.made) line = `If you had made it, playing the same way. ${tip}`;
+    else if (O.mid >= 0.65) line = `You'd likely outlast the outbreak. ${tip}`;
+    else if (c.risky / Math.max(1, c.n) >= 0.4) line = `You made it, but the dice carried you. ${tip}`;
+    else line = `You made it, but the long haul is a coin flip. ${tip}`;
+    const tags = [`Risky picks ${c.risky} of ${c.n}`, `Crowds ${c.crowd}`, `Night driving ${c.night}`];
+    if (c.offers) tags.push(`Took supplies ${c.took} of ${c.offers}`);
+    if (c.help) tags.push(`Helped ${c.help} ${c.help === 1 ? "person" : "people"}`);
+    if (c.wounds) tags.push(c.quick === c.wounds ? "Wounds treated fast" : `Wounds treated late ${c.wounds - c.quick}`);
+    const segs = O.turned ? 0 : Math.max(1, Math.round(O.mid * 5));
+    const box = el("div", "outlook" + (O.turned ? " dead" : ""));
+    box.innerHTML = `<div class="o-row"><div class="o-arch" style="border-color:${A[3]};background:${A[3]}22">${A[0]}<small style="color:${A[3]}">${A[2]}</small></div>
+      <div class="o-who"><div class="o-k">YOUR SURVIVOR STYLE</div><div class="o-n">${A[1]}</div><span class="o-lvl" style="color:${lvl[1]}"><i style="background:${lvl[1]}"></i>${lvl[0]}${range}</span></div>
+      <button type="button" class="o-why" aria-expanded="false">Why? ▾</button></div>
+      <p class="o-line">${line}</p>
+      <div class="o-more hidden">
+        ${O.turned ? "" : `<div class="o-seg">${[0, 1, 2, 3, 4].map((k) => `<span style="${k < segs ? `background:${lvl[1]}` : ""}"></span>`).join("")}</div>
+        <p class="o-cmp">Odds of lasting until this outbreak burns out (<b>about Day ${O.dEnd}</b>)${O.made ? "" : " if you had reached the safe zone"}. Better than <b>${O.better}%</b> of other play styles on this route.</p>`}
+        <div class="o-tags">${tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div>
+        ${!O.turned && bp ? `<div class="o-place"><span class="pin">📍</span><span>Of the places you passed, <b>${esc(bp.label)}</b> (${fmt(Math.round(bp.density))} people/sq mi, ${Math.round(bp.temp)}°F in January) gives you the best odds: <b>about ${pc(bp.p)}%</b>.${bp.temp < 25 ? " Pack for the cold." : ""}</span></div>` : ""}
+        ${O.turned ? `<div class="o-save">Once you turn, there's no long term. Players who treat a ${word} on the first turn they can are cured ${Math.round((current.p.treatment_success || 0.9) * 10)} times out of 10.</div>` : ""}
+        <p class="o-fine">A prediction from the game's own outbreak model, not a real-life survival rating.</p>
+      </div>`;
+    const wb = box.querySelector(".o-why"), more = box.querySelector(".o-more");
+    wb.onclick = () => { const open = more.classList.toggle("hidden") === false; wb.setAttribute("aria-expanded", open); wb.textContent = open ? "Why? ▴" : "Why? ▾"; sfx("click"); };
+    const out = [box];
+    if (dev) {   // how the prediction was made
+      const f = (k, n) => (n ? `${Math.round(k / n * 100)}%` : "–");
+      const calBars = O.cal.map((b) => `<div title="${b.n} styles">${b.n ? `<i style="height:${Math.max(3, b.pred / b.n * 100)}%;background:#7cc4ff"></i><i style="height:${Math.max(3, b.won / b.n * 100)}%;background:#4fd1a1"></i>` : ""}</div>`).join("");
+      const dv = el("div", "outlook-dev");
+      dv.innerHTML = `<h3>How this prediction works <span class="hint">(developer mode)</span></h3>
+        <p class="hint">Your choices become a play style. Each day until the outbreak fades, the chance of dying comes from the SEIR curve where you are (infected share), your style, the cold and supplies. The range comes from ${O.n} versions of your style drawn from what ${c.n} choices can tell us, seeded with the run number.</p>
+        <div class="od-cols"><div class="od-box"><h4>YOUR STYLE (FEATURES)</h4><table>
+          <tr><td>Risky choices</td><td>${f(c.risky, c.n)}</td></tr><tr><td>Choices in crowds</td><td>${f(c.crowd, c.n)}</td></tr><tr><td>Night driving</td><td>${f(c.night, c.n)}</td></tr>
+          <tr><td>Took supplies when offered</td><td>${f(c.took, c.offers)}</td></tr><tr><td>Wounds treated fast</td><td>${c.wounds ? `${c.quick} of ${c.wounds}` : "no wounds"}</td></tr><tr><td>Helped others</td><td>${c.help}</td></tr></table></div>
+        <div class="od-box"><h4>THE PREDICTION</h4><table>
+          <tr><td>Where</td><td>${esc(O.label)}</td></tr><tr><td>Outbreak fades</td><td>≈ Day ${O.dEnd}</td></tr><tr><td>Best guess</td><td>${pc(O.mid)}%</td></tr>
+          <tr><td>Range (middle 80% of ${O.n})</td><td>${pc(O.lo)}–${pc(O.hi)}%</td></tr><tr><td>Best place on your route</td><td>${O.places[0] ? esc(O.places[0].label) : "–"}</td></tr>
+          <tr><td>Biggest single change</td><td>${O.best ? `${esc(O.best[0])} (+${pc(O.best[1] - O.mid)})` : "none needed"}</td></tr></table></div>
+        <div class="od-box"><h4>IS IT ACCURATE? (CALIBRATION)</h4><div class="od-cal">${calBars}</div>
+          <div class="od-ax"><span>0–20%</span><span>20–40%</span><span>40–60%</span><span>60–80%</span><span>80–100%</span></div>
+          <div class="od-leg"><i style="background:#7cc4ff"></i>predicted <i style="background:#4fd1a1"></i>survived (250 test lives)</div></div></div>`;
+      out.push(dv);
+    }
+    return out;
+  }
   async function endScreen(g) {
     demoBar(false);
     sfx(g.ending === "VICTORY" ? "win" : "lose");
@@ -2354,6 +2513,7 @@
     card.appendChild(el("div", "stamp-row", `<span class="title-badge stamp">🏅 ${esc(ttl)}</span><span class="hint">${esc(tdesc)}</span>`));
     const daysMade = Math.min(lastDay, g.hour / 24);
     card.appendChild(el("div", "three", `<div><span>Days survived</span><b>${daysMade.toFixed(1)} <small>of ${lastDay}</small></b></div><div><span>${UL("Miles traveled", "Km traveled")}</span><b>${U(uDn, g.miles)} <small>${Math.round(g.miles / g.totalMi * 100)}%</small></b></div><div><span>Helping others</span><b>+${fmt(g.bonus || 0)} <small>pts</small></b></div>`));
+    if (!stagedRun && !playerDemoOn) { const ol = outlookPanel(g); if (ol) ol.forEach((n) => card.appendChild(n)); }   // v19: long-term outlook
     const rankBox = el("div", "rank-banner", `<p class="hint">Checking your rank…</p>`); card.appendChild(rankBox);
     const newBadges = recordProgress(g);
     if (newBadges.length) card.appendChild(el("div", "new-badges", `<span class="hint">New badge${newBadges.length > 1 ? "s" : ""}:</span> ${newBadges.map((b) => `<span class="badge got">★ ${esc(BADGE_NAMES[b])}</span>`).join(" ")}`));
