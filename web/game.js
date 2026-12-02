@@ -50,17 +50,15 @@
         sfx("slash"); setTimeout(() => sfx("heartbeat"), 650);
         if (!still()) {
           shake(16); flash("", "fx-biteflash", 900);
-          // one big bite mark in the middle of the screen: an upper and a lower arc of puncture wounds with bruising and blood
-          const jaw = (top) => Array.from({ length: 8 }, (_, i) => {   // puncture wounds along an oval dental arch, canines biggest
-            const deg = top ? 205 + i * (130 / 7) : 25 + i * (130 / 7), th = deg * Math.PI / 180, x = 50 + 34 * Math.cos(th), y = 50 + 19 * Math.sin(th);
-            const canine = i === 1 || i === 6, rx = canine ? 3.4 : 2.4, ry = canine ? 5.2 : 3.4, rot = (deg + 90).toFixed(0);
-            const smear = `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${(rx * 2.1).toFixed(1)}" ry="${(ry * 1.7).toFixed(1)}" transform="rotate(${rot} ${x.toFixed(1)} ${y.toFixed(1)})" fill="rgba(150,0,10,.35)"/>`;
-            const hole = `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${rx}" ry="${ry}" transform="rotate(${rot} ${x.toFixed(1)} ${y.toFixed(1)})" fill="url(#bw)" stroke="#2a0000" stroke-width=".5"/>`;
-            const drip = !top && (i === 2 || i === 5) || top && i === 4 ? `<path d="M${x.toFixed(1)},${(y + ry * 0.6).toFixed(1)} q${(i % 2 ? 0.7 : -0.7)},6 0,${top ? 9 : 13}" stroke="#8a0000" stroke-width="1.4" fill="none" stroke-linecap="round" class="drip"/>` : "";
-            return smear + hole + drip; }).join("");
-          const biteSvg = `<svg viewBox="0 0 100 100"><defs><radialGradient id="bw"><stop offset="0" stop-color="#2a0000"/><stop offset=".6" stop-color="#7a0000"/><stop offset="1" stop-color="#c0141a"/></radialGradient>
-            <radialGradient id="bruise"><stop offset="0" stop-color="rgba(120,0,20,.55)"/><stop offset=".7" stop-color="rgba(70,0,30,.25)"/><stop offset="1" stop-color="rgba(0,0,0,0)"/></radialGradient></defs>
-            <ellipse cx="50" cy="50" rx="46" ry="32" fill="url(#bruise)"/>${jaw(true)}${jaw(false)}</svg>`;
+          // v18.2 (style B): one big human-style bite in the middle of the screen: two arches of flat tooth prints over heavy bruising
+          const arch = (top) => Array.from({ length: 10 }, (_, i) => {
+            const deg = top ? 205 + i * (130 / 9) : 25 + i * (130 / 9), th = deg * Math.PI / 180, x = 50 + 34 * Math.cos(th), y = 50 + 19 * Math.sin(th);
+            const w = i === 0 || i === 9 ? 4.6 : 6, h = i > 2 && i < 7 ? 2.8 : 3.6, r = (deg + 90).toFixed(0);
+            return `<rect x="${(x - w / 2 - 1).toFixed(1)}" y="${(y - h / 2 - 1).toFixed(1)}" width="${w + 2}" height="${h + 2}" rx="1.6" transform="rotate(${r} ${x.toFixed(1)} ${y.toFixed(1)})" fill="rgba(120,0,25,.45)"/>` +
+              `<rect x="${(x - w / 2).toFixed(1)}" y="${(y - h / 2).toFixed(1)}" width="${w}" height="${h}" rx="1.1" transform="rotate(${r} ${x.toFixed(1)} ${y.toFixed(1)})" fill="url(#bw)" stroke="#3a0006" stroke-width=".6"/>`; }).join("");
+          const biteSvg = `<svg viewBox="0 0 100 100"><defs><radialGradient id="bw"><stop offset="0" stop-color="#3a0008"/><stop offset=".7" stop-color="#7a0a12"/><stop offset="1" stop-color="#b0141e"/></radialGradient>
+            <radialGradient id="bruise"><stop offset="0" stop-color="rgba(140,0,30,.65)"/><stop offset=".55" stop-color="rgba(90,0,50,.4)"/><stop offset="1" stop-color="rgba(0,0,0,0)"/></radialGradient></defs>
+            <ellipse cx="50" cy="50" rx="46" ry="32" fill="url(#bruise)"/>${arch(true)}${arch(false)}</svg>`;
           flash(`<div class="bitemark">${biteSvg}</div>`, "fx-bitemarks", 2600);
           document.body.classList.remove("fx-double"); void document.body.offsetWidth; document.body.classList.add("fx-double"); setTimeout(() => document.body.classList.remove("fx-double"), 520);
           const veins = Array.from({ length: 22 }, (_, i) => {   // short branching veins that stay near the edges
@@ -80,6 +78,16 @@
       crash() { sfx("crash"); if (still()) { banner("Crash!", "red"); return; } shake(16); flash(`<svg viewBox="0 0 100 100" preserveAspectRatio="none"><g stroke="rgba(230,240,248,.85)" stroke-width="1.4" fill="none" vector-effect="non-scaling-stroke">${Array.from({ length: 11 }, (_, i) => { const a = i / 11 * 6.283 + 0.2, r1 = 18 + (i % 3) * 9; return `<path vector-effect="non-scaling-stroke" d="M58,44 L${(58 + Math.cos(a) * 9).toFixed(1)},${(44 + Math.sin(a) * 9).toFixed(1)} L${(58 + Math.cos(a + 0.1) * r1).toFixed(1)},${(44 + Math.sin(a + 0.1) * r1).toFixed(1)} L${(58 + Math.cos(a - 0.05) * 80).toFixed(1)},${(44 + Math.sin(a - 0.05) * 80).toFixed(1)}"/>`; }).join("")}<circle cx="58" cy="44" r="4" vector-effect="non-scaling-stroke"/></g></svg>`, "fx-crack", 1300); },
       healed(text) { sfx("good"); banner(text, "green", 3400); document.body.classList.remove("bitten", "bitten-hot"); const chip = $("inf-chip"); if (chip) chip.classList.add("fade"); },
       failed(text) { sfx("bad"); banner(text, "red", 3400); },
+      async turnedBite() {   // v18.2 (style E): the untreated bite rots: green-black punctures with veins spreading out, then the screen dims
+        if (still()) return; sfx("heartbeat");
+        const veins = Array.from({ length: 16 }, (_, i) => { const a = i / 16 * 6.283, x = 50 + 30 * Math.cos(a), y = 50 + 17 * Math.sin(a), x2 = 50 + 48 * Math.cos(a + 0.15), y2 = 50 + 36 * Math.sin(a + 0.15), j = ((i * 37) % 9) - 4;
+          return `<path class="rv" d="M${x.toFixed(1)},${y.toFixed(1)} Q${((x + x2) / 2 + j).toFixed(1)},${((y + y2) / 2 - j).toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}"/><path class="rv br" d="M${((x + x2) / 2).toFixed(1)},${((y + y2) / 2).toFixed(1)} l${(j * 1.5).toFixed(1)},${(-j * 1.2 + 3).toFixed(1)}"/>`; }).join("");
+        const holes = [true, false].map((top) => Array.from({ length: 8 }, (_, i) => { const deg = top ? 205 + i * (130 / 7) : 25 + i * (130 / 7), th = deg * Math.PI / 180, x = 50 + 34 * Math.cos(th), y = 50 + 19 * Math.sin(th);
+          return `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="2.8" ry="4" transform="rotate(${(deg + 90).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="#1b2a08" stroke="#6a9a1e" stroke-width=".8"/>`; }).join("")).join("");
+        flash(`<div class="bitemark"><svg viewBox="0 0 100 100"><defs><radialGradient id="rot"><stop offset="0" stop-color="rgba(70,110,20,.7)"/><stop offset=".6" stop-color="rgba(40,70,10,.3)"/><stop offset="1" stop-color="rgba(0,0,0,0)"/></radialGradient></defs>
+          <ellipse cx="50" cy="50" rx="48" ry="36" fill="url(#rot)"/>${veins}${holes}</svg></div>`, "fx-rotbite", 3000);
+        flash("", "fx-dim", 3000); setTimeout(() => sfx("heartbeat"), 900); setTimeout(() => sfx("heartbeat"), 1700); await sleep(2700);
+      },
       async turned() { if (still()) return; sfx("heartbeat"); flash(claws("#7bd96b"), "fx-claws green slow", 2600); flash("", "fx-dim", 2600); setTimeout(() => sfx("heartbeat"), 900); setTimeout(() => sfx("heartbeat"), 1700); await sleep(2300); },
       async safe() { if (still()) return; sfx("win"); flash(`<div class="gate l"></div><div class="gate r"></div><div class="light"></div>`, "fx-gate", 2300); await sleep(1900); },
       // v11: one animation per ending
@@ -799,7 +807,7 @@
     ["Road", [["fork", "Fork in the road (map paths)"], ["demo", "Seeded demo run (with Skip ahead)"]]],
     ["Start of a run", [["intro:tutorial", "Tutorial"], ["intro:story", "Backstory"], ["intro:day", "Day card"], ["intro:cliff", "Demo cliffhanger"]]],
     ["Mini games", []],
-    ["Endings", [["end:VICTORY", "Reached the safe zone (confetti)"], ["end:DENIED", "Turned away at the gate"], ["end:TOO_LATE", "Too late: gates sealed"], ["end:thirst", "Died: no water"], ["end:hunger", "Died: no food"], ["end:cold", "Died: the cold"], ["end:injury", "Died: injuries"], ["end:STRANDED", "Stranded: out of fuel"], ["end:TURNED", "Turned: the infection"]]],
+    ["Endings", [["end:VICTORY", "Reached the safe zone (confetti)"], ["end:DENIED", "Turned away at the gate"], ["end:TOO_LATE", "Too late: gates sealed"], ["end:thirst", "Died: no water"], ["end:hunger", "Died: no food"], ["end:cold", "Died: the cold"], ["end:injury", "Died: injuries"], ["end:STRANDED", "Stranded: out of fuel"], ["end:TURNED", "Turned: the infection"], ["end:TURNEDBITE", "Turned from an untreated bite"]]],
   ];
   function setPresenter(on) {
     presenter = !!on && devUnlocked;
@@ -881,7 +889,7 @@
     else if (k === "DENIED") { g.miles = g.totalMi; g.hour = 150; g.end("DENIED", "The guards turned you away at the gate."); }
     else if (k === "TOO_LATE") { g.miles = g.totalMi * 0.92; g.hour = g.p.deadline_hours; g.end("TOO_LATE", "The gates sealed before you arrived."); }
     else if (k === "STRANDED") { g.fuel = 0; g.end("STRANDED", "120 miles short of the next stop"); }
-    else if (k === "TURNED") { g.infection = { at: 50, warned: true, treated: false }; g.end("TURNED", "infected and not treated in time"); }
+    else if (k === "TURNED" || k === "TURNEDBITE") { g.infection = { at: 50, warned: true, treated: false, kind: k === "TURNEDBITE" ? "bite" : "scratch" }; g.end("TURNED", "infected and not treated in time"); }
     else { g.health = 0;
       if (k === "thirst") { g.water = 0; log("you ran out of water", "dehydration"); }
       else if (k === "hunger") { g.food = 0; log("you ran out of food", "starvation"); }
@@ -1952,7 +1960,7 @@
   async function endingFx(g) {   // v11: a different animation for each way the run can end; confetti only for reaching the safe zone
     const e = g.ending;
     if (e === "VICTORY") { await FX.safe(); confetti(150); return; }
-    if (e === "TURNED") return FX.turned();
+    if (e === "TURNED") return g.infection && g.infection.kind === "bite" ? FX.turnedBite() : FX.turned();   // v18.2: a bite rots green; a scratch keeps its own effect
     if (e === "DENIED") return FX.shut("DENIED");
     if (e === "TOO_LATE") return FX.shut("SEALED");
     if (e === "STRANDED") return FX.empty();
