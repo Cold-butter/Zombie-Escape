@@ -277,7 +277,7 @@
           <select id="w-len" aria-label="Length"><option value="demo">Demo</option><option value="5">5 days</option><option value="7" selected>7 days</option></select></div>
         <div class="row"><label class="switch"><input type="radio" name="w-view" value="player" checked> Player view</label><label class="switch"><input type="radio" name="w-view" value="dev"> Dev view</label></div>
         <div class="row"><button class="btn small" id="w-go" type="button">Start the walkthrough</button><button class="btn ghost small" id="p-demo" type="button">Seeded demo run (Skip ahead)</button></div>
-        <div class="hint"><b>Player view</b> shows exactly what players see, with no timer. <b>Dev view</b> also has no timer and shows every stat, the survival odds and the SEIR model. Both add a <b>Jump to a screen</b> menu in the bottom right for any big moment, fork, mini game or ending. Walkthrough runs are never saved.</div></div></div>
+        <div class="hint"><b>Player view</b> shows exactly what players see, with no timer. <b>Dev view</b> also has no timer and shows every stat, the survival odds and the SEIR model. The <b>Jump to a screen</b> menu in the bottom right is there whenever developer mode is on, for any big moment, fork, mini game or ending. Walkthrough runs are never saved.</div></div></div>
       <p class="hint" style="margin-top:12px">The game clock is stopped while this window is open.</p>`);
     const q = (id) => card.querySelector(id);
     q("#s-music").checked = snd.music; q("#s-fx").checked = snd.fx; q("#s-vm").value = snd.vm; q("#s-vf").value = snd.vf; q("#s-metric").checked = metric;
@@ -510,7 +510,7 @@
     const t = $("dev-toggle"); if (t) { t.checked = dev; $("dev-toggle-row").lastChild.textContent = dev ? " Developer mode is on" : " Developer mode is off"; }
     const ds = $("devstate"); if (ds) ds.textContent = dev ? "Developer mode is on." : "Developer mode is off.";
     const pr = $("presenter"); if (pr) pr.classList.toggle("hidden", !dev && !presenter);
-    if (!on && !presenter) presenterMenu(false);
+    presenterMenu(dev || presenter);   // v18.3: the Jump to a screen menu shows as soon as developer mode is on, no run needed
     if (current) { hud(current); if (dev) computeOdds(current); }
   }
   function tryUnlock() {
@@ -680,8 +680,8 @@
     const A = await allAttempts();
     const top = A.list.filter((r) => r.score != null).sort((a, b) => b.score - a.score).slice(0, 10);
     const route = (code) => { const c = B.content.cities.find((x) => x.code === code); return c ? `${c.start} → ${c.end}` : code; };
-    box.innerHTML = top.length ? `<table><thead><tr><th>#</th><th class="sc">Score</th><th>Days</th><th>Route</th><th>Ending</th></tr></thead><tbody>${top.map((r, i) =>
-      `<tr class="r${i + 1}"><td class="rk">${i + 1}</td><td class="sc">${fmt(r.score)}</td><td>${r.mode} days${r.hard ? " · Hard" : ""}</td><td>${esc(route(r.city))}</td><td class="hint">${esc(END_NAME[r.ending] || r.ending || "")}</td></tr>`).join("")}</tbody></table>`
+    box.innerHTML = top.length ? `<table><thead><tr><th>#</th><th class="sc">Score</th><th>Run #</th><th>Game</th><th>Days survived</th><th>Route</th><th>Ending</th></tr></thead><tbody>${top.map((r, i) =>
+      `<tr class="r${i + 1}"><td class="rk">${i + 1}</td><td class="sc">${fmt(r.score)}</td><td class="run">${r.run ? "#" + esc(String(r.run).toUpperCase()) : "–"}</td><td>${r.mode}-day${r.hard ? " · Hard" : ""}</td><td>${r.days != null ? `${(Math.round(r.days * 10) / 10).toFixed(1)} of ${r.mode}` : "–"}</td><td>${esc(route(r.city))}</td><td class="hint">${esc(END_NAME[r.ending] || r.ending || "")}</td></tr>`).join("")}</tbody></table>`
       : `<p class="hint" style="margin-top:10px">No scores yet. Finish a 5-day or 7-day game and your best 10 show up here.</p>`;
     const badges = store.get("ze_badges", []), all = Object.entries(BADGE_NAMES);
     $("leg-badge-count").textContent = `${all.filter(([k]) => badges.includes(k)).length} of ${all.length} earned`;
