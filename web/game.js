@@ -50,8 +50,18 @@
         sfx("slash"); setTimeout(() => sfx("heartbeat"), 650);
         if (!still()) {
           shake(16); flash("", "fx-biteflash", 900);
-          const teeth = (rot) => `<svg class="teeth" viewBox="0 0 100 100" style="transform:rotate(${rot}deg)">${[0, 1].map((j) => `<path d="M14,${30 + j * 34} Q50,${(j ? 84 : 12)} 86,${30 + j * 34}" fill="none" stroke="rgba(120,0,0,.55)" stroke-width="3"/>` + Array.from({ length: 6 }, (_, i) => { const t = (i + 0.5) / 6, x = 14 + 72 * t, y = (j ? 64 : 30) + (j ? 1 : -1) * 4 * Math.sin(Math.PI * t) * 4.5; return `<path d="M${x - 3.5},${y} L${x},${y + (j ? -9 : 9)} L${x + 3.5},${y} Z" fill="#b00c0c" stroke="#3a0000" stroke-width="1"/>`; }).join("")).join("")}</svg>`;
-          flash(`<div class="corner tl">${teeth(-18)}</div><div class="corner br">${teeth(162)}</div><div class="corner tr">${claws("#d41616")}</div>`, "fx-bitemarks", 2400);
+          // one big bite mark in the middle of the screen: an upper and a lower arc of puncture wounds with bruising and blood
+          const jaw = (top) => Array.from({ length: 8 }, (_, i) => {   // puncture wounds along an oval dental arch, canines biggest
+            const deg = top ? 205 + i * (130 / 7) : 25 + i * (130 / 7), th = deg * Math.PI / 180, x = 50 + 34 * Math.cos(th), y = 50 + 19 * Math.sin(th);
+            const canine = i === 1 || i === 6, rx = canine ? 3.4 : 2.4, ry = canine ? 5.2 : 3.4, rot = (deg + 90).toFixed(0);
+            const smear = `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${(rx * 2.1).toFixed(1)}" ry="${(ry * 1.7).toFixed(1)}" transform="rotate(${rot} ${x.toFixed(1)} ${y.toFixed(1)})" fill="rgba(150,0,10,.35)"/>`;
+            const hole = `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${rx}" ry="${ry}" transform="rotate(${rot} ${x.toFixed(1)} ${y.toFixed(1)})" fill="url(#bw)" stroke="#2a0000" stroke-width=".5"/>`;
+            const drip = !top && (i === 2 || i === 5) || top && i === 4 ? `<path d="M${x.toFixed(1)},${(y + ry * 0.6).toFixed(1)} q${(i % 2 ? 0.7 : -0.7)},6 0,${top ? 9 : 13}" stroke="#8a0000" stroke-width="1.4" fill="none" stroke-linecap="round" class="drip"/>` : "";
+            return smear + hole + drip; }).join("");
+          const biteSvg = `<svg viewBox="0 0 100 100"><defs><radialGradient id="bw"><stop offset="0" stop-color="#2a0000"/><stop offset=".6" stop-color="#7a0000"/><stop offset="1" stop-color="#c0141a"/></radialGradient>
+            <radialGradient id="bruise"><stop offset="0" stop-color="rgba(120,0,20,.55)"/><stop offset=".7" stop-color="rgba(70,0,30,.25)"/><stop offset="1" stop-color="rgba(0,0,0,0)"/></radialGradient></defs>
+            <ellipse cx="50" cy="50" rx="46" ry="32" fill="url(#bruise)"/>${jaw(true)}${jaw(false)}</svg>`;
+          flash(`<div class="bitemark">${biteSvg}</div>`, "fx-bitemarks", 2600);
           document.body.classList.remove("fx-double"); void document.body.offsetWidth; document.body.classList.add("fx-double"); setTimeout(() => document.body.classList.remove("fx-double"), 520);
           const veins = Array.from({ length: 22 }, (_, i) => {   // short branching veins that stay near the edges
             const side = i % 4, k = 4 + ((i * 41) % 92), dir = [[0, 1], [-1, 0], [0, -1], [1, 0]][side], wob = (n) => ((i * 13 + n * 7) % 7) - 3;
