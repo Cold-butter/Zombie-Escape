@@ -265,6 +265,7 @@
       <label class="switch"><input type="checkbox" id="s-metric"> Metric units (°C, km, liters)</label>
       <label class="switch"><input type="checkbox" id="s-relaxed"> Relaxed mode: no timer on choices</label>
       <label class="switch"><input type="checkbox" id="s-motion"> Background motion (fog, walkers, red glow)</label>
+      <label class="switch"><input type="checkbox" id="s-howto"> Show "How to play" at the start of each run</label>
       <h3 style="font-size:16px;margin:14px 0 6px">Developer mode</h3>
       <div class="row ${devUnlocked ? "hidden" : ""}" id="dev-lock"><input type="password" id="devpw" placeholder="Password" autocomplete="off" aria-label="Developer password"><button class="btn ghost small" id="devgo" type="button">Unlock</button></div>
       <label class="switch ${devUnlocked ? "" : "hidden"}" id="dev-toggle-row"><input type="checkbox" id="dev-toggle"> Developer mode is ${devAccess ? "on" : "off"}</label>
@@ -283,6 +284,7 @@
     q("#s-metric").onchange = (e) => setUnits(e.target.checked);
     const rgo = q("#p-run-go"); if (rgo) { rgo.onclick = () => runLookup(q("#p-run").value); q("#p-run").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); runLookup(q("#p-run").value); } }); }
     q("#s-relaxed").checked = relaxed; q("#s-relaxed").onchange = (e) => { relaxed = e.target.checked; store.set("ze_relaxed", relaxed); };
+    q("#s-howto").checked = !store.get("ze_skip_tut", false); q("#s-howto").onchange = (e) => { store.set("ze_skip_tut", !e.target.checked); };   // v24.2: opt back in after "don't show again"
     q("#s-motion").checked = motion; q("#s-motion").onchange = (e) => { motion = e.target.checked; store.set("ze_motion", motion); BG.setMotion(motion); };
     q("#devgo").onclick = tryUnlock; q("#devpw").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); tryUnlock(); } });
     q("#dev-toggle").checked = devAccess; q("#dev-toggle").onchange = (e) => setAccess(e.target.checked);
