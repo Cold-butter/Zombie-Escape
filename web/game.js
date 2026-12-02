@@ -1243,7 +1243,7 @@
     // your choices, by rating
     const ch = styleLog.filter((x) => x.kind !== "wound"), RC = [["BEST", "#4fd1a1"], ["OKAY", "#e8c27a"], ["RISKY", "#ff8f7a"], ["WORST", "#ff5b4f"]];
     const cnt = RC.map(([r, col]) => [r, col, ch.filter((x) => x.rating === r).length]), nC = Math.max(1, ch.length);
-    card.appendChild(el("div", "sec ds-choices", `<h3 style="font-size:20px">Your ${ch.length} choices</h3><div class="ds-bar">${cnt.filter((x) => x[2]).map(([r, col, n]) => `<i style="flex:${n};background:${col}" title="${r}: ${n}"></i>`).join("")}</div><div class="ds-leg">${cnt.map(([r, col, n]) => `<span><i style="background:${col}"></i>${r[0] + r.slice(1).toLowerCase()} <b>${n}</b></span>`).join("")}</div>`));
+    if (dev) card.appendChild(el("div", "sec ds-choices", `<h3 style="font-size:20px">Your ${ch.length} choices</h3><div class="ds-bar">${cnt.filter((x) => x[2]).map(([r, col, n]) => `<i style="flex:${n};background:${col}" title="${r}: ${n}"></i>`).join("")}</div><div class="ds-leg">${cnt.map(([r, col, n]) => `<span><i style="background:${col}"></i>${r[0] + r.slice(1).toLowerCase()} <b>${n}</b></span>`).join("")}</div>`));
     // tips for the full run (a few, only the ones that fit how they played)
     const dF = toDays(g, "food", g.food), dW = toDays(g, "water", g.water);
     const tips = [], pc = (x) => Math.round(x * 100), ts = Math.round((g.p.treatment_success || 0.9) * 10);
