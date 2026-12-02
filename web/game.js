@@ -267,17 +267,12 @@
       <label class="switch"><input type="checkbox" id="s-motion"> Background motion (fog, walkers, red glow)</label>
       <h3 style="font-size:16px;margin:14px 0 6px">Developer mode</h3>
       <div class="row ${devUnlocked ? "hidden" : ""}" id="dev-lock"><input type="password" id="devpw" placeholder="Password" autocomplete="off" aria-label="Developer password"><button class="btn ghost small" id="devgo" type="button">Unlock</button></div>
-      <label class="switch ${devUnlocked ? "" : "hidden"}" id="dev-toggle-row"><input type="checkbox" id="dev-toggle"> Developer mode is ${dev ? "on" : "off"}</label>
-      <div class="hint" id="devstate">${devUnlocked ? (dev ? "Developer mode is on." : "Developer mode is off.") : ""}</div>
-      <div id="presenter" class="${dev ? "" : "hidden"}"><h3 style="font-size:16px;margin:14px 0 6px">Look up a run</h3>
+      <label class="switch ${devUnlocked ? "" : "hidden"}" id="dev-toggle-row"><input type="checkbox" id="dev-toggle"> Developer mode is ${devAccess ? "on" : "off"}</label>
+      <div class="hint" id="devstate">${devUnlocked ? (devAccess ? "Developer mode is on." : "Developer mode is off.") : ""}</div>
+      <div id="presenter" class="${devAccess ? "" : "hidden"}"><h3 style="font-size:16px;margin:14px 0 6px">Look up a run</h3>
         <div class="row"><input type="text" id="p-run" maxlength="6" placeholder="Run #, e.g. K7M2Q" aria-label="Run number" style="text-transform:uppercase"><button class="btn small" id="p-run-go" type="button">Show the breakdown</button></div>
         <div class="hint">Every player sees their run number at the top of the game and on the end screen. The breakdown lists the route, every stop, every choice, health changes, and why points were gained or lost.</div>
-        <h3 style="font-size:16px;margin:14px 0 6px">Developer Walkthrough</h3>
-        <div class="row"><select id="w-city" aria-label="Route">${B.content.cities.map((c) => `<option value="${c.code}">${esc(c.start)} to ${esc(c.end)}</option>`).join("")}</select>
-          <select id="w-len" aria-label="Length"><option value="demo">Demo</option><option value="5">5 days</option><option value="7" selected>7 days</option></select></div>
-        <div class="row"><label class="switch"><input type="radio" name="w-view" value="player" checked> Player view</label><label class="switch"><input type="radio" name="w-view" value="dev"> Dev view</label></div>
-        <div class="row"><button class="btn small" id="w-go" type="button">Start the walkthrough</button><button class="btn ghost small" id="p-demo" type="button">Seeded demo run (Skip ahead)</button></div>
-        <div class="hint"><b>Player view</b> shows exactly what players see, with no timer. <b>Dev view</b> also has no timer and shows every stat, the survival odds and the SEIR model. The <b>Jump to a screen</b> menu in the bottom right is there whenever developer mode is on, for any big moment, fork, mini game or ending. Walkthrough runs are never saved.</div></div></div>
+</div></div>
       <p class="hint" style="margin-top:12px">The game clock is stopped while this window is open.</p>`);
     const q = (id) => card.querySelector(id);
     q("#s-music").checked = snd.music; q("#s-fx").checked = snd.fx; q("#s-vm").value = snd.vm; q("#s-vf").value = snd.vf; q("#s-metric").checked = metric;
@@ -286,18 +281,11 @@
     q("#s-vm").oninput = (e) => { snd.vm = +e.target.value; saveSnd(); };
     q("#s-vf").oninput = (e) => { snd.vf = +e.target.value; saveSnd(); }; q("#s-vf").onchange = () => sfx("good");
     q("#s-metric").onchange = (e) => setUnits(e.target.checked);
-    const pdemo = q("#p-demo"); if (pdemo) pdemo.onclick = () => { closeModal(); startDemo(); };
-    const wgo = q("#w-go"); if (wgo) wgo.onclick = () => {   // v13: Developer Walkthrough
-      const city = q("#w-city").value, len = q("#w-len").value, view = (q('input[name="w-view"]:checked') || {}).value || "player";
-      closeModal(); setPresenter(true); if (view === "dev") setDev(true);
-      if (len !== "demo") { mode = +len; playDemo = false; } walkCity = city;
-      startGame(city, { walk: true, playerDemo: len === "demo" });
-    };
     const rgo = q("#p-run-go"); if (rgo) { rgo.onclick = () => runLookup(q("#p-run").value); q("#p-run").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); runLookup(q("#p-run").value); } }); }
     q("#s-relaxed").checked = relaxed; q("#s-relaxed").onchange = (e) => { relaxed = e.target.checked; store.set("ze_relaxed", relaxed); };
     q("#s-motion").checked = motion; q("#s-motion").onchange = (e) => { motion = e.target.checked; store.set("ze_motion", motion); BG.setMotion(motion); };
     q("#devgo").onclick = tryUnlock; q("#devpw").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); tryUnlock(); } });
-    q("#dev-toggle").checked = dev; q("#dev-toggle").onchange = (e) => setDev(e.target.checked);
+    q("#dev-toggle").checked = devAccess; q("#dev-toggle").onchange = (e) => setAccess(e.target.checked);
     q("#s-close").onclick = closeModal; musicState();
     if (target) { q("#s-close").remove(); card.querySelectorAll("p.hint").forEach((x) => { if (/game clock is stopped/.test(x.textContent)) x.remove(); }); }
   }
@@ -507,14 +495,22 @@
   }
   function setDev(on) {
     dev = !!on && devUnlocked; document.body.classList.toggle("devmode", dev);
-    const t = $("dev-toggle"); if (t) { t.checked = dev; $("dev-toggle-row").lastChild.textContent = dev ? " Developer mode is on" : " Developer mode is off"; }
-    const ds = $("devstate"); if (ds) ds.textContent = dev ? "Developer mode is on." : "Developer mode is off.";
-    const pr = $("presenter"); if (pr) pr.classList.toggle("hidden", !dev && !presenter);
-    presenterMenu(dev || presenter);   // v18.3: the Jump to a screen menu shows as soon as developer mode is on, no run needed
+
+    const pr = $("presenter"); if (pr) pr.classList.toggle("hidden", !devAccess);
+    presenterMenu(devAccess || dev || presenter);   // v18.3: the Jump to a screen menu shows as soon as developer mode is on, no run needed
     if (current) { hud(current); if (dev) computeOdds(current); }
   }
+  function setAccess(on) {   // v18.4: the developer's own on/off switch (separate from Player view / Dev view for a run)
+    devAccess = !!on && devUnlocked; document.body.classList.toggle("dev-access", devAccess);
+    if (!devAccess) setPresenter(false);
+    setDev(devAccess);
+    const t = $("dev-toggle"); if (t) { t.checked = devAccess; $("dev-toggle-row").lastChild.textContent = devAccess ? " Developer mode is on" : " Developer mode is off"; }
+    const ds = $("devstate"); if (ds) ds.textContent = devAccess ? "Developer mode is on." : "Developer mode is off.";
+    presenterMenu(devAccess);
+    const sb = $("dev-start"); if (sb) sb.querySelectorAll("[data-view]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.view === devView));
+  }
   function tryUnlock() {
-    if (sha256($("devpw").value) === DEV_HASH) { devUnlocked = true; $("dev-lock").classList.add("hidden"); $("dev-toggle-row").classList.remove("hidden"); setDev(true); sfx("good"); }
+    if (sha256($("devpw").value) === DEV_HASH) { devUnlocked = true; $("dev-lock").classList.add("hidden"); $("dev-toggle-row").classList.remove("hidden"); setAccess(true); sfx("good"); }
     else { $("devstate").textContent = "Wrong password."; sfx("bad"); }
     $("devpw").value = "";
   }
@@ -693,7 +689,11 @@
     $("m7").setAttribute("aria-pressed", !playDemo && mode === 7); $("m5").setAttribute("aria-pressed", !playDemo && mode === 5); $("mDemo").setAttribute("aria-pressed", playDemo);
     const sg = $("start-go"), sh = $("start-hint");
     const refreshStart = () => { sg.disabled = !selCity; const c = selCity && B.content.cities.find((x) => x.code === selCity); sh.textContent = c ? `${playDemo ? "Demo" : mode + "-day game"} · ${c.start} to ${c.end}` : "Pick a route first."; };
-    sg.onclick = () => { if (selCity) startGame(selCity, { playerDemo: playDemo }); };
+    sg.onclick = () => { if (!selCity) return;
+      if (devAccess) { setPresenter(true); setDev(devView === "dev"); walkCity = selCity; startGame(selCity, { walk: true, playerDemo: playDemo }); return; }   // v18.4: developer runs: Player view or Dev view, never saved
+      startGame(selCity, { playerDemo: playDemo }); };
+    const ds = $("dev-start"); if (ds) { ds.querySelectorAll("[data-view]").forEach((b) => { b.setAttribute("aria-pressed", b.dataset.view === devView); b.onclick = () => { devView = b.dataset.view; sfx("select"); ds.querySelectorAll("[data-view]").forEach((x) => x.setAttribute("aria-pressed", x === b)); }; });
+      $("dev-skip").onclick = () => { sfx("select"); startDemo(); }; }
     const box = $("cities"); box.innerHTML = "";
     const content = mode === 5 && !playDemo ? B.content5 : B.content;
     for (const c of content.cities) {
@@ -801,7 +801,7 @@
     startGame(DEMO.code, { skipHowto: true, demo: { seed: DEMO.seed, plan, k: 0, auto: false, off: false, ending: g0.ending } });
   }
   // ---- v12: presenter mode (only after developer mode is unlocked): a menu to jump to any screen
-  let presenter = false, walkCity = null, stagedRun = false;
+  let presenter = false, walkCity = null, stagedRun = false, devAccess = false, devView = "player";   // v18.4: devAccess = signed in and switched on (shows the dev bubbles on the Start screen)
   const JUMPS = [
     ["Events", [["scratch", "Scratched by an infected"], ["bite", "Bitten by an infected"], ["treated", "Scratch treated (green notice)"], ["treatfail", "Treatment failed (red notice)"], ["crash", "Crash on the road"], ["wreck", "Car wrecked, find another way"], ["lowfuel", "Running low on fuel (warning)"], ["nofuel", "Out of fuel (emergency)"], ["lowwater", "Almost out of water"]]],
     ["Road", [["fork", "Fork in the road (map paths)"], ["demo", "Seeded demo run (with Skip ahead)"]]],

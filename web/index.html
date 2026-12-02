@@ -294,6 +294,10 @@ section{position:relative;z-index:2}
 .lg-row{display:grid;grid-template-columns:34px 92px minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 10px;border-radius:12px;background:var(--s2);margin-top:6px;font-size:15px}
 .lg-row .medal{font-size:22px}.lg-row .rank-t{font-weight:800;color:var(--sand)}.lg-row .who{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lg-row .pts{font:800 17px Sora,Inter,sans-serif;color:var(--sand)}
 .lg-row.empty{color:var(--muted);font-weight:600}
+.dev-start{display:none}body.dev-access .dev-start{display:block;margin:0 0 12px;padding:12px 14px;border:1px dashed #e8c27a;border-radius:14px;background:rgba(232,194,122,.06)}
+.dev-bubbles{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}.dev-bubbles button{border-radius:999px;padding:8px 16px;font:700 14px Inter,sans-serif;background:#18222a;color:#c7d0d7;border:1px solid #33414d;cursor:pointer}
+.dev-bubbles button[aria-pressed="true"]{background:rgba(120,220,100,.16);border-color:#78dc64;color:#eef2f4}.dev-bubbles .skip{border-color:#e8c27a;color:#e8c27a}.dev-start .hint{margin:4px 0 0;font-size:12.5px}
+#progress-card{display:none!important}
 .devonly{display:none!important}body.devmode .devonly{display:block!important}
 .devonly-inline{display:none!important}body.devmode .devonly-inline{display:inline!important}
 .meters{grid-template-columns:repeat(5,minmax(0,1fr))}
@@ -866,6 +870,7 @@ body.tut-on #game .corner{visibility:hidden}
     </div>
     <div class="menu-right">
       <div class="hero-map map" id="hero-map" aria-label="Map of the seven routes"></div>
+      <div class="dev-start" id="dev-start" aria-label="Developer options"><span class="pd-label">Developer</span><div class="dev-bubbles"><button type="button" data-view="player" aria-pressed="true">Player view</button><button type="button" data-view="dev" aria-pressed="false">Dev view</button><button type="button" id="dev-skip" class="skip">Skip ahead ›</button></div><p class="hint">Player view: what players see, no timer. Dev view: every stat, the odds and the SEIR model. Skip ahead: the seeded demo. Developer runs are never saved.</p></div>
       <div class="start-box"><p class="hint" id="start-hint">Pick a route first.</p><button class="big-start" id="start-go" type="button" disabled>Start</button></div>
       <div class="card panel devonly" id="progress-card">
         <h3>Your progress <span class="hint">(developer mode)</span></h3>

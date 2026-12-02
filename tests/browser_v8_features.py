@@ -70,7 +70,7 @@ def main():
         page.evaluate("() => { localStorage.setItem('ze_seen_howto', 'true');localStorage.setItem('ze_test_quick','1'); window.__ZE_SIM_MINIGAMES = true; }")
         page.click("#gear"); page.check("#s-relaxed"); page.uncheck("#s-motion")
         page.fill("#devpw", "$@lt3d_Butter"); page.click("#devgo"); page.click("#s-close")
-        if not page.locator("#progress-card").is_visible(): errors.append("progress hidden in developer mode")
+        if page.locator("#progress-card").is_visible(): errors.append("v18.4: the progress card is never shown")
         if "Lone Survivor" not in page.inner_text("#badges"): errors.append("badges not renamed")
         page.click("#gear"); page.click("#dev-toggle-row"); page.click("#s-close")
         page.locator(".city").nth(0).click(); page.wait_for_timeout(400)
