@@ -90,7 +90,7 @@ def main():
         pg.wait_for_selector(".tbc", timeout=15000); pg.screenshot(path=os.path.join(OUT, "v13_tbc.png"))
         # v24: the gold "See your demo stats" button opens the demo's own end-of-run stats with tips
         pg.wait_for_timeout(1000); pg.click("#tbc-stats"); pg.wait_for_timeout(1500)
-        if not pg.locator(".demo-stats .breakdown").count(): errors.append("demo stats: no score breakdown")
+        if not pg.locator(".demo-stats .score-reveal").count(): errors.append("demo stats: no score")
         if not pg.locator(".demo-stats .outlook").count(): errors.append("demo stats: no outlook")
         if pg.locator(".demo-stats .ds-tips li").count() < 2: errors.append("demo stats: fewer than 2 tips")
         pg.screenshot(path=os.path.join(OUT, "v13_demo_stats.png"))

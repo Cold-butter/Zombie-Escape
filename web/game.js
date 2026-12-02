@@ -1237,21 +1237,15 @@
     const h = el("h2", "verdict big-verdict", "YOUR DEMO STATS"); h.style.color = "#ffd166"; card.appendChild(h);
     card.appendChild(el("p", "text why1", `You made it ${Math.round(g.miles / g.totalMi * 100)}% of the way before the scratch. In the full game, reaching the safe zone adds <b>+1,000</b>.`));
     card.appendChild(el("div", "score-reveal", `<span class="lbl">Demo score</span><b id="ds-tot">0</b><div class="chips">${parts.filter(([, v]) => v).map(([k, v]) => `<span>${esc(k)} <i>+${fmt(v)}</i></span>`).join("")}</div>`));
-    const daysMade = Math.min(lastDay, g.hour / 24);
-    card.appendChild(el("div", "three", `<div><span>Days on the road</span><b>${daysMade.toFixed(1)} <small>of ${lastDay}</small></b></div><div><span>${UL("Miles traveled", "Km traveled")}</span><b>${U(uDn, g.miles)} <small>${Math.round(g.miles / g.totalMi * 100)}%</small></b></div><div><span>Health left</span><b>${Math.round(g.health)} <small>of 100</small></b></div>`));
+    card.appendChild(el("div", "three", `<div><span>Days on the road</span><b>${Math.min(lastDay, g.day())} <small>of ${lastDay}</small></b></div><div><span>${UL("Miles traveled", "Km traveled")}</span><b>${U(uDn, g.miles)} <small>${Math.round(g.miles / g.totalMi * 100)}%</small></b></div><div><span>Health left</span><b>${Math.round(g.health)} <small>of 100</small></b></div>`));
     let O = null; try { O = outlook(g); } catch (e) { console.warn("outlook", e); }
     const ol = outlookPanel(g, { demo: true }); if (ol) ol.forEach((n) => card.appendChild(n));
     // your choices, by rating
     const ch = styleLog.filter((x) => x.kind !== "wound"), RC = [["BEST", "#4fd1a1"], ["OKAY", "#e8c27a"], ["RISKY", "#ff8f7a"], ["WORST", "#ff5b4f"]];
     const cnt = RC.map(([r, col]) => [r, col, ch.filter((x) => x.rating === r).length]), nC = Math.max(1, ch.length);
     card.appendChild(el("div", "sec ds-choices", `<h3 style="font-size:20px">Your ${ch.length} choices</h3><div class="ds-bar">${cnt.filter((x) => x[2]).map(([r, col, n]) => `<i style="flex:${n};background:${col}" title="${r}: ${n}"></i>`).join("")}</div><div class="ds-leg">${cnt.map(([r, col, n]) => `<span><i style="background:${col}"></i>${r[0] + r.slice(1).toLowerCase()} <b>${n}</b></span>`).join("")}</div>`));
-    // the score, line by line, and what's left in the pack
-    const bdBox = el("div", "breakdown"); parts.forEach(([k, v]) => bdBox.appendChild(el("div", "", `<span>${esc(k)}${k === "Survived" ? ' <small class="hint">(full game only)</small>' : ""}</span><b>+${fmt(v)}</b>`)));
-    bdBox.appendChild(el("div", "total", `<span>Demo score</span><b>${fmt(bd.total)}</b>`));
-    const sec = el("div", "sec", `<h3 style="font-size:20px">Your score, line by line</h3>`); sec.appendChild(bdBox); card.appendChild(sec);
-    const dF = toDays(g, "food", g.food), dW = toDays(g, "water", g.water);
-    card.appendChild(el("div", "big tiles", `<div class="tile"><span>Health</span><b>${Math.round(g.health)}</b></div><div class="tile"><span>Food</span><b>${fmtD(dF)}</b></div><div class="tile"><span>Water</span><b>${fmtD(dW)}</b></div><div class="tile"><span>Fuel</span><b>${U(uV, g.fuel)}</b></div><div class="tile"><span>${UL("Miles left", "Km left")}</span><b>${U(uDn, Math.max(0, g.totalMi - g.miles))}</b></div><div class="tile"><span>Best streak</span><b>${pts ? pts.best : 0}</b></div>`));
     // tips for the full run (a few, only the ones that fit how they played)
+    const dF = toDays(g, "food", g.food), dW = toDays(g, "water", g.water);
     const tips = [], pc = (x) => Math.round(x * 100), ts = Math.round((g.p.treatment_success || 0.9) * 10);
     tips.push(`<b>Treat a scratch the first turn you can.</b> In the full game you get a few turns before it turns you, and treatment works ${ts} times out of 10. Hang on to medkits.`);
     if (O) O.changes.filter(([w, p]) => !/wounds/.test(w) && p - O.mid >= 0.03).slice(0, 2).forEach(([w, p]) => tips.push(`<b>${esc(w[0].toUpperCase() + w.slice(1))}.</b> Playing that way would raise your long-run odds from about ${pc(O.mid)}% to ${pc(p)}%.`));
