@@ -655,7 +655,7 @@
 
   // ================================================================ title screen
   // v16: menu screens. Every move between them fades to black and back.
-  const SCREENS = ["home", "title", "legends-screen", "settings-screen", "credits-screen"];
+  const SCREENS = ["home", "title", "legends-screen", "settings-screen", "credits-screen", "towns-screen"];
   function menuReset() { document.body.classList.remove("bitten", "bitten-hot");
     document.body.classList.remove("end-on", "playing"); demo = null; demoBar(false);
     $("game").classList.add("hidden"); keyHandler = null; BG.setDanger(0);
@@ -731,6 +731,7 @@
     $("home-start").onclick = () => { sfx("select"); goStart(); };
     $("home-howto").onclick = () => { sfx("select"); goHowTo(); };
     $("home-legends").onclick = () => { sfx("select"); goLegends(); };
+    $("home-towns").onclick = () => { sfx("select"); goTowns(); };
     $("home-settings").onclick = () => { sfx("select"); goSettings(); };
     $("home-credits").onclick = () => { sfx("select"); goCredits(); };
     document.querySelectorAll("[data-back]").forEach((b) => (b.onclick = () => { sfx("click"); showHome(); }));
@@ -1255,7 +1256,7 @@
     if (pts && !pts.minigame) tips.push(`<b>Don't skip the mini games.</b> Winning them adds bonus points and sometimes supplies.`);
     if (tips.length < 3) tips.push(`<b>Plan your fuel.</b> Towns are where you refill, and you'll need more than one tank to reach ${esc(g.city.end)}.`);
     card.appendChild(el("div", "ds-tips", `<h3>Tips for your full run</h3><ul>${tips.slice(0, 4).map((t) => `<li>${t}</li>`).join("")}</ul>`));
-    const row = el("div", "controls"); const b5 = el("button", "btn", "Play 5 days"), b7 = el("button", "btn", "Play 7 days"), bb = el("button", "btn ghost", "‹ Back");
+    const row = el("div", "controls"); const b5 = el("button", "btn", "Play 5 days"), b7 = el("button", "btn", "Play 7 days"), bb = el("button", "btn ghost", "‹ Back"); bb.id = "ds-back";
     b5.onclick = () => { ov.remove(); toMenu(5); }; b7.onclick = () => { ov.remove(); toMenu(7); }; bb.onclick = () => { ov.remove(); sfx("click"); };
     row.append(b5, b7, bb); card.appendChild(row);
     ov.appendChild(card); document.body.appendChild(ov); ov.scrollTop = 0;
@@ -2481,6 +2482,208 @@
     if (r <= 0.2 && cr <= 0.15) return ARCH.plan;
     return ARCH.stdy;
   }
+  // ================================================================ v25: towns (every U.S. county)
+  // The weather-free outbreak model behind "How Would Your Town Do?" and the end screen's best and avoid areas.
+  // Real inputs: Census 2023 population and land area (density), CDC SVI 2022 (vulnerability, age 65+). No weather.
+  // Fictional rule: the outbreak starts in rural Nebraska (the backstory) and reaches each county later the farther away it is.
+  let TW = null, twLoading = null;
+  const TW_ORIGIN = [41.4, -99.6], TW_MIN_POP = 20000;
+  const TYPICAL = { risky: 0.3, crowd: 0.2, night: 0.2, supply: 0.6, treat: 0.75, help: 0.1, helpN: 1 };
+  const GRADE = [["A", 0.85, "#4fd1a1"], ["B", 0.6, "#7cc4ff"], ["C", 0.3, "#e8c27a"], ["D", 0.1, "#ff8f7a"], ["F", 0, "#ff5b4f"]];
+  function loadTowns() {
+    if (TW) return Promise.resolve(TW);
+    if (window.__ZE_TOWNS) return Promise.resolve(TW = prepTowns(window.__ZE_TOWNS));
+    if (!twLoading) twLoading = new Promise((res, rej) => {
+      const s = document.createElement("script"); s.src = "towns.js?v=25";
+      s.onload = () => { try { res(TW = prepTowns(window.__ZE_TOWNS)); } catch (e) { rej(e); } };
+      s.onerror = () => { twLoading = null; rej(new Error("towns.js did not load")); };
+      document.head.appendChild(s);
+    });
+    return twLoading;
+  }
+  function milesBetween(a, b, c, d) { const r = Math.PI / 180; return 3959 * 2 * Math.asin(Math.sqrt(Math.sin((c - a) * r / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin((d - b) * r / 2) ** 2)); }
+  function prepTowns(D) {
+    const P = Object.assign({}, B.params, { seir_horizon_days: 150, seir_dt_days: 0.25 });
+    const C = D.counties.map((c) => ({ geoid: c[0], name: c[1], st: c[2], pop: c[3], land: c[4], lat: c[5], lon: c[6], svi: c[7], p65: c[8], noveh: c[9], dens: c[3] / Math.max(c[4], 0.1) }));
+    const by = {}; C.forEach((c) => (by[c.geoid] = c));
+    const t = { D, C, by, P, places: D.places, zips: D.zips, states: D.states };
+    // every county's typical-player odds, ranked, give its readiness grade
+    const all = C.map((c) => townOdds(TYPICAL, c, t)).sort((a, b) => a - b);
+    C.forEach((c) => { const o = townOdds(TYPICAL, c, t); let lo = 0, hi = all.length; while (lo < hi) { const m = (lo + hi) >> 1; if (all[m] < o) lo = m + 1; else hi = m; } c.pct = lo / all.length; c.grade = GRADE.find((g) => c.pct >= g[1]); });
+    return t;
+  }
+  function townTraj(c, t = TW) {
+    if (c.T) return c.T;
+    const i0 = Math.max(1e-9, 1e-3 * Math.exp(-milesBetween(TW_ORIGIN[0], TW_ORIGIN[1], c.lat, c.lon) / 350));
+    c.T = new Z.Trajectory(c.dens, 50, 1, t.P, Z.ageMultiplier(c.p65, t.D.ageMean, t.P), i0);   // 50°F = no weather effect
+    let peak = 0, pd = 0; for (let d = 0; d <= 150; d++) { const I = c.T.at(d)[2]; if (I > peak) { peak = I; pd = d; } }
+    let end = 150; for (let d = Math.max(pd, 14); d <= 150; d++) { const I = c.T.at(d)[2]; if (I < 0.002 || I < peak * 0.05) { end = d; break; } }
+    const o0 = t.P.outbreak_start_day;   // game Day 1 = outbreak day 7
+    Object.assign(c, { peak, peakDay: Math.max(1, Math.round(pd - o0 + 1)), endDay: Math.max(1, Math.round(end - o0 + 1)), endT: end });
+    return c.T;
+  }
+  function townOdds(st, c, t = TW) {   // the end screen's daily-risk model, with no cold, and supplies harder to find where the community is more vulnerable
+    const T = townTraj(c, t), v = c.svi == null ? 0.5 : c.svi;
+    let surv = 1;
+    for (let d = t.P.outbreak_start_day; d < c.endT; d++) {
+      const I = T.at(d)[2], contact = 0.55 + 2.6 * st.crowd + 0.9 * st.night + 1.1 * st.risky + 0.25 * Math.min(st.help, 1);
+      const pInf = Math.min(0.9, I * contact * 0.08 * T.dm * T.dm), treat = 0.45 + 0.45 * st.treat;
+      const pInj = 0.0012 + 0.0055 * st.risky + 0.0022 * st.night;
+      const pShort = (0.0004 + 0.018 * (1 - st.supply)) * (1 - 0.06 * Math.min(5, st.helpN)) * (0.7 + 0.6 * v);
+      surv *= 1 - Math.min(0.95, pInf * (1 - treat) + pInj + pShort);
+    }
+    return surv;
+  }
+  const townLabel = (c) => `${c.name}, ${c.st}`;
+  function townWhy(c, good) {   // one short reason in plain words
+    const d = Math.round(c.dens);
+    if (good) return d < 60 ? `only ${fmt(d)} people per sq mi` : c.svi != null && c.svi < 0.3 ? "a low-vulnerability community" : `${fmt(d)} people per sq mi`;
+    return d > 3000 ? `${fmt(d)} people per sq mi` : c.svi != null && c.svi > 0.75 ? "a highly vulnerable community" : `${fmt(d)} people per sq mi`;
+  }
+  function bestAndWorst(st) {   // 2 places to go and 2 to avoid for this play style (counties of 20,000+ people, different states)
+    const list = TW.C.filter((c) => c.pop >= TW_MIN_POP).map((c) => ({ c, p: townOdds(st, c) })).sort((a, b) => b.p - a.p);
+    const pick = (arr) => { const out = [], seen = new Set(); for (const x of arr) { if (seen.has(x.c.st)) continue; seen.add(x.c.st); out.push(x); if (out.length === 2) break; } return out; };
+    return { best: pick(list), worst: pick(list.slice().reverse()) };
+  }
+  function saveStyle(point, c) {   // the last run's play style, for the lookup page's odds
+    try { const A = archOf(c); store.set("ze_style", { st: point, arch: A[1], icon: A[0], at: Date.now() }); } catch (e) { /* storage off */ }
+  }
+  function areasBox(point, demo) {   // v25: replaces the outlook's bottom line: 2 best and 2 worst areas for this player
+    const box = el("div", "o-areas", `<p class="hint">Finding the best places in the U.S. for your play style…</p>`);
+    loadTowns().then(() => {
+      const { best, worst } = bestAndWorst(point), pc = (x) => Math.round(x * 100);
+      const row = (x, good) => `<li><b>${esc(townLabel(x.c))}</b><span>${good ? "about " : ""}${pc(x.p)}% · ${esc(townWhy(x.c, good))}</span></li>`;
+      box.innerHTML = `<div class="o-ar-grid"><div class="o-ar good"><h4>${demo ? "Where you'd do best" : "Where you'd do best"}</h4><ul>${best.map((x) => row(x, true)).join("")}</ul></div>
+        <div class="o-ar bad"><h4>Places to avoid</h4><ul>${worst.map((x) => row(x, false)).join("")}</ul></div></div>
+        <p class="o-fine">Your odds of outlasting the outbreak if you waited it out there, playing the way you did. Out of every U.S. county with 20,000+ people.</p>`;
+      const b = el("button", "btn small ghost o-ar-btn", "See how you'd fare in other areas ›"); b.type = "button";
+      b.onclick = () => { sfx("select"); document.querySelectorAll(".demo-stats,.cliff").forEach((x) => x.remove()); current = null; goTowns(); };
+      box.appendChild(b);
+    }).catch(() => { box.innerHTML = `<p class="hint">The U.S. county data didn't load, so the best and worst areas can't be shown right now.</p>`; });
+    return box;
+  }
+
+  // ---- the "How Would Your Town Do?" page
+  const TW_GCOL = { A: "#4fd1a1", B: "#7cc4ff", C: "#e8c27a", D: "#ff8f7a", F: "#ff5b4f" };
+  function albersFn(lon0, lat0, p1, p2) { const r = Math.PI / 180, n = (Math.sin(p1 * r) + Math.sin(p2 * r)) / 2, C = Math.cos(p1 * r) ** 2 + 2 * n * Math.sin(p1 * r), rho = (la) => Math.sqrt(C - 2 * n * Math.sin(la * r)) / n;
+    return (lon, lat) => { const t = n * (lon - lon0) * r; return [rho(lat) * Math.sin(t), rho(lat0) - rho(lat) * Math.cos(t)]; }; }
+  let TWP = null;
+  function townProj() {   // lower 48 plus Alaska and Hawaii in boxes, in a 760 x 560 frame
+    if (TWP) return TWP;
+    const L = albersFn(-96, 37.5, 29.5, 45.5), A = albersFn(-154, 50, 55, 65), Hh = albersFn(-157, 3, 8, 18), W = 760, H = 560;
+    const states = (window.__ZE_STATES || []).filter((s) => s.id !== "DC");
+    const pts = states.flatMap((s) => s.p.flat(2)).map(([x, y]) => L(x, y));
+    const X0 = Math.min(...pts.map((p) => p[0])), X1 = Math.max(...pts.map((p) => p[0])), Y0 = Math.min(...pts.map((p) => p[1])), Y1 = Math.max(...pts.map((p) => p[1]));
+    const sc = Math.min((W - 30) / (X1 - X0), 400 / (Y1 - Y0)), ox = (W - (X1 - X0) * sc) / 2, oy = 12;
+    const fit = (proj, polys, k, x0, y0) => { const q = polys.flat(2).map(([x, y]) => proj(x, y)), a0 = Math.min(...q.map((p) => p[0])), b1 = Math.max(...q.map((p) => p[1])), s = k * sc; return (lon, lat) => { const [u, v] = proj(lon, lat); return [x0 + (u - a0) * s, y0 + (b1 - v) * s]; }; };
+    const ak = (TW && TW.D.akhi.AK) || [], hi = (TW && TW.D.akhi.HI) || [];
+    const fAK = fit(A, ak, 0.3, 22, H - 128), fHI = fit(Hh, hi, 1, 196, H - 70), fL = (lon, lat) => { const [u, v] = L(lon, lat); return [ox + (u - X0) * sc, oy + (Y1 - v) * sc]; };
+    const P = (lon, lat, st) => (st === "AK" ? fAK(lon < 0 ? lon : lon - 360, lat) : st === "HI" ? fHI(lon, lat) : fL(lon, lat));
+    const path = (polys, f) => polys.map((poly) => poly.map((ring) => "M" + ring.map(([x, y]) => f(x, y).map((v) => v.toFixed(1)).join(",")).join("L") + "Z").join("")).join("");
+    const outline = states.map((s) => `<path d="${path(s.p, fL)}"/>`).join("") + `<path d="${path(ak, fAK)}"/><path d="${path(hi, fHI)}"/>`;
+    return (TWP = { P, outline, W, H });
+  }
+  let twSel = null, twMode = "All";
+  function goTowns(sel) { return fadeSwap(async () => { showOnly("towns-screen"); await townsPage(sel); }); }
+  async function townsPage(sel) {
+    const root = $("towns-body"); root.innerHTML = `<p class="hint" style="text-align:center">Loading every U.S. county…</p>`;
+    try { await loadTowns(); } catch (e) { root.innerHTML = `<p class="hint" style="text-align:center">The county data didn't load. Check your connection and try again.</p>`; return; }
+    const pr = townProj();
+    root.innerHTML = `<div class="tw-top">
+        <div class="card tw-map"><svg viewBox="0 0 ${pr.W} ${pr.H}" role="img" aria-label="Map of U.S. counties colored by readiness grade" id="tw-svg"><g class="tw-states">${pr.outline}</g><g id="tw-dots"></g><g id="tw-hi"></g></svg>
+          <div class="tw-leg">${GRADE.map(([g, , c]) => `<span><i style="background:${c}"></i>${g}</span>`).join("")}<span class="hint">Readiness grade · one dot per county · tap a dot</span></div></div>
+        <div class="tw-side"><div class="card tw-search"><label for="tw-q">Search a place</label>
+          <div class="tw-modes" role="group" aria-label="Search by">${["All", "City", "County", "State", "ZIP"].map((m) => `<button type="button" data-m="${m}" aria-pressed="${m === twMode}">${m}</button>`).join("")}</div>
+          <input id="tw-q" type="search" autocomplete="off" placeholder="City, county, state or ZIP">
+          <div id="tw-res" class="tw-res" role="listbox" aria-label="Results"></div></div>
+          <div id="tw-pick"></div>
+          <div class="card tw-cta"><p>One decision changes everything.<br><b>Ready to play?</b></p><button type="button" class="btn" id="tw-go">Start</button></div></div></div>
+      <div id="tw-out"></div>`;
+    const dots = $("tw-dots"), q = $("tw-q"), res = $("tw-res");
+    $("tw-go").onclick = () => { sfx("select"); goStart(); };
+    dots.innerHTML = TW.C.map((c, i) => { const [x, y] = pr.P(c.lon, c.lat, c.st); return `<circle data-i="${i}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.9" fill="${c.grade[2]}"/>`; }).join("");
+    dots.onclick = (e) => { const i = e.target.getAttribute && e.target.getAttribute("data-i"); if (i != null) { sfx("click"); pickTown({ kind: "county", c: TW.C[+i] }); } };
+    const PH = { All: "City, county, state or ZIP", City: "Type a city", County: "Type a county", State: "Type a state", ZIP: "Type a 5-digit ZIP" };
+    root.querySelectorAll(".tw-modes button").forEach((b) => (b.onclick = () => { twMode = b.dataset.m; root.querySelectorAll(".tw-modes button").forEach((x) => x.setAttribute("aria-pressed", x === b)); q.placeholder = PH[twMode]; sfx("click"); search(); q.focus(); }));
+    q.placeholder = PH[twMode];
+    const norm = (s) => s.toLowerCase().replace(/[.']/g, "").replace(/\s+/g, " ").trim();
+    let hits = [];
+    function search() {
+      let s = norm(q.value); hits = [];
+      if (!s) { res.innerHTML = ""; return; }
+      let stF = null; const m = s.match(/^(.*?),\s*([a-z]{2}|[a-z ]{3,})$/);
+      if (m) { const st = m[2].trim(); const ab = Object.keys(TW.states).find((k) => k.toLowerCase() === st || norm(TW.states[k]) === st); if (ab) { stF = ab; s = m[1].trim(); } }
+      const want = (k) => twMode === "All" || twMode === k;
+      if (want("ZIP") && /^\d{1,5}$/.test(s)) TW.zips.filter((z) => z[0].startsWith(s)).slice(0, 8).forEach((z) => hits.push({ kind: "zip", label: z[0], sub: `ZIP · ${townLabel(TW.by[z[1]])}`, c: TW.by[z[1]], zip: z[0] }));
+      if (want("State")) Object.keys(TW.states).filter((k) => norm(TW.states[k]).startsWith(s) || k.toLowerCase() === s).slice(0, 4).forEach((k) => hits.push({ kind: "state", label: TW.states[k], sub: "State · all its counties", st: k }));
+      if (want("City") && s.length >= 2) TW.places.filter((p) => (!stF || p[1] === stF) && norm(p[0]).startsWith(s)).sort((a, b) => (norm(a[0]) === s ? 0 : 1) - (norm(b[0]) === s ? 0 : 1) || TW.by[b[2]].pop - TW.by[a[2]].pop).slice(0, 8).forEach((p) => hits.push({ kind: "city", label: `${p[0]}, ${p[1]}`, sub: `City · in ${TW.by[p[2]].name}`, c: TW.by[p[2]], city: p[0] }));
+      if (want("County") && s.length >= 2) TW.C.filter((c) => (!stF || c.st === stF) && norm(c.name).startsWith(s)).sort((a, b) => b.pop - a.pop).slice(0, 6).forEach((c) => hits.push({ kind: "county", label: townLabel(c), sub: "County", c }));
+      hits = hits.slice(0, 9);
+      res.innerHTML = hits.length ? hits.map((h, i) => `<button type="button" role="option" data-h="${i}"><b>${esc(h.label)}</b><span>${esc(h.sub)}</span></button>`).join("") : `<p class="hint">No match. Try a city, county, state or 5-digit ZIP.</p>`;
+      res.querySelectorAll("button").forEach((b) => (b.onclick = () => { sfx("click"); pickTown(hits[+b.dataset.h]); }));
+    }
+    q.oninput = search;
+    q.onkeydown = (e) => { if (e.key === "Enter" && hits[0]) { e.preventDefault(); pickTown(hits[0]); } };
+    if (sel) pickTown(sel); else if (twSel) pickTown(twSel); else $("tw-out").innerHTML = `<div class="card tw-empty"><p>Search for your town, or tap any dot on the map, to see how it would hold up in the Zombie Escape outbreak.</p></div>`;
+  }
+  function pickTown(h) {
+    if (!h) return; twSel = h;
+    const pr = townProj(), hi = $("tw-hi"), dots = $("tw-dots"); if (!hi) return;
+    dots.classList.toggle("dim", true);
+    if (h.kind === "state") {
+      const cs = TW.C.filter((c) => c.st === h.st);
+      hi.innerHTML = cs.map((c) => { const [x, y] = pr.P(c.lon, c.lat, c.st); return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2" fill="${c.grade[2]}" stroke="#ffd166" stroke-width="0.8"/>`; }).join("");
+      return stateView(h.st, cs);
+    }
+    const c = h.c, [x, y] = pr.P(c.lon, c.lat, c.st);
+    hi.innerHTML = `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="26" fill="url(#tw-glow)"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="8" fill="none" stroke="#ffd166" stroke-width="2"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.6" fill="#ffd166"/>`;
+    if (!$("tw-glow")) $("tw-svg").insertAdjacentHTML("afterbegin", `<defs><radialGradient id="tw-glow"><stop offset="0" stop-color="#ffd166" stop-opacity=".9"/><stop offset=".45" stop-color="#ffd166" stop-opacity=".35"/><stop offset="1" stop-color="#ffd166" stop-opacity="0"/></radialGradient></defs>`);
+    countyView(c, h);
+  }
+  function countyView(c, h) {
+    townTraj(c);
+    const pc = (x) => Math.round(x * 100), within = h.kind === "city" ? `Includes ${h.city}` : h.kind === "zip" ? `ZIP ${h.zip} is here` : "";
+    const sv = c.svi == null ? null : c.svi, svWord = sv == null ? "No score" : sv < 0.25 ? "Low" : sv < 0.5 ? "Low to moderate" : sv < 0.75 ? "Moderate to high" : "High";
+    const days = [[1, 7], [4, 10], [7, 13]].map(([d, t]) => { const I = c.T.at(t)[2], w = Z.dangerWord ? Z.dangerWord(I) : dangerWord(I); return { d, I, w }; });
+    const DC = { Low: "#4fd1a1", Moderate: "#7cc4ff", High: "#e8c27a", Severe: "#ff5b4f" };
+    const S = store.get("ze_style", null);
+    const odds = S && S.st ? townOdds(S.st, c) : null;
+    $("tw-pick").innerHTML = `<div class="card tw-grade"><div class="tw-g" style="border-color:${c.grade[2]};color:${c.grade[2]}">${c.grade[0]}</div>
+      <div><span class="tw-k">ZOMBIE READINESS GRADE</span><b>${esc(c.name)}, ${esc(TW.states[c.st] || c.st)}</b><span class="hint">${within ? esc(within) + ". " : ""}Better prepared than ${pc(c.pct)}% of U.S. counties.</span></div></div>`;
+    $("tw-out").innerHTML = `<h2 class="tw-h">${esc(c.name)}, ${esc(TW.states[c.st] || c.st)}: the breakdown</h2>
+      <div class="tw-grid">
+        <div class="card tw-box"><span class="tw-k">THE BASICS · CENSUS 2023</span>
+          <div class="tw-r"><span>Population</span><b>${fmt(c.pop)}</b></div><div class="tw-r"><span>People per sq mi</span><b>${fmt(Math.round(c.dens))}</b></div><div class="tw-r"><span>Land area</span><b>${fmt(Math.round(c.land))} sq mi</b></div>
+          <p class="hint">More people packed together means the outbreak spreads faster.</p></div>
+        <div class="card tw-box"><span class="tw-k">VULNERABILITY · CDC SVI 2022</span>
+          <div class="tw-r"><span>Vulnerability score (0 to 1)</span><b>${sv == null ? "—" : sv.toFixed(2)} · ${svWord}</b></div><div class="tw-r"><span>Aged 65 and up</span><b>${c.p65 == null ? "—" : c.p65 + "%"}</b></div><div class="tw-r"><span>Households with no car</span><b>${c.noveh == null ? "—" : c.noveh + "%"}</b></div>
+          <p class="hint">How hard a disaster hits a community. Higher scores make supplies harder to find, and an older population helps the outbreak spread a little faster.</p></div>
+      </div>
+      <div class="tw-grid">
+        <div class="card tw-box"><span class="tw-k">THE OUTBREAK HERE · OUR SEIR MODEL</span>
+          ${days.map((x) => `<div class="tw-day"><b>Day ${x.d}</b><span class="tw-bar"><i style="width:${Math.max(2, Math.min(100, x.I / 0.65 * 100))}%;background:${DC[x.w]}"></i></span><span style="color:${DC[x.w]}">${x.w} · ${pc(x.I)}% infected</span></div>`).join("")}
+          <p class="tw-note">Peaks around <b>Day ${c.peakDay}</b> at <b>${pc(c.peak)}%</b> infected, and burns out around <b>Day ${c.endDay}</b>.</p></div>
+        <div class="card tw-box tw-odds">${odds != null ? `<span class="tw-k">YOUR ODDS HERE</span>
+            <div class="tw-big">about ${pc(odds)}%</div>
+            <p>If you waited out the outbreak here, playing like <b>${esc(S.arch || "you did")}</b> (your last run), about <b>${pc(odds)} out of 100</b> players like you would make it.</p>
+            <p class="hint">${c.dens > 1000 ? "Crowded places are where most people get infected." : c.dens < 60 ? "Few neighbors means few chances to get bitten." : "A middle-of-the-road place: your choices matter most."}${sv != null && sv > 0.75 ? " Supplies would be hard to find here." : ""}</p>`
+          : `<span class="tw-k">YOUR ODDS HERE</span><div class="tw-big">?</div><p>See how you'd fare in this area. Play one run and we'll use your play style to work out your odds here.</p>`}</div>
+      </div>
+      <p class="o-fine">Based on Zombie Escape's outbreak model using real Census and CDC data, not a real risk rating. Weather is not part of these ratings.</p>`;
+  }
+  function stateView(st, cs) {
+    const name = TW.states[st] || st, pop = cs.reduce((a, c) => a + c.pop, 0), sorted = cs.slice().sort((a, b) => b.pct - a.pct), gr = {};
+    cs.forEach((c) => (gr[c.grade[0]] = (gr[c.grade[0]] || 0) + 1));
+    $("tw-pick").innerHTML = `<div class="card tw-grade"><div class="tw-g" style="border-color:#ffd166;color:#ffd166;font-size:26px">${esc(st)}</div><div><span class="tw-k">STATE</span><b>${esc(name)}</b><span class="hint">${cs.length} counties · ${fmt(pop)} people</span></div></div>`;
+    const li = (c) => `<li><button type="button" data-g="${c.geoid}"><b>${esc(c.name)}</b><span style="color:${c.grade[2]}">Grade ${c.grade[0]}</span></button></li>`;
+    $("tw-out").innerHTML = `<h2 class="tw-h">${esc(name)}: county by county</h2>
+      <div class="card tw-box"><span class="tw-k">GRADES ACROSS THE STATE</span><div class="tw-gbar">${GRADE.map(([g, , col]) => (gr[g] ? `<i style="flex:${gr[g]};background:${col}" title="${g}: ${gr[g]}"></i>` : "")).join("")}</div>
+        <div class="tw-leg">${GRADE.map(([g, , col]) => `<span><i style="background:${col}"></i>${g} ${gr[g] || 0}</span>`).join("")}</div></div>
+      <div class="tw-grid"><div class="card tw-box"><span class="tw-k">BEST PREPARED</span><ul class="tw-list">${sorted.slice(0, 5).map(li).join("")}</ul></div>
+        <div class="card tw-box"><span class="tw-k">LEAST PREPARED</span><ul class="tw-list">${sorted.slice(-5).reverse().map(li).join("")}</ul></div></div>
+      <p class="o-fine">Tap a county for its full breakdown. Based on Zombie Escape's outbreak model, not a real risk rating.</p>`;
+    $("tw-out").querySelectorAll("[data-g]").forEach((b) => (b.onclick = () => { sfx("click"); pickTown({ kind: "county", c: TW.by[b.dataset.g] }); }));
+  }
   function outlookPanel(g, opt = {}) {
     let O; try { O = outlook(g); } catch (e) { console.warn("outlook", e); return null; }
     const c = O.c, A = archOf(c), pc = (x) => Math.round(x * 100);
@@ -2506,15 +2709,18 @@
     box.innerHTML = `<div class="o-row"><div class="o-arch" style="border-color:${A[3]};background:${A[3]}22">${A[0]}<small style="color:${A[3]}">${A[2]}</small></div>
       <div class="o-who"><div class="o-k">YOUR SURVIVOR STYLE</div><div class="o-n">${A[1]}</div><span class="o-lvl" style="color:${lvl[1]}"><i style="background:${lvl[1]}"></i>${lvl[0]}${range}</span></div>
       <button type="button" class="o-why" aria-expanded="false">Why? ▾</button></div>
-      <p class="o-line">${line}</p>
+      <div class="o-slot"></div>
       <div class="o-more hidden">
         ${O.turned ? "" : `<div class="o-seg">${[0, 1, 2, 3, 4].map((k) => `<span style="${k < segs ? `background:${lvl[1]}` : ""}"></span>`).join("")}</div>
         <p class="o-cmp">Odds of lasting until this outbreak burns out (<b>about Day ${O.dEnd}</b>)${O.made ? "" : opt.demo ? " if you reach the safe zone" : " if you had reached the safe zone"}. Better than <b>${O.better}%</b> of other play styles on this route.</p>`}
         <div class="o-tags">${tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div>
-        ${!O.turned && bp ? `<div class="o-place"><span class="pin">📍</span><span>${opt.demo ? "If you stopped and waited it out in" : "If you had stopped and waited it out in"} <b>${esc(bp.label)}</b> (${fmt(Math.round(bp.density))} people/sq mi, ${Math.round(bp.temp)}°F in January), your odds would ${opt.demo ? "be" : "have been"} the best of any town you ${opt.demo ? "have passed so far" : "passed"}: <b>about ${pc(bp.p)}%</b>.${bp.temp < 25 ? " Pack for the cold." : ""}</span></div>` : ""}
+        
         ${O.turned ? `<div class="o-save">Once you turn, there's no long term. Players who treat a ${word} on the first turn they can are cured ${cureTxt}.</div>` : ""}
         <p class="o-fine">A prediction from the game's own outbreak model, not a real-life survival rating.</p>
       </div>`;
+    if (O.turned) box.querySelector(".o-slot").replaceWith(el("p", "o-line", line));   // turned: what would have saved you
+    else box.querySelector(".o-slot").replaceWith(areasBox(O.point, !!opt.demo));      // v25: 2 best and 2 worst areas for this player
+    if (!stagedRun) saveStyle(O.point, c);
     const wb = box.querySelector(".o-why"), more = box.querySelector(".o-more");
     wb.onclick = () => { const open = more.classList.toggle("hidden") === false; wb.setAttribute("aria-expanded", open); wb.textContent = open ? "Why? ▴" : "Why? ▾"; sfx("click"); };
     const out = [box];

@@ -110,3 +110,24 @@ Published values entered by hand with citations (Guerra et al. 2017; Biggerstaff
 
 ## Choice exposure tags (v23)
 - `tools/retag_exposure.py` raises each storyline choice's exposure from what the choice does (crowds and lines = high; searching buildings, trading or picking someone up = medium; grabbing or holding someone = contact). Choices that avoid people are left alone.
+
+## Every U.S. county (v25): `data/raw/` → `web/towns.js`
+
+Used only by the **How Would Your Town Do?** page and the end screen's "Where you'd do best / Places to avoid". The road-trip game itself still uses the 44 route counties above. Built by `python3 tools/build_towns.py` (route-only mode if the raw files are missing).
+
+| File in `data/raw/` | Source | Used for |
+|---|---|---|
+| `co-est2023-alldata.csv` | U.S. Census Bureau, Vintage 2023 county population estimates (`POPESTIMATE2023`), https://www2.census.gov/programs-surveys/popest/datasets/2020-2023/counties/totals/ | Population of all 3,144 counties (50 states + DC) |
+| `2023_Gaz_counties_national.zip` | U.S. Census Bureau, 2023 Gazetteer county file (`ALAND`, `INTPTLAT`, `INTPTLONG`), https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2023_Gazetteer/ | Land area (density = population ÷ land sq mi) and each county's map dot |
+| `SVI_2022_US_county.csv` | CDC/ATSDR Social Vulnerability Index 2022, counties (`RPL_THEMES`, `EP_AGE65`, `EP_NOVEH`), https://svi.cdc.gov/ | Vulnerability score, % aged 65+, % households with no car |
+| `national_place_by_county2020.txt` | U.S. Census Bureau 2020 places by county, https://www2.census.gov/geo/docs/reference/codes2020/ | City search: each city points to its county (a city in several counties uses its most populous one) |
+| `tab20_zcta520_county20_natl.txt` | U.S. Census Bureau 2020 ZCTA-to-county relationship file, https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/ | ZIP search: each ZIP points to the county holding most of its land |
+
+**Connecticut:** the 2023 files use Connecticut's 9 planning regions; the 2020 city and ZIP files use its 8 old counties. `build_towns.py` maps each old county to the planning region that holds most of it (approximate, search only).
+
+**The town model (in `web/game.js`, no weather on purpose):**
+- Outbreak: the same SEIR model (`Trajectory`) with density and age multipliers, at a neutral 50°F so temperature has no effect. FICTIONAL rule: it starts in rural Nebraska (41.4°N, 99.6°W, from the backstory) with 0.1% infectious and reaches each county later the farther away it is (starting share × e^(−miles/350)).
+- Odds: the end screen's daily-risk model (infection from the local infected share × your contact, injuries, running short on supplies), without the cold term; running short is 0.7× to 1.3× as likely from SVI 0 to 1.
+- Readiness grade: each county's odds for a typical player, ranked against every county: A top 15%, B next 25%, C next 30%, D next 20%, F bottom 10%.
+- Your odds: the play style from your last run (saved on this device). Best and avoid areas: counties of 20,000+ people, at most one per state in each list.
+- Alaska and Hawaii outlines: datamaps 0.5.9 (U.S. Census Bureau boundaries), saved to `data/ak_hi_outline.json`.

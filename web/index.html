@@ -808,6 +808,29 @@ body.tut-on #game .corner{visibility:hidden}
 .ds-leg{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--muted)}.ds-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}.ds-leg b{color:var(--text,#eef2f4)}
 .ds-tips{text-align:left;margin:18px 0 8px;background:rgba(255,209,102,.08);border:1px solid rgba(255,209,102,.5);border-radius:14px;padding:14px 20px}
 .ds-tips h3{margin:0 0 6px;color:#ffd166;font-size:20px}.ds-tips ul{margin:0;padding-left:20px}.ds-tips li{margin:8px 0;line-height:1.45}
+.home-item.blue{color:#7cc4ff;text-shadow:0 2px 0 #000,0 0 22px rgba(124,196,255,.4)}.home-item.blue:hover{color:#a9d8ff}
+.page-sub.blue{color:#7cc4ff}.tw-intro{text-align:center;color:#b8c4cd;margin:10px auto 18px;max-width:640px}
+#towns-body{max-width:1340px;margin:0 auto;padding:0 18px 40px;display:grid;gap:18px}
+.tw-top{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:18px;align-items:start}
+.tw-map{padding:12px}.tw-map svg{width:100%;height:auto;display:block}.tw-states path{fill:#1b2630;stroke:#33424f;stroke-width:.8}
+#tw-dots circle{cursor:pointer;opacity:.75}#tw-dots.dim circle{opacity:.35}#tw-dots circle:hover{opacity:1}
+.tw-leg{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:13px;color:#cfd8df;margin-top:6px}.tw-leg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.tw-side{display:grid;gap:14px}.tw-search{display:grid;gap:10px}.tw-search label{font-size:12px;font-weight:800;letter-spacing:.1em;color:#93a1ad;text-transform:uppercase}
+.tw-modes{display:flex;gap:4px;padding:4px;background:#0f161c;border:1px solid #2a3742;border-radius:12px}.tw-modes button{flex:1;min-height:40px;border:0;border-radius:9px;background:transparent;color:#b8c4cd;font:700 14px Inter,sans-serif;cursor:pointer}.tw-modes button[aria-pressed=true]{background:#eef2f4;color:#0f161c}
+#tw-q{min-height:48px;padding:0 14px;border-radius:12px;border:1px solid #7cc4ff;background:#0f161c;color:#eef2f4;font:600 16px Inter,sans-serif}
+.tw-res{display:grid;border-radius:12px;overflow:hidden;max-height:330px;overflow-y:auto}.tw-res button{display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:46px;padding:0 12px;background:#141d24;border:0;border-top:1px solid #22303a;color:#eef2f4;font:500 15px Inter,sans-serif;text-align:left;cursor:pointer}.tw-res button:hover,.tw-res button:focus-visible{background:#1d2933}.tw-res span{font-size:12px;color:#93a1ad;text-align:right}
+.tw-grade{display:flex;gap:16px;align-items:center}.tw-grade>div:last-child{display:grid;gap:3px}.tw-grade b{font-size:19px}.tw-g{width:74px;height:74px;flex-shrink:0;border:2px solid;border-radius:16px;display:flex;align-items:center;justify-content:center;font:400 38px "Black Ops One",Impact,sans-serif}
+.tw-k{font-size:12px;font-weight:800;letter-spacing:.1em;color:#93a1ad}.tw-h{font-size:24px;margin:6px 0 0}
+.tw-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.tw-box{display:grid;gap:10px;align-content:start}.tw-r{display:flex;justify-content:space-between;gap:12px}.tw-r span{color:#b8c4cd}
+.tw-day{display:grid;grid-template-columns:56px minmax(0,1fr) 170px;gap:10px;align-items:center}.tw-bar{height:12px;border-radius:6px;background:#22303a;overflow:hidden}.tw-bar i{display:block;height:100%;border-radius:6px}.tw-day span:last-child{font-weight:700;font-size:14px}
+.tw-note{margin:4px 0 0;color:#b8c4cd}.tw-odds{text-align:center;justify-items:center}.tw-big{font:800 52px Sora,Inter,sans-serif;color:var(--sand)}.tw-odds p{margin:0;max-width:440px}
+.tw-gbar{display:flex;height:16px;border-radius:8px;overflow:hidden;gap:2px}.tw-list{list-style:none;margin:0;padding:0;display:grid;gap:4px}.tw-list button{width:100%;display:flex;justify-content:space-between;min-height:42px;padding:0 10px;border-radius:9px;border:1px solid #26323c;background:#121b22;color:#eef2f4;font:500 15px Inter,sans-serif;cursor:pointer}
+.tw-cta{text-align:center;display:grid;gap:12px;justify-items:center}.tw-cta p{margin:0;font-size:18px;line-height:1.4;color:#cfd8df}.tw-cta b{color:#eef2f4;font-size:22px}.tw-cta .btn{min-width:180px;font-size:18px;background:#6fd36a;color:#0b0f13}
+.tw-empty p{margin:0;text-align:center;color:#b8c4cd}
+@media(max-width:900px){.tw-top,.tw-grid{grid-template-columns:1fr}.tw-day{grid-template-columns:52px minmax(0,1fr) 140px}}
+.o-areas{display:grid;gap:10px;margin:12px 0 4px}.o-ar-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.o-ar{border-radius:12px;padding:10px 14px;border:1px solid}.o-ar.good{border-color:rgba(79,209,161,.45);background:rgba(79,209,161,.07)}.o-ar.bad{border-color:rgba(255,91,79,.45);background:rgba(255,91,79,.07)}
+.o-ar h4{margin:0 0 6px;font-size:12px;letter-spacing:.1em;text-transform:uppercase}.o-ar.good h4{color:#4fd1a1}.o-ar.bad h4{color:#ff8f7a}.o-ar ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}.o-ar li{display:grid}.o-ar li span{font-size:13px;color:#b8c4cd}
+.o-ar-btn{justify-self:start}@media(max-width:600px){.o-ar-grid{grid-template-columns:1fr}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js" async></script>
 <script src="https://cdn.jsdelivr.net/npm/datamaps@0.5.9/dist/datamaps.usa.min.js" async></script>
@@ -829,6 +852,7 @@ body.tut-on #game .corner{visibility:hidden}
     <button type="button" class="home-item go" id="home-start">Start</button>
     <button type="button" class="home-item" id="home-howto">How to Play</button>
     <button type="button" class="home-item gold" id="home-legends">Legends of the Road</button>
+    <button type="button" class="home-item blue" id="home-towns">How Would Your Town Do?</button>
     <button type="button" class="home-item" id="home-settings">Settings</button>
     <button type="button" class="home-item" id="home-credits">Credits</button>
   </nav>
@@ -841,6 +865,13 @@ body.tut-on #game .corner{visibility:hidden}
     <div class="card leg-top"><div class="row" style="justify-content:space-between"><h3>Your top 10 scores</h3><span class="hint">Saved on this device</span></div><div id="leg-top"></div></div>
     <div class="card leg-badges"><h3>Badges</h3><p class="hint" id="leg-badge-count"></p><div id="leg-badges"></div></div>
   </div>
+</section>
+<section id="towns-screen" class="screen page hidden">
+  <button class="back-btn" type="button" data-back="home"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Back</button>
+  <h1 class="mini-logo">Zombie Escape</h1>
+  <h2 class="page-sub blue">How Would Your Town Do?</h2>
+  <p class="tw-intro">Look up any place in the U.S. and see how it would hold up in the Zombie Escape outbreak.</p>
+  <div id="towns-body"></div>
 </section>
 <section id="settings-screen" class="screen page hidden">
   <button class="back-btn" type="button" data-back="home"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Back</button>
@@ -863,11 +894,13 @@ body.tut-on #game .corner{visibility:hidden}
     <div class="cr-row"><b>U.S. Census Bureau: county population (2023) and land area (TIGERweb)</b><span><i>Why:</i> crowded places spread an outbreak faster. <i>How:</i> population ÷ land area gives people per square mile, which speeds up or slows down the outbreak in each county.</span></div>
     <div class="cr-row"><b>NOAA NCEI U.S. Climate Normals, 1991–2020</b><span><i>Why:</i> the trip happens in January. <i>How:</i> each stop's real January temperature and snowfall set the weather bubble, cold damage, slower snowy driving and crash risk.</span></div>
     <div class="cr-row"><b>OpenStreetMap, through the OSRM routing engine</b><span><i>Why:</i> the trip should be the real distance. <i>How:</i> road miles between every pair of stops on all 7 routes (2,230 to 2,416 miles in all).</span></div>
-    <div class="cr-row"><b>CDC/ATSDR Social Vulnerability Index (SVI), 2022</b><span><i>Why:</i> some places have a harder time evacuating. <i>How:</i> high-SVI counties can trigger gridlock scenes, counties with many residents 65+ trigger the nursing home scene, and age nudges the outbreak speed.</span></div>
+    <div class="cr-row"><b>U.S. Census Bureau: every county's population (Vintage 2023) and land area (2023 Gazetteer)</b><span><i>Why:</i> to rate every county in the country, not just our routes. <i>How:</i> people per square mile for all 3,144 counties sets how fast the outbreak spreads there on the How Would Your Town Do? page and in your best and worst areas.</span></div>
+    <div class="cr-row"><b>U.S. Census Bureau: places by county (2020) and ZIP code areas by county (2020)</b><span><i>Why:</i> so you can search by city or ZIP. <i>How:</i> each city and ZIP code points to the county it's in (a ZIP in several counties goes to the one it covers most).</span></div>
+    <div class="cr-row"><b>CDC/ATSDR Social Vulnerability Index (SVI), 2022</b><span><i>Why:</i> some places have a harder time evacuating. <i>How:</i> high-SVI counties can trigger gridlock scenes, counties with many residents 65+ trigger the nursing home scene, and age nudges the outbreak speed. On the town page, a higher score makes supplies harder to find.</span></div>
     <div class="cr-row"><b>Published disease studies and CDC rabies guidance</b><span><i>Why:</i> to compare our zombie to real diseases. <i>How:</i> real R0 values (measles, flu, COVID-19, rabies) appear next to the zombie's, and rabies is the model for “treat a bite before symptoms start.”</span></div>
     <div class="cr-row"><b>NOAA solar position equations (Global Monitoring Laboratory solar calculator)</b><span><i>Why:</i> January nights are long, and longer the farther north you go. <i>How:</i> each stop's real sunrise, sunset and twilight on January 15 decide when it's dark, and the dark raises the chance of being scratched, bitten or hurt.</span></div>
     <div class="cr-row"><b>EPA fueleconomy.gov</b><span><i>Why:</i> realistic gas use. <i>How:</i> each vehicle's real miles per gallon and tank size.</span></div>
-    <div class="cr-row"><b>U.S. Census Bureau state outlines (via the datamaps library)</b><span><i>Why and how:</i> draws the states on the route maps. Display only.</span></div>
+    <div class="cr-row"><b>U.S. Census Bureau state outlines (via the datamaps library)</b><span><i>Why and how:</i> draws the states, including Alaska and Hawaii, on the route maps and the town map. Display only.</span></div>
 
     <h3>SEIR model structure</h3>
     <p>The outbreak uses SEIR, a standard epidemic model. Every county's population is split into four groups that always add up to 100%:</p>
@@ -877,6 +910,7 @@ body.tut-on #game .corner{visibility:hidden}
       <li><b>E → I:</b> σ = 1 per day (about a 1-day incubation).</li>
       <li><b>I → R:</b> γ = 0.15 per day, so R0 = β ÷ γ = 10 at the base rate.</li>
       <li>Solved hour by hour for 16 days. The Infectious share where you are sets the danger level, your infection chance and how scarce supplies are.</li>
+      <li><b>How Would Your Town Do?</b> runs the same model for all 3,144 U.S. counties, without weather: density and age only, starting in rural Nebraska and reaching each county later the farther away it is. Your odds there come from the same survival prediction as the end screen.</li>
     </ul>
   </div>
 </section>
@@ -959,10 +993,10 @@ body.tut-on #game .corner{visibility:hidden}
 </section>
 <div class="modal hidden" id="modal"><div class="card" id="modal-card"></div></div>
 
-<script src="data.js?v=24.4"></script>
-<script src="sim.js?v=24.4"></script>
-<script src="minigames.js?v=24.4"></script>
-<script src="us-states.js?v=24.4"></script>
-<script src="game.js?v=24.4"></script>
+<script src="data.js?v=25"></script>
+<script src="sim.js?v=25"></script>
+<script src="minigames.js?v=25"></script>
+<script src="us-states.js?v=25"></script>
+<script src="game.js?v=25"></script>
 </body>
 </html>
