@@ -96,6 +96,7 @@ class Game:
         self.pool = list(MINIGAME_ORDER) + [g["name"] for g in content.get("action_minigames", [])]
         self.stops = world["routes5"][city_code] if self.mode == 5 else world["routes"][city_code]
         self.counties = world["counties"]
+        self.daylight = world.get("daylight") or {}
         self.stations = world["stations"]
         self.svi = world.get("svi") or {}
         self.age_ref = world.get("age_ref")
@@ -218,8 +219,12 @@ class Game:
         return int((self.hour + 8.0) // 24) + 1
 
     def is_night(self):
+        """v23: dark = before civil dawn or after civil dusk where you are (real January daylight); 20:00-06:00 if unknown."""
         h = (8.0 + self.hour) % 24.0
-        return h >= 20.0 or h < 6.0
+        dl = self.daylight.get(self.stops[self.place["a"]]["geoid"]) if self.daylight and self.R else None
+        if not dl:
+            return h >= 20.0 or h < 6.0
+        return h >= dl["dusk"] or h < dl["dawn"]
 
     def outbreak_day(self):
         return self.p["outbreak_start_day"] + self.hour / 24.0

@@ -84,7 +84,7 @@ PARAMS = {
     "setting_mult": {"vehicle": 0.3, "shelter": 0.5, "open": 1.0},
     "night_infection_mult": 1.25,
     "infection_rating_mult": {"BEST": 0.4, "OKAY": 1.6, "RISKY": 4.0, "WORST": 4.0},   # v21: risky and bad choices carry most of the infection risk
-    "infection_scale": 2.0,      # v21: more wounds overall (about half of typical runs); tuned so careful players still win ~71%
+    "infection_scale": 1.75,     # v23: re-tuned after exposure re-tagging (was 2.0); keeps wound and win rates about the same
     "gear_mult": 1.0,            # slot for protective gear; the story has no gear item yet, so 1.0
     "bite_share": 0.4,
     "bite_wound_turns": 2,          # v22: a bite must be treated within 2 turns (a scratch: 3)

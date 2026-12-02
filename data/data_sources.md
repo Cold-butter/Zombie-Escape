@@ -101,3 +101,12 @@ Published values entered by hand with citations (Guerra et al. 2017; Biggerstaff
 - **Map points for between-stops scenes** (`content/map_waypoints.json`): approximate town coordinates (rounded to 0.01°, general reference) and the county each town is in. They are used only to bend the drawn route line through the town a between-stops scene names (for example Dallas between Austin and Little Rock) and to head that scene with its county and state. They do not change miles, drive time, danger, weather or any model input; mileage still comes from the OSRM legs in `route_data.csv`.
 - **Food and water as days on hand**: the game divides food and water by the engine's own drain rates (16 food and 20 water per day alone, more with passengers). Display only; the engine still tracks the same units.
 - **Cold damage** doubled (game-design assumption): 1.0 health per outdoor hour at or below 32°F and 2.0 below 25°F in 7-day mode (1.5 / 3.0 in 5-day mode). Winter gear (the coat item) removes cold damage and the cold part of choice risk.
+
+
+## Daylight (v23)
+- **Source:** NOAA Global Monitoring Laboratory solar calculator equations (based on Meeus, *Astronomical Algorithms*). No download: computed from each county's Census internal point (latitude and longitude in `city_data.csv`).
+- **File:** `data/daylight_data.csv`, built by `tools/build_daylight.py`, for January 15 in local standard time (Sherman County, KS and Pennington County, SD on Mountain time).
+- **Used for:** "night" in the game is before civil dawn or after civil dusk (sun 6 degrees below the horizon) at the stop you are at, instead of a fixed 8 pm to 6 am.
+
+## Choice exposure tags (v23)
+- `tools/retag_exposure.py` raises each storyline choice's exposure from what the choice does (crowds and lines = high; searching buildings, trading or picking someone up = medium; grabbing or holding someone = contact). Choices that avoid people are left alone.

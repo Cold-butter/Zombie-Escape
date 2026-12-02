@@ -229,7 +229,11 @@
     pct65Here(place) { const pl = place || this.place, d = this.svi[this.stops[pl.a].geoid]; return d ? d.pct65 : null; }
 
     day() { return Math.floor((this.hour + 8) / 24) + 1; }
-    isNight() { const h = (8 + this.hour) % 24; return h >= 20 || h < 6; }
+    isNight() {   // v23: dark = before civil dawn or after civil dusk where you are (real January daylight); 20:00-06:00 if unknown
+      const h = (8 + this.hour) % 24, dl = this.R && this.B.world.daylight ? this.B.world.daylight[this.stops[this.place.a].geoid] : null;
+      if (!dl) return h >= 20 || h < 6;
+      return h >= dl.dusk || h < dl.dawn;
+    }
     outbreakDay() { return this.p.outbreak_start_day + this.hour / 24; }
     local(place) {
       const pl = place || this.place, t = this.outbreakDay();

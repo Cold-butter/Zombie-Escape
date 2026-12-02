@@ -219,6 +219,19 @@ def load_svi(counties, path, problems):
     return out
 
 
+def load_daylight(path):
+    """v23: {geoid: {"dawn": hours, "dusk": hours}} in local standard time; empty if the file is missing."""
+    import csv
+    if not os.path.exists(path):
+        return {}
+    out = {}
+    with open(path, newline="", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            out[r["geoid"].zfill(5)] = {"dawn": float(r["civil_dawn"]), "dusk": float(r["civil_dusk"]),
+                                        "sunrise": float(r["sunrise"]), "sunset": float(r["sunset"])}
+    return out
+
+
 def load_world(data_dir=None):
     """Load all three datasets and validate them together."""
     d = data_dir or DATA_DIR
@@ -232,6 +245,7 @@ def load_world(data_dir=None):
     if problems:
         raise DataValidationError(problems)
     world = {"counties": counties, "stations": stations, "routes": routes, "svi": svi or {}}
+    world["daylight"] = load_daylight(os.path.join(d, "daylight_data.csv"))   # v23: real January dawn and dusk (NOAA solar equations)
     ages = [v["pct65"] for v in (svi or {}).values() if v["pct65"] is not None]
     world["age_ref"] = sum(ages) / len(ages) if ages else None
     seed_routes(world)

@@ -113,7 +113,7 @@
       "attrs": {
        "activity": "shelter",
        "hours": 0.5,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "shelter",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -121,7 +121,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: raid"
       },
       "x": {
        "items": [
@@ -495,7 +495,7 @@
       "attrs": {
        "activity": "travel",
        "hours": 0.5,
-       "exposure": "medium",
+       "exposure": "high",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -503,7 +503,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure high: casino"
       }
      },
      {
@@ -659,7 +659,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": -2.0,
        "vehicle": "",
@@ -667,7 +667,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: trade"
       }
      },
      {
@@ -744,7 +744,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -752,7 +752,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: give him a ride"
       },
       "x": {
        "comp": 1.0,
@@ -836,7 +836,7 @@
       "attrs": {
        "activity": "social",
        "hours": 1.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -844,7 +844,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: help"
       },
       "x": {
        "bonus": 40.0
@@ -863,7 +863,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 5.0,
        "vehicle": "",
@@ -871,7 +871,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: trade"
       }
      },
      {
@@ -911,7 +911,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.5,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -919,7 +919,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: search"
       }
      }
     ],
@@ -972,7 +972,7 @@
       "attrs": {
        "activity": "travel",
        "hours": 0.3,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -980,7 +980,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: search"
       }
      },
      {
@@ -1085,7 +1085,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "high",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -1093,7 +1093,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure high: the shelter"
       },
       "x": {
        "comp": 2.0,
@@ -1113,7 +1113,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -1121,7 +1121,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: gas station"
       },
       "x": {
        "bonus": 20.0
@@ -1299,7 +1299,7 @@
       "attrs": {
        "activity": "shelter",
        "hours": 6.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "shelter",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -1307,7 +1307,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: get checked"
       },
       "x": {
        "rest": true,
@@ -1469,7 +1469,7 @@
       "attrs": {
        "activity": "travel",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 4.0,
        "vehicle": "",
@@ -1477,7 +1477,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       },
       "x": {
        "chance": {
@@ -1502,7 +1502,7 @@
       "attrs": {
        "activity": "travel",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -1510,7 +1510,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: truck stop"
       },
       "x": {
        "part": true
@@ -1562,7 +1562,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -1570,7 +1570,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       },
       "x": {
        "danger": 0.8
@@ -1589,7 +1589,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 3.0,
        "vehicle": "",
@@ -1597,7 +1597,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       },
       "x": {
        "danger": 0.9
@@ -1955,7 +1955,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -1963,7 +1963,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       },
       "x": {
        "chance": {
@@ -1988,7 +1988,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.3,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -1996,7 +1996,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       },
       "x": {
        "danger": 0.8
@@ -2076,7 +2076,7 @@
       "attrs": {
        "activity": "travel",
        "hours": 0.0,
-       "exposure": "medium",
+       "exposure": "high",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -2084,7 +2084,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure high: crowd"
       }
      },
      {
@@ -2163,7 +2163,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 2.0,
-       "exposure": "medium",
+       "exposure": "high",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -2171,7 +2171,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure high: food line"
       }
      },
      {
@@ -2347,7 +2347,7 @@
       "attrs": {
        "activity": "travel",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -2355,7 +2355,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: offer"
       },
       "x": {
        "comp": 2.0,
@@ -2442,7 +2442,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.5,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -2450,7 +2450,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       }
      },
      {
@@ -2908,7 +2908,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.5,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 5.0,
        "vehicle": "",
@@ -2916,7 +2916,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: trade"
       }
      },
      {
@@ -2993,7 +2993,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.5,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -3001,7 +3001,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: shop"
       },
       "x": {
        "chance": {
@@ -3249,7 +3249,7 @@
       "attrs": {
        "activity": "travel",
        "hours": 0.5,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -3257,7 +3257,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: go in"
       },
       "x": {
        "chance": {
@@ -3283,7 +3283,7 @@
       "attrs": {
        "activity": "travel",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "high",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -3291,7 +3291,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure high: church"
       },
       "x": {
        "part": true,
@@ -3320,7 +3320,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -3328,7 +3328,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       },
       "x": {
        "vouch": true
@@ -3347,7 +3347,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "high",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -3355,7 +3355,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure high: in line"
       },
       "x": {
        "bonus": 20.0
@@ -3491,7 +3491,7 @@
       "attrs": {
        "activity": "shelter",
        "hours": 1.5,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "shelter",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -3499,7 +3499,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       }
      },
      {
@@ -3815,7 +3815,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -3823,7 +3823,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: offer"
       },
       "x": {
        "comp": 3.0,
@@ -3843,7 +3843,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.5,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -3851,7 +3851,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       },
       "x": {
        "danger": 0.9
@@ -3904,7 +3904,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.5,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -3912,7 +3912,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       }
      },
      {
@@ -3928,7 +3928,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -3936,7 +3936,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: offer"
       },
       "x": {
        "danger": 0.9
@@ -4168,7 +4168,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 1.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -4176,7 +4176,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: help"
       }
      },
      {
@@ -4192,7 +4192,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.3,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -4200,7 +4200,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       },
       "x": {
        "danger": 0.9
@@ -4423,7 +4423,7 @@
       "attrs": {
        "activity": "travel",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -4431,7 +4431,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: trade"
       }
      },
      {
@@ -4481,7 +4481,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -4489,7 +4489,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: trade"
       }
      },
      {
@@ -4656,7 +4656,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.5,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 5.0,
        "vehicle": "",
@@ -4664,7 +4664,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: search"
       }
      },
      {
@@ -4859,7 +4859,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.5,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -4867,7 +4867,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: raid"
       }
      },
      {
@@ -4883,7 +4883,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 5.0,
        "vehicle": "",
@@ -4891,7 +4891,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: trade"
       }
      },
      {
@@ -4998,7 +4998,7 @@
       "attrs": {
        "activity": "travel",
        "hours": 1.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -5006,7 +5006,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: search"
       }
      },
      {
@@ -5059,7 +5059,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -5067,7 +5067,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       },
       "x": {
        "vouch": true
@@ -5086,7 +5086,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -5094,7 +5094,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       },
       "x": {
        "bonus": 20.0
@@ -5199,7 +5199,7 @@
       "attrs": {
        "activity": "shelter",
        "hours": 3.0,
-       "exposure": "low",
+       "exposure": "high",
        "setting": "shelter",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -5207,7 +5207,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure high: in line"
       }
      },
      {
@@ -5223,7 +5223,7 @@
       "attrs": {
        "activity": "shelter",
        "hours": 2.0,
-       "exposure": "low",
+       "exposure": "high",
        "setting": "shelter",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -5231,7 +5231,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure high: in line"
       },
       "x": {
        "bonus": 60.0,
@@ -5251,7 +5251,7 @@
       "attrs": {
        "activity": "shelter",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "high",
        "setting": "shelter",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -5259,7 +5259,7 @@
        "travel_hours_saved": 1.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure high: airport"
       },
       "x": {
        "chance": {
@@ -5317,7 +5317,7 @@
       "attrs": {
        "activity": "social",
        "hours": 1.5,
-       "exposure": "low",
+       "exposure": "high",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -5325,7 +5325,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure high: hospital"
       },
       "x": {
        "bonus": 80.0
@@ -5435,7 +5435,7 @@
       "attrs": {
        "activity": "shelter",
        "hours": 6.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "shelter",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -5443,7 +5443,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       },
       "x": {
        "rest": true
@@ -5462,7 +5462,7 @@
       "attrs": {
        "activity": "shelter",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -5470,7 +5470,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: trade"
       },
       "x": {
        "items": [
@@ -5491,7 +5491,7 @@
       "attrs": {
        "activity": "shelter",
        "hours": 1.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "shelter",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -5499,7 +5499,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: help"
       },
       "x": {
        "bonus": 40.0
@@ -5786,7 +5786,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 8.0,
        "vehicle": "",
@@ -5794,7 +5794,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: trade"
       }
      },
      {
@@ -5837,7 +5837,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -5845,7 +5845,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: trade"
       },
       "x": {
        "items": [
@@ -5913,7 +5913,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -5921,7 +5921,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: trade"
       }
      },
      {
@@ -5937,7 +5937,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 1.0,
-       "exposure": "low",
+       "exposure": "high",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -5945,7 +5945,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure high: the line"
       },
       "x": {
        "bonus": 30.0
@@ -6079,7 +6079,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "contact",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -6087,7 +6087,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure contact: grab him"
       },
       "x": {
        "bonus": 60.0,
@@ -6280,7 +6280,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.3,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -6288,7 +6288,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       },
       "x": {
        "danger": 0.8
@@ -6374,7 +6374,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.5,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -6382,7 +6382,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       }
      },
      {
@@ -6486,7 +6486,7 @@
       "attrs": {
        "activity": "travel",
        "hours": 2.0,
-       "exposure": "medium",
+       "exposure": "high",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -6494,7 +6494,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure high: crowd"
       },
       "x": {
        "chance": {
@@ -6519,7 +6519,7 @@
       "attrs": {
        "activity": "travel",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -6527,7 +6527,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: trade"
       }
      },
      {
@@ -6617,7 +6617,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": -2.0,
        "vehicle": "",
@@ -6625,7 +6625,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: trade"
       }
      },
      {
@@ -6641,7 +6641,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 1.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -6649,7 +6649,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: help"
       }
      },
      {
@@ -6665,7 +6665,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.3,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -6673,7 +6673,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       },
       "x": {
        "vouch": true
@@ -6692,7 +6692,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "high",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -6700,7 +6700,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure high: crowd"
       }
      }
     ],
@@ -6843,7 +6843,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -6851,7 +6851,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: accept"
       },
       "x": {
        "vouch": true
@@ -6870,7 +6870,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -6878,7 +6878,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       },
       "x": {
        "bonus": 20.0
@@ -6983,7 +6983,7 @@
       "attrs": {
        "activity": "shelter",
        "hours": 2.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "shelter",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -6991,7 +6991,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ferry"
       }
      },
      {
@@ -7007,7 +7007,7 @@
       "attrs": {
        "activity": "shelter",
        "hours": 1.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "shelter",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -7015,7 +7015,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: help"
       },
       "x": {
        "bonus": 40.0,
@@ -7035,7 +7035,7 @@
       "attrs": {
        "activity": "shelter",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "shelter",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -7043,7 +7043,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: offer"
       },
       "x": {
        "chance": {
@@ -7101,7 +7101,7 @@
       "attrs": {
        "activity": "shelter",
        "hours": 6.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "shelter",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -7109,7 +7109,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: knock"
       },
       "x": {
        "rest": true
@@ -7162,7 +7162,7 @@
       "attrs": {
        "activity": "shelter",
        "hours": 0.5,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "shelter",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -7170,7 +7170,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: search"
       }
      },
      {
@@ -7247,7 +7247,7 @@
       "attrs": {
        "activity": "travel",
        "hours": 0.5,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -7255,7 +7255,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: search"
       }
      },
      {
@@ -7490,7 +7490,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.3,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -7498,7 +7498,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       },
       "x": {
        "danger": 0.9
@@ -7551,7 +7551,7 @@
       "attrs": {
        "activity": "social",
        "hours": 2.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -7559,7 +7559,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: help"
       },
       "x": {
        "bonus": 40.0
@@ -7602,7 +7602,7 @@
       "attrs": {
        "activity": "social",
        "hours": 6.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "shelter",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -7610,7 +7610,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: barn"
       },
       "x": {
        "rest": true
@@ -7823,7 +7823,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -7831,7 +7831,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: trade"
       }
      },
      {
@@ -7990,7 +7990,7 @@
       "attrs": {
        "activity": "shelter",
        "hours": 8.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "shelter",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -7998,7 +7998,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: hotel"
       },
       "x": {
        "rest": true
@@ -8050,7 +8050,7 @@
       "attrs": {
        "activity": "shelter",
        "hours": 0.5,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "shelter",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -8058,7 +8058,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: trade"
       },
       "x": {
        "crash": 0.5
@@ -8162,7 +8162,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.3,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -8170,7 +8170,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       },
       "x": {
        "danger": 0.9
@@ -8247,7 +8247,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": -2.0,
        "vehicle": "",
@@ -8255,7 +8255,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: trade"
       }
      },
      {
@@ -8271,7 +8271,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.3,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -8279,7 +8279,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       },
       "x": {
        "danger": 0.8
@@ -8332,7 +8332,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.5,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -8340,7 +8340,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       }
      },
      {
@@ -8356,7 +8356,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -8364,7 +8364,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: trade"
       },
       "x": {
        "danger": 0.9
@@ -8477,7 +8477,7 @@
       "attrs": {
        "activity": "travel",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "high",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -8485,7 +8485,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure high: bus station"
       },
       "x": {
        "part": true
@@ -8564,7 +8564,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -8572,7 +8572,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       },
       "x": {
        "vouch": true
@@ -8591,7 +8591,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -8599,7 +8599,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: trade"
       }
      },
      {
@@ -8615,7 +8615,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "high",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -8623,7 +8623,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure high: in line"
       }
      },
      {
@@ -8639,7 +8639,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -8647,7 +8647,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: help"
       },
       "x": {
        "items": [
@@ -8728,7 +8728,7 @@
       "attrs": {
        "activity": "shelter",
        "hours": 1.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "shelter",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -8736,7 +8736,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: help"
       },
       "x": {
        "bonus": 60.0,
@@ -8756,7 +8756,7 @@
       "attrs": {
        "activity": "shelter",
        "hours": 1.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "shelter",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -8764,7 +8764,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       }
      },
      {
@@ -8941,7 +8941,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -8949,7 +8949,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: trade"
       }
      },
      {
@@ -9165,7 +9165,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 1.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -9173,7 +9173,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: help"
       }
      },
      {
@@ -9189,7 +9189,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": -2.0,
        "vehicle": "",
@@ -9197,7 +9197,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: trade"
       }
      },
      {
@@ -9295,7 +9295,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 1.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -9303,7 +9303,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: search"
       }
      },
      {
@@ -9380,7 +9380,7 @@
       "attrs": {
        "activity": "shelter",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -9388,7 +9388,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: trade"
       },
       "x": {
        "danger": 0.8
@@ -9407,7 +9407,7 @@
       "attrs": {
        "activity": "shelter",
        "hours": 6.0,
-       "exposure": "low",
+       "exposure": "high",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -9415,7 +9415,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure high: the camp"
       },
       "x": {
        "rest": true
@@ -9434,7 +9434,7 @@
       "attrs": {
        "activity": "shelter",
        "hours": 0.5,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "shelter",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -9442,7 +9442,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: search"
       }
      },
      {
@@ -9519,7 +9519,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -9527,7 +9527,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: give them a ride"
       },
       "x": {
        "comp": 2.0,
@@ -9636,7 +9636,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -9644,7 +9644,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: trade"
       }
      },
      {
@@ -9660,7 +9660,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 1.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -9668,7 +9668,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: help"
       },
       "x": {
        "bonus": 30.0
@@ -9721,7 +9721,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 2.0,
-       "exposure": "medium",
+       "exposure": "high",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -9729,7 +9729,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure high: in line"
       }
      },
      {
@@ -9796,7 +9796,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.0,
-       "exposure": "medium",
+       "exposure": "high",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -9804,7 +9804,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure high: the line"
       },
       "x": {
        "chance": {
@@ -9844,7 +9844,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.5,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -9852,7 +9852,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       }
      },
      {
@@ -9868,7 +9868,7 @@
       "attrs": {
        "activity": "social",
        "hours": 1.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -9876,7 +9876,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: help"
       },
       "x": {
        "bonus": 30.0
@@ -9895,7 +9895,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -9903,7 +9903,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: search"
       }
      },
      {
@@ -10048,7 +10048,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -10056,7 +10056,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: trade"
       },
       "x": {
        "items": [
@@ -10087,7 +10087,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": -2.0,
        "vehicle": "",
@@ -10095,7 +10095,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: trade"
       }
      },
      {
@@ -10196,7 +10196,7 @@
       "attrs": {
        "activity": "travel",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -10204,7 +10204,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       },
       "x": {
        "reveal": true
@@ -10223,7 +10223,7 @@
       "attrs": {
        "activity": "travel",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -10231,7 +10231,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: clinic"
       },
       "x": {
        "part": true,
@@ -10314,7 +10314,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -10322,7 +10322,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       },
       "x": {
        "vouch": true
@@ -10394,7 +10394,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.5,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -10402,7 +10402,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: help"
       },
       "x": {
        "bonus": 40.0
@@ -10504,7 +10504,7 @@
       "attrs": {
        "activity": "shelter",
        "hours": 1.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "shelter",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -10512,7 +10512,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: help"
       },
       "x": {
        "bonus": 60.0,
@@ -10565,7 +10565,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -10573,7 +10573,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: trade"
       }
      },
      {
@@ -10589,7 +10589,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.5,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -10597,7 +10597,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       },
       "x": {
        "danger": 0.8
@@ -10616,7 +10616,7 @@
       "attrs": {
        "activity": "social",
        "hours": 1.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -10624,7 +10624,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: store"
       }
      },
      {
@@ -10674,7 +10674,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -10682,7 +10682,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: trade"
       }
      },
      {
@@ -10722,7 +10722,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.3,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -10730,7 +10730,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       },
       "x": {
        "danger": 0.9
@@ -10783,7 +10783,7 @@
       "attrs": {
        "activity": "shelter",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "shelter",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -10791,7 +10791,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: inside"
       },
       "x": {
        "rest": true
@@ -10810,7 +10810,7 @@
       "attrs": {
        "activity": "shelter",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -10818,7 +10818,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: trade"
       }
      },
      {
@@ -10858,7 +10858,7 @@
       "attrs": {
        "activity": "shelter",
        "hours": 2.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "shelter",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -10866,7 +10866,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: help"
       },
       "x": {
        "bonus": 40.0
@@ -10919,7 +10919,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 1.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -10927,7 +10927,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: help"
       },
       "x": {
        "bonus": 30.0
@@ -10946,7 +10946,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": -2.0,
        "vehicle": "",
@@ -10954,7 +10954,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: trade"
       }
      },
      {
@@ -11031,7 +11031,7 @@
       "attrs": {
        "activity": "shelter",
        "hours": 1.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "shelter",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -11039,7 +11039,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: help"
       },
       "x": {
        "bonus": 60.0
@@ -11058,7 +11058,7 @@
       "attrs": {
        "activity": "shelter",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -11066,7 +11066,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: trade"
       }
      },
      {
@@ -11247,7 +11247,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -11255,7 +11255,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       }
      },
      {
@@ -11368,7 +11368,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 1.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -11376,7 +11376,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: help"
       }
      },
      {
@@ -11392,7 +11392,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": -2.0,
        "vehicle": "",
@@ -11400,7 +11400,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: trade"
       }
      },
      {
@@ -11416,7 +11416,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 6.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "shelter",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -11424,7 +11424,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       },
       "x": {
        "rest": true
@@ -11592,7 +11592,7 @@
       "attrs": {
        "activity": "social",
        "hours": 1.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -11600,7 +11600,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: get checked"
       }
      },
      {
@@ -11649,7 +11649,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.3,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -11657,7 +11657,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       },
       "x": {
        "danger": 0.9
@@ -11710,7 +11710,7 @@
       "attrs": {
        "activity": "shelter",
        "hours": 1.5,
-       "exposure": "low",
+       "exposure": "high",
        "setting": "shelter",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -11718,7 +11718,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure high: the shelter"
       },
       "x": {
        "rest": true,
@@ -11829,7 +11829,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.5,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -11837,7 +11837,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: trade"
       },
       "x": {
        "chance": {
@@ -11913,7 +11913,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "high",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -11921,7 +11921,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure high: airport"
       }
      }
     ],
@@ -12059,7 +12059,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -12067,7 +12067,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       },
       "x": {
        "vouch": true
@@ -12223,7 +12223,7 @@
       "attrs": {
        "activity": "shelter",
        "hours": 1.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "shelter",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -12231,7 +12231,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: help"
       },
       "x": {
        "bonus": 60.0,
@@ -12251,7 +12251,7 @@
       "attrs": {
        "activity": "shelter",
        "hours": 1.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "shelter",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -12259,7 +12259,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       }
      },
      {
@@ -12428,7 +12428,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 1.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -12436,7 +12436,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: knock"
       }
      },
      {
@@ -12479,7 +12479,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -12487,7 +12487,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: trade"
       }
      },
      {
@@ -12560,7 +12560,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 2.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -12568,7 +12568,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: help"
       }
      },
      {
@@ -12644,7 +12644,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.5,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -12652,7 +12652,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: barn"
       }
      },
      {
@@ -12668,7 +12668,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 1.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -12676,7 +12676,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       },
       "x": {
        "bonus": 20.0
@@ -12695,7 +12695,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 1.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -12703,7 +12703,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: search"
       }
      },
      {
@@ -12884,7 +12884,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 2.5,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -12892,7 +12892,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: help"
       },
       "x": {
        "bonus": 30.0
@@ -13097,7 +13097,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -13105,7 +13105,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: gas station"
       }
      },
      {
@@ -13121,7 +13121,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -13129,7 +13129,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: trade"
       }
      },
      {
@@ -13178,7 +13178,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.5,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -13186,7 +13186,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       }
      },
      {
@@ -13202,7 +13202,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 1.5,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -13210,7 +13210,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: help"
       },
       "x": {
        "bonus": 20.0
@@ -13424,7 +13424,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 1.5,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -13432,7 +13432,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: help"
       },
       "x": {
        "bonus": 20.0
@@ -13451,7 +13451,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "high",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -13459,7 +13459,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure high: the line"
       }
      },
      {
@@ -13640,7 +13640,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 1.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -13648,7 +13648,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: search"
       }
      },
      {
@@ -13664,7 +13664,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 1.5,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -13672,7 +13672,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: motel"
       }
      },
      {
@@ -14305,7 +14305,7 @@
         "attrs": {
          "activity": "travel",
          "hours": 1.5,
-         "exposure": "low",
+         "exposure": "medium",
          "setting": "vehicle",
          "fuel_gal": 0.0,
          "vehicle": "",
@@ -14313,7 +14313,7 @@
          "travel_hours_saved": 0.0,
          "denied_entry": false,
          "medicine": false,
-         "evidence": "v6 storyline (game-design assumption)"
+         "evidence": "v6 storyline (game-design assumption); v23 exposure medium: train"
         },
         "x": {
          "danger": 0.7,
@@ -14398,7 +14398,7 @@
         "attrs": {
          "activity": "travel",
          "hours": 2.0,
-         "exposure": "low",
+         "exposure": "high",
          "setting": "shelter",
          "fuel_gal": 0.0,
          "vehicle": "",
@@ -14406,7 +14406,7 @@
          "travel_hours_saved": 0.0,
          "denied_entry": false,
          "medicine": false,
-         "evidence": "v6 storyline (game-design assumption)"
+         "evidence": "v6 storyline (game-design assumption); v23 exposure high: stadium"
         },
         "x": {
          "rest": true,
@@ -15518,7 +15518,7 @@
         "attrs": {
          "activity": "travel",
          "hours": 0.5,
-         "exposure": "low",
+         "exposure": "medium",
          "setting": "vehicle",
          "fuel_gal": 0.0,
          "vehicle": "",
@@ -15526,7 +15526,7 @@
          "travel_hours_saved": 0.0,
          "denied_entry": false,
          "medicine": false,
-         "evidence": "v6 storyline (game-design assumption)"
+         "evidence": "v6 storyline (game-design assumption); v23 exposure medium: motel"
         },
         "x": {
          "chance": {
@@ -15931,7 +15931,7 @@
         "attrs": {
          "activity": "travel",
          "hours": 0.5,
-         "exposure": "low",
+         "exposure": "medium",
          "setting": "vehicle",
          "fuel_gal": 5.0,
          "vehicle": "",
@@ -15939,7 +15939,7 @@
          "travel_hours_saved": 0.0,
          "denied_entry": false,
          "medicine": false,
-         "evidence": "v6 storyline (game-design assumption)"
+         "evidence": "v6 storyline (game-design assumption); v23 exposure medium: truck stop"
         },
         "x": {
          "danger": 1.1
@@ -16050,7 +16050,7 @@
         "attrs": {
          "activity": "travel",
          "hours": 2.0,
-         "exposure": "low",
+         "exposure": "medium",
          "setting": "vehicle",
          "fuel_gal": 0.0,
          "vehicle": "",
@@ -16058,7 +16058,7 @@
          "travel_hours_saved": 0.0,
          "denied_entry": false,
          "medicine": false,
-         "evidence": "v6 storyline (game-design assumption)"
+         "evidence": "v6 storyline (game-design assumption); v23 exposure medium: barge"
         },
         "x": {
          "danger": 0.6
@@ -16521,7 +16521,7 @@
         "attrs": {
          "activity": "travel",
          "hours": 2.0,
-         "exposure": "low",
+         "exposure": "medium",
          "setting": "vehicle",
          "fuel_gal": 0.0,
          "vehicle": "",
@@ -16529,7 +16529,7 @@
          "travel_hours_saved": 0.0,
          "denied_entry": false,
          "medicine": false,
-         "evidence": "v6 storyline (game-design assumption)"
+         "evidence": "v6 storyline (game-design assumption); v23 exposure medium: tunnel"
         },
         "x": {
          "danger": 0.5
@@ -16649,7 +16649,7 @@
         "attrs": {
          "activity": "travel",
          "hours": 1.0,
-         "exposure": "low",
+         "exposure": "medium",
          "setting": "vehicle",
          "fuel_gal": 0.0,
          "vehicle": "",
@@ -16657,7 +16657,7 @@
          "travel_hours_saved": 0.0,
          "denied_entry": false,
          "medicine": false,
-         "evidence": "v6 storyline (game-design assumption)"
+         "evidence": "v6 storyline (game-design assumption); v23 exposure medium: convoy"
         },
         "x": {
          "danger": 0.6,
@@ -16873,7 +16873,7 @@
         "attrs": {
          "activity": "travel",
          "hours": 0.5,
-         "exposure": "low",
+         "exposure": "medium",
          "setting": "vehicle",
          "fuel_gal": 6.0,
          "vehicle": "",
@@ -16881,7 +16881,7 @@
          "travel_hours_saved": 0.0,
          "denied_entry": false,
          "medicine": false,
-         "evidence": "v6 storyline (game-design assumption)"
+         "evidence": "v6 storyline (game-design assumption); v23 exposure medium: truck stop"
         },
         "x": {
          "danger": 1.1
@@ -17141,7 +17141,7 @@
         "attrs": {
          "activity": "travel",
          "hours": 1.0,
-         "exposure": "low",
+         "exposure": "high",
          "setting": "vehicle",
          "fuel_gal": 0.0,
          "vehicle": "",
@@ -17149,7 +17149,7 @@
          "travel_hours_saved": 0.0,
          "denied_entry": false,
          "medicine": false,
-         "evidence": "v6 storyline (game-design assumption)"
+         "evidence": "v6 storyline (game-design assumption); v23 exposure high: hospital"
         },
         "x": {
          "chance": {
@@ -17389,7 +17389,7 @@
         "attrs": {
          "activity": "travel",
          "hours": 1.5,
-         "exposure": "low",
+         "exposure": "medium",
          "setting": "vehicle",
          "fuel_gal": 0.0,
          "vehicle": "",
@@ -17397,7 +17397,7 @@
          "travel_hours_saved": 0.0,
          "denied_entry": false,
          "medicine": false,
-         "evidence": "v6 storyline (game-design assumption)"
+         "evidence": "v6 storyline (game-design assumption); v23 exposure medium: screening"
         },
         "x": {
          "vouch": true
@@ -17558,7 +17558,7 @@
         "attrs": {
          "activity": "travel",
          "hours": 0.0,
-         "exposure": "low",
+         "exposure": "medium",
          "setting": "vehicle",
          "fuel_gal": 0.0,
          "vehicle": "",
@@ -17566,7 +17566,7 @@
          "travel_hours_saved": 0.0,
          "denied_entry": false,
          "medicine": false,
-         "evidence": "v6 storyline (game-design assumption)"
+         "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ferry"
         },
         "x": {
          "danger": 1.25
@@ -18109,7 +18109,7 @@
         "attrs": {
          "activity": "travel",
          "hours": 0.5,
-         "exposure": "low",
+         "exposure": "medium",
          "setting": "vehicle",
          "fuel_gal": 5.0,
          "vehicle": "",
@@ -18117,7 +18117,7 @@
          "travel_hours_saved": 0.0,
          "denied_entry": false,
          "medicine": false,
-         "evidence": "v6 storyline (game-design assumption)"
+         "evidence": "v6 storyline (game-design assumption); v23 exposure medium: truck stop"
         }
        },
        {
@@ -19085,7 +19085,7 @@
         "attrs": {
          "activity": "travel",
          "hours": 0.5,
-         "exposure": "low",
+         "exposure": "medium",
          "setting": "vehicle",
          "fuel_gal": 0.0,
          "vehicle": "",
@@ -19093,7 +19093,7 @@
          "travel_hours_saved": 0.0,
          "denied_entry": false,
          "medicine": false,
-         "evidence": "v6 storyline (game-design assumption)"
+         "evidence": "v6 storyline (game-design assumption); v23 exposure medium: store"
         },
         "x": {
          "chance": {
@@ -19359,7 +19359,7 @@
         "attrs": {
          "activity": "travel",
          "hours": 0.5,
-         "exposure": "low",
+         "exposure": "medium",
          "setting": "vehicle",
          "fuel_gal": 0.0,
          "vehicle": "",
@@ -19367,7 +19367,7 @@
          "travel_hours_saved": 0.0,
          "denied_entry": false,
          "medicine": false,
-         "evidence": "v6 storyline (game-design assumption)"
+         "evidence": "v6 storyline (game-design assumption); v23 exposure medium: trade"
         }
        }
       ]
@@ -19448,7 +19448,7 @@
         "attrs": {
          "activity": "travel",
          "hours": 0.5,
-         "exposure": "low",
+         "exposure": "high",
          "setting": "vehicle",
          "fuel_gal": 0.0,
          "vehicle": "",
@@ -19456,7 +19456,7 @@
          "travel_hours_saved": 0.0,
          "denied_entry": false,
          "medicine": false,
-         "evidence": "v6 storyline (game-design assumption)"
+         "evidence": "v6 storyline (game-design assumption); v23 exposure high: airport"
         },
         "x": {
          "chance": {
@@ -19571,7 +19571,7 @@
         "attrs": {
          "activity": "travel",
          "hours": 1.0,
-         "exposure": "low",
+         "exposure": "medium",
          "setting": "vehicle",
          "fuel_gal": 0.0,
          "vehicle": "",
@@ -19579,7 +19579,7 @@
          "travel_hours_saved": 0.0,
          "denied_entry": false,
          "medicine": false,
-         "evidence": "v6 storyline (game-design assumption)"
+         "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ferry"
         },
         "x": {
          "danger": 0.6
@@ -19937,7 +19937,7 @@
         "attrs": {
          "activity": "travel",
          "hours": 0.5,
-         "exposure": "low",
+         "exposure": "medium",
          "setting": "vehicle",
          "fuel_gal": 5.0,
          "vehicle": "",
@@ -19945,7 +19945,7 @@
          "travel_hours_saved": 0.0,
          "denied_entry": false,
          "medicine": false,
-         "evidence": "v6 storyline (game-design assumption)"
+         "evidence": "v6 storyline (game-design assumption); v23 exposure medium: truck stop"
         }
        },
        {
@@ -20206,7 +20206,7 @@
         "attrs": {
          "activity": "travel",
          "hours": 1.5,
-         "exposure": "low",
+         "exposure": "medium",
          "setting": "vehicle",
          "fuel_gal": 0.0,
          "vehicle": "",
@@ -20214,7 +20214,7 @@
          "travel_hours_saved": 0.0,
          "denied_entry": false,
          "medicine": false,
-         "evidence": "v6 storyline (game-design assumption)"
+         "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ferry"
         },
         "x": {
          "danger": 0.6
@@ -20480,7 +20480,7 @@
         "attrs": {
          "activity": "travel",
          "hours": 0.0,
-         "exposure": "low",
+         "exposure": "high",
          "setting": "vehicle",
          "fuel_gal": 0.0,
          "vehicle": "",
@@ -20488,7 +20488,7 @@
          "travel_hours_saved": 0.0,
          "denied_entry": false,
          "medicine": false,
-         "evidence": "v6 storyline (game-design assumption)"
+         "evidence": "v6 storyline (game-design assumption); v23 exposure high: airport"
         },
         "x": {
          "danger": 1.25
@@ -21119,7 +21119,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -21127,7 +21127,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: give him a ride"
       },
       "x": {
        "comp": 1.0,
@@ -21211,7 +21211,7 @@
       "attrs": {
        "activity": "social",
        "hours": 1.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -21219,7 +21219,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: help"
       },
       "x": {
        "bonus": 40.0
@@ -21238,7 +21238,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 5.0,
        "vehicle": "",
@@ -21246,7 +21246,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: trade"
       }
      },
      {
@@ -21286,7 +21286,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.5,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -21294,7 +21294,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: search"
       }
      }
     ],
@@ -21347,7 +21347,7 @@
       "attrs": {
        "activity": "travel",
        "hours": 0.3,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -21355,7 +21355,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: search"
       }
      },
      {
@@ -21460,7 +21460,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "high",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -21468,7 +21468,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure high: the shelter"
       },
       "x": {
        "comp": 2.0,
@@ -21488,7 +21488,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -21496,7 +21496,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: gas station"
       },
       "x": {
        "bonus": 20.0
@@ -21674,7 +21674,7 @@
       "attrs": {
        "activity": "shelter",
        "hours": 6.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "shelter",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -21682,7 +21682,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: get checked"
       },
       "x": {
        "rest": true,
@@ -21844,7 +21844,7 @@
       "attrs": {
        "activity": "travel",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 4.0,
        "vehicle": "",
@@ -21852,7 +21852,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       },
       "x": {
        "chance": {
@@ -21877,7 +21877,7 @@
       "attrs": {
        "activity": "travel",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -21885,7 +21885,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: truck stop"
       },
       "x": {
        "part": true
@@ -21937,7 +21937,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -21945,7 +21945,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       },
       "x": {
        "danger": 0.8
@@ -21964,7 +21964,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 3.0,
        "vehicle": "",
@@ -21972,7 +21972,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       },
       "x": {
        "danger": 0.9
@@ -22207,7 +22207,7 @@
       "attrs": {
        "activity": "travel",
        "hours": 0.0,
-       "exposure": "medium",
+       "exposure": "high",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -22215,7 +22215,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure high: crowd"
       }
      },
      {
@@ -22294,7 +22294,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 2.0,
-       "exposure": "medium",
+       "exposure": "high",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -22302,7 +22302,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure high: food line"
       }
      },
      {
@@ -22478,7 +22478,7 @@
       "attrs": {
        "activity": "travel",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -22486,7 +22486,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: offer"
       },
       "x": {
        "comp": 2.0,
@@ -22573,7 +22573,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.5,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -22581,7 +22581,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       }
      },
      {
@@ -23039,7 +23039,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.5,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 5.0,
        "vehicle": "",
@@ -23047,7 +23047,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: trade"
       }
      },
      {
@@ -23148,7 +23148,7 @@
       "attrs": {
        "activity": "travel",
        "hours": 0.5,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -23156,7 +23156,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: go in"
       },
       "x": {
        "chance": {
@@ -23182,7 +23182,7 @@
       "attrs": {
        "activity": "travel",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "high",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -23190,7 +23190,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure high: church"
       },
       "x": {
        "part": true,
@@ -23219,7 +23219,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -23227,7 +23227,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       },
       "x": {
        "vouch": true
@@ -23246,7 +23246,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "high",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -23254,7 +23254,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure high: in line"
       },
       "x": {
        "bonus": 20.0
@@ -23390,7 +23390,7 @@
       "attrs": {
        "activity": "shelter",
        "hours": 1.5,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "shelter",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -23398,7 +23398,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       }
      },
      {
@@ -23498,7 +23498,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -23506,7 +23506,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: offer"
       },
       "x": {
        "comp": 3.0,
@@ -23526,7 +23526,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.5,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -23534,7 +23534,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       },
       "x": {
        "danger": 0.9
@@ -23587,7 +23587,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.5,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -23595,7 +23595,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       }
      },
      {
@@ -23611,7 +23611,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -23619,7 +23619,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: offer"
       },
       "x": {
        "danger": 0.9
@@ -23851,7 +23851,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 1.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -23859,7 +23859,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: help"
       }
      },
      {
@@ -23875,7 +23875,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.3,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -23883,7 +23883,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       },
       "x": {
        "danger": 0.9
@@ -24106,7 +24106,7 @@
       "attrs": {
        "activity": "travel",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -24114,7 +24114,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: trade"
       }
      },
      {
@@ -24164,7 +24164,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -24172,7 +24172,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: trade"
       }
      },
      {
@@ -24339,7 +24339,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.5,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 5.0,
        "vehicle": "",
@@ -24347,7 +24347,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: search"
       }
      },
      {
@@ -24454,7 +24454,7 @@
       "attrs": {
        "activity": "travel",
        "hours": 1.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -24462,7 +24462,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: search"
       }
      },
      {
@@ -24515,7 +24515,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -24523,7 +24523,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       },
       "x": {
        "vouch": true
@@ -24542,7 +24542,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -24550,7 +24550,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       },
       "x": {
        "bonus": 20.0
@@ -24655,7 +24655,7 @@
       "attrs": {
        "activity": "shelter",
        "hours": 3.0,
-       "exposure": "low",
+       "exposure": "high",
        "setting": "shelter",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -24663,7 +24663,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure high: in line"
       }
      },
      {
@@ -24679,7 +24679,7 @@
       "attrs": {
        "activity": "shelter",
        "hours": 2.0,
-       "exposure": "low",
+       "exposure": "high",
        "setting": "shelter",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -24687,7 +24687,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure high: in line"
       },
       "x": {
        "bonus": 60.0,
@@ -24707,7 +24707,7 @@
       "attrs": {
        "activity": "shelter",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "high",
        "setting": "shelter",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -24715,7 +24715,7 @@
        "travel_hours_saved": 1.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure high: airport"
       },
       "x": {
        "chance": {
@@ -24773,7 +24773,7 @@
       "attrs": {
        "activity": "social",
        "hours": 1.5,
-       "exposure": "low",
+       "exposure": "high",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -24781,7 +24781,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure high: hospital"
       },
       "x": {
        "bonus": 80.0
@@ -24891,7 +24891,7 @@
       "attrs": {
        "activity": "shelter",
        "hours": 6.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "shelter",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -24899,7 +24899,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       },
       "x": {
        "rest": true
@@ -24918,7 +24918,7 @@
       "attrs": {
        "activity": "shelter",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -24926,7 +24926,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: trade"
       },
       "x": {
        "items": [
@@ -24947,7 +24947,7 @@
       "attrs": {
        "activity": "shelter",
        "hours": 1.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "shelter",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -24955,7 +24955,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: help"
       },
       "x": {
        "bonus": 40.0
@@ -25242,7 +25242,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 8.0,
        "vehicle": "",
@@ -25250,7 +25250,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: trade"
       }
      },
      {
@@ -25293,7 +25293,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -25301,7 +25301,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: trade"
       },
       "x": {
        "items": [
@@ -25369,7 +25369,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -25377,7 +25377,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: trade"
       }
      },
      {
@@ -25393,7 +25393,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 1.0,
-       "exposure": "low",
+       "exposure": "high",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -25401,7 +25401,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure high: the line"
       },
       "x": {
        "bonus": 30.0
@@ -25535,7 +25535,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "contact",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -25543,7 +25543,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure contact: grab him"
       },
       "x": {
        "bonus": 60.0,
@@ -25829,7 +25829,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -25837,7 +25837,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: accept"
       },
       "x": {
        "vouch": true
@@ -25856,7 +25856,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -25864,7 +25864,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       },
       "x": {
        "bonus": 20.0
@@ -25969,7 +25969,7 @@
       "attrs": {
        "activity": "shelter",
        "hours": 2.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "shelter",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -25977,7 +25977,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ferry"
       }
      },
      {
@@ -25993,7 +25993,7 @@
       "attrs": {
        "activity": "shelter",
        "hours": 1.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "shelter",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -26001,7 +26001,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: help"
       },
       "x": {
        "bonus": 40.0,
@@ -26021,7 +26021,7 @@
       "attrs": {
        "activity": "shelter",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "shelter",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -26029,7 +26029,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: offer"
       },
       "x": {
        "chance": {
@@ -26087,7 +26087,7 @@
       "attrs": {
        "activity": "shelter",
        "hours": 6.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "shelter",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -26095,7 +26095,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: knock"
       },
       "x": {
        "rest": true
@@ -26148,7 +26148,7 @@
       "attrs": {
        "activity": "shelter",
        "hours": 0.5,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "shelter",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -26156,7 +26156,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: search"
       }
      },
      {
@@ -26233,7 +26233,7 @@
       "attrs": {
        "activity": "travel",
        "hours": 0.5,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -26241,7 +26241,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: search"
       }
      },
      {
@@ -26476,7 +26476,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.3,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -26484,7 +26484,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       },
       "x": {
        "danger": 0.9
@@ -26588,7 +26588,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -26596,7 +26596,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: trade"
       }
      },
      {
@@ -26755,7 +26755,7 @@
       "attrs": {
        "activity": "shelter",
        "hours": 8.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "shelter",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -26763,7 +26763,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: hotel"
       },
       "x": {
        "rest": true
@@ -26815,7 +26815,7 @@
       "attrs": {
        "activity": "shelter",
        "hours": 0.5,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "shelter",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -26823,7 +26823,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: trade"
       },
       "x": {
        "crash": 0.5
@@ -26927,7 +26927,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.3,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -26935,7 +26935,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       },
       "x": {
        "danger": 0.9
@@ -27015,7 +27015,7 @@
       "attrs": {
        "activity": "travel",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "high",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -27023,7 +27023,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure high: bus station"
       },
       "x": {
        "part": true
@@ -27102,7 +27102,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -27110,7 +27110,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       },
       "x": {
        "vouch": true
@@ -27129,7 +27129,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -27137,7 +27137,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: trade"
       }
      },
      {
@@ -27153,7 +27153,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "high",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -27161,7 +27161,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure high: in line"
       }
      },
      {
@@ -27177,7 +27177,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -27185,7 +27185,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: help"
       },
       "x": {
        "items": [
@@ -27266,7 +27266,7 @@
       "attrs": {
        "activity": "shelter",
        "hours": 1.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "shelter",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -27274,7 +27274,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: help"
       },
       "x": {
        "bonus": 60.0,
@@ -27294,7 +27294,7 @@
       "attrs": {
        "activity": "shelter",
        "hours": 1.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "shelter",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -27302,7 +27302,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       }
      },
      {
@@ -27472,7 +27472,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 1.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -27480,7 +27480,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: help"
       }
      },
      {
@@ -27496,7 +27496,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": -2.0,
        "vehicle": "",
@@ -27504,7 +27504,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: trade"
       }
      },
      {
@@ -27602,7 +27602,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 1.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -27610,7 +27610,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: search"
       }
      },
      {
@@ -27687,7 +27687,7 @@
       "attrs": {
        "activity": "shelter",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -27695,7 +27695,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: trade"
       },
       "x": {
        "danger": 0.8
@@ -27714,7 +27714,7 @@
       "attrs": {
        "activity": "shelter",
        "hours": 6.0,
-       "exposure": "low",
+       "exposure": "high",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -27722,7 +27722,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure high: the camp"
       },
       "x": {
        "rest": true
@@ -27741,7 +27741,7 @@
       "attrs": {
        "activity": "shelter",
        "hours": 0.5,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "shelter",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -27749,7 +27749,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: search"
       }
      },
      {
@@ -27826,7 +27826,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -27834,7 +27834,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: give them a ride"
       },
       "x": {
        "comp": 2.0,
@@ -27943,7 +27943,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -27951,7 +27951,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: trade"
       }
      },
      {
@@ -27967,7 +27967,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 1.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -27975,7 +27975,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: help"
       },
       "x": {
        "bonus": 30.0
@@ -28028,7 +28028,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 2.0,
-       "exposure": "medium",
+       "exposure": "high",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -28036,7 +28036,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure high: in line"
       }
      },
      {
@@ -28103,7 +28103,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.0,
-       "exposure": "medium",
+       "exposure": "high",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -28111,7 +28111,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure high: the line"
       },
       "x": {
        "chance": {
@@ -28151,7 +28151,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.5,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -28159,7 +28159,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       }
      },
      {
@@ -28175,7 +28175,7 @@
       "attrs": {
        "activity": "social",
        "hours": 1.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -28183,7 +28183,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: help"
       },
       "x": {
        "bonus": 30.0
@@ -28202,7 +28202,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -28210,7 +28210,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: search"
       }
      },
      {
@@ -28260,7 +28260,7 @@
       "attrs": {
        "activity": "travel",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -28268,7 +28268,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       },
       "x": {
        "reveal": true
@@ -28287,7 +28287,7 @@
       "attrs": {
        "activity": "travel",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -28295,7 +28295,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: clinic"
       },
       "x": {
        "part": true,
@@ -28378,7 +28378,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -28386,7 +28386,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       },
       "x": {
        "vouch": true
@@ -28458,7 +28458,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.5,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -28466,7 +28466,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: help"
       },
       "x": {
        "bonus": 40.0
@@ -28568,7 +28568,7 @@
       "attrs": {
        "activity": "shelter",
        "hours": 1.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "shelter",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -28576,7 +28576,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: help"
       },
       "x": {
        "bonus": 60.0,
@@ -28629,7 +28629,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -28637,7 +28637,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: trade"
       }
      },
      {
@@ -28653,7 +28653,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.5,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -28661,7 +28661,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       },
       "x": {
        "danger": 0.8
@@ -28680,7 +28680,7 @@
       "attrs": {
        "activity": "social",
        "hours": 1.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -28688,7 +28688,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: store"
       }
      },
      {
@@ -28738,7 +28738,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -28746,7 +28746,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: trade"
       }
      },
      {
@@ -28786,7 +28786,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.3,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -28794,7 +28794,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       },
       "x": {
        "danger": 0.9
@@ -28847,7 +28847,7 @@
       "attrs": {
        "activity": "shelter",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "shelter",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -28855,7 +28855,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: inside"
       },
       "x": {
        "rest": true
@@ -28874,7 +28874,7 @@
       "attrs": {
        "activity": "shelter",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -28882,7 +28882,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: trade"
       }
      },
      {
@@ -28922,7 +28922,7 @@
       "attrs": {
        "activity": "shelter",
        "hours": 2.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "shelter",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -28930,7 +28930,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: help"
       },
       "x": {
        "bonus": 40.0
@@ -28983,7 +28983,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 1.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -28991,7 +28991,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: help"
       },
       "x": {
        "bonus": 30.0
@@ -29010,7 +29010,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": -2.0,
        "vehicle": "",
@@ -29018,7 +29018,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: trade"
       }
      },
      {
@@ -29095,7 +29095,7 @@
       "attrs": {
        "activity": "shelter",
        "hours": 1.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "shelter",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -29103,7 +29103,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: help"
       },
       "x": {
        "bonus": 60.0
@@ -29122,7 +29122,7 @@
       "attrs": {
        "activity": "shelter",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -29130,7 +29130,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: trade"
       }
      },
      {
@@ -29426,7 +29426,7 @@
       "attrs": {
        "activity": "social",
        "hours": 1.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -29434,7 +29434,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: get checked"
       }
      },
      {
@@ -29483,7 +29483,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.3,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -29491,7 +29491,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       },
       "x": {
        "danger": 0.9
@@ -29656,7 +29656,7 @@
       "attrs": {
        "activity": "social",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -29664,7 +29664,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       },
       "x": {
        "vouch": true
@@ -29820,7 +29820,7 @@
       "attrs": {
        "activity": "shelter",
        "hours": 1.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "shelter",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -29828,7 +29828,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: help"
       },
       "x": {
        "bonus": 60.0,
@@ -29848,7 +29848,7 @@
       "attrs": {
        "activity": "shelter",
        "hours": 1.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "shelter",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -29856,7 +29856,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       }
      },
      {
@@ -30025,7 +30025,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 1.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -30033,7 +30033,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: knock"
       }
      },
      {
@@ -30076,7 +30076,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -30084,7 +30084,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: trade"
       }
      },
      {
@@ -30157,7 +30157,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 2.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -30165,7 +30165,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: help"
       }
      },
      {
@@ -30241,7 +30241,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.5,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -30249,7 +30249,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: barn"
       }
      },
      {
@@ -30265,7 +30265,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 1.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -30273,7 +30273,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       },
       "x": {
        "bonus": 20.0
@@ -30292,7 +30292,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 1.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -30300,7 +30300,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: search"
       }
      },
      {
@@ -30481,7 +30481,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 2.5,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -30489,7 +30489,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: help"
       },
       "x": {
        "bonus": 30.0
@@ -30694,7 +30694,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -30702,7 +30702,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: gas station"
       }
      },
      {
@@ -30718,7 +30718,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "vehicle",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -30726,7 +30726,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: trade"
       }
      },
      {
@@ -30775,7 +30775,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.5,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -30783,7 +30783,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ask"
       }
      },
      {
@@ -30799,7 +30799,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 1.5,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -30807,7 +30807,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: help"
       },
       "x": {
        "bonus": 20.0
@@ -31021,7 +31021,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 1.5,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -31029,7 +31029,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: help"
       },
       "x": {
        "bonus": 20.0
@@ -31048,7 +31048,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 0.0,
-       "exposure": "low",
+       "exposure": "high",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -31056,7 +31056,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure high: the line"
       }
      },
      {
@@ -31237,7 +31237,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 1.0,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -31245,7 +31245,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: search"
       }
      },
      {
@@ -31261,7 +31261,7 @@
       "attrs": {
        "activity": "scavenge",
        "hours": 1.5,
-       "exposure": "low",
+       "exposure": "medium",
        "setting": "open",
        "fuel_gal": 0.0,
        "vehicle": "",
@@ -31269,7 +31269,7 @@
        "travel_hours_saved": 0.0,
        "denied_entry": false,
        "medicine": false,
-       "evidence": "v6 storyline (game-design assumption)"
+       "evidence": "v6 storyline (game-design assumption); v23 exposure medium: motel"
       }
      },
      {
@@ -31623,7 +31623,7 @@
         "attrs": {
          "activity": "travel",
          "hours": 1.5,
-         "exposure": "low",
+         "exposure": "medium",
          "setting": "vehicle",
          "fuel_gal": 0.0,
          "vehicle": "",
@@ -31631,7 +31631,7 @@
          "travel_hours_saved": 0.0,
          "denied_entry": false,
          "medicine": false,
-         "evidence": "v6 storyline (game-design assumption)"
+         "evidence": "v6 storyline (game-design assumption); v23 exposure medium: train"
         },
         "x": {
          "danger": 0.7,
@@ -31716,7 +31716,7 @@
         "attrs": {
          "activity": "travel",
          "hours": 2.0,
-         "exposure": "low",
+         "exposure": "high",
          "setting": "shelter",
          "fuel_gal": 0.0,
          "vehicle": "",
@@ -31724,7 +31724,7 @@
          "travel_hours_saved": 0.0,
          "denied_entry": false,
          "medicine": false,
-         "evidence": "v6 storyline (game-design assumption)"
+         "evidence": "v6 storyline (game-design assumption); v23 exposure high: stadium"
         },
         "x": {
          "rest": true,
@@ -32930,7 +32930,7 @@
         "attrs": {
          "activity": "travel",
          "hours": 2.0,
-         "exposure": "low",
+         "exposure": "medium",
          "setting": "vehicle",
          "fuel_gal": 0.0,
          "vehicle": "",
@@ -32938,7 +32938,7 @@
          "travel_hours_saved": 0.0,
          "denied_entry": false,
          "medicine": false,
-         "evidence": "v6 storyline (game-design assumption)"
+         "evidence": "v6 storyline (game-design assumption); v23 exposure medium: barge"
         },
         "x": {
          "danger": 0.6
@@ -33416,7 +33416,7 @@
         "attrs": {
          "activity": "travel",
          "hours": 1.0,
-         "exposure": "low",
+         "exposure": "medium",
          "setting": "vehicle",
          "fuel_gal": 0.0,
          "vehicle": "",
@@ -33424,7 +33424,7 @@
          "travel_hours_saved": 0.0,
          "denied_entry": false,
          "medicine": false,
-         "evidence": "v6 storyline (game-design assumption)"
+         "evidence": "v6 storyline (game-design assumption); v23 exposure medium: convoy"
         },
         "x": {
          "danger": 0.6,
@@ -33610,7 +33610,7 @@
         "attrs": {
          "activity": "travel",
          "hours": 0.5,
-         "exposure": "low",
+         "exposure": "medium",
          "setting": "vehicle",
          "fuel_gal": 6.0,
          "vehicle": "",
@@ -33618,7 +33618,7 @@
          "travel_hours_saved": 0.0,
          "denied_entry": false,
          "medicine": false,
-         "evidence": "v6 storyline (game-design assumption)"
+         "evidence": "v6 storyline (game-design assumption); v23 exposure medium: truck stop"
         },
         "x": {
          "danger": 1.1
@@ -33878,7 +33878,7 @@
         "attrs": {
          "activity": "travel",
          "hours": 1.0,
-         "exposure": "low",
+         "exposure": "high",
          "setting": "vehicle",
          "fuel_gal": 0.0,
          "vehicle": "",
@@ -33886,7 +33886,7 @@
          "travel_hours_saved": 0.0,
          "denied_entry": false,
          "medicine": false,
-         "evidence": "v6 storyline (game-design assumption)"
+         "evidence": "v6 storyline (game-design assumption); v23 exposure high: hospital"
         },
         "x": {
          "chance": {
@@ -34043,7 +34043,7 @@
         "attrs": {
          "activity": "travel",
          "hours": 0.0,
-         "exposure": "low",
+         "exposure": "medium",
          "setting": "vehicle",
          "fuel_gal": 0.0,
          "vehicle": "",
@@ -34051,7 +34051,7 @@
          "travel_hours_saved": 0.0,
          "denied_entry": false,
          "medicine": false,
-         "evidence": "v6 storyline (game-design assumption)"
+         "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ferry"
         },
         "x": {
          "danger": 1.25
@@ -35148,7 +35148,7 @@
         "attrs": {
          "activity": "travel",
          "hours": 0.5,
-         "exposure": "low",
+         "exposure": "medium",
          "setting": "vehicle",
          "fuel_gal": 0.0,
          "vehicle": "",
@@ -35156,7 +35156,7 @@
          "travel_hours_saved": 0.0,
          "denied_entry": false,
          "medicine": false,
-         "evidence": "v6 storyline (game-design assumption)"
+         "evidence": "v6 storyline (game-design assumption); v23 exposure medium: store"
         },
         "x": {
          "chance": {
@@ -35422,7 +35422,7 @@
         "attrs": {
          "activity": "travel",
          "hours": 0.5,
-         "exposure": "low",
+         "exposure": "medium",
          "setting": "vehicle",
          "fuel_gal": 0.0,
          "vehicle": "",
@@ -35430,7 +35430,7 @@
          "travel_hours_saved": 0.0,
          "denied_entry": false,
          "medicine": false,
-         "evidence": "v6 storyline (game-design assumption)"
+         "evidence": "v6 storyline (game-design assumption); v23 exposure medium: trade"
         }
        }
       ]
@@ -35511,7 +35511,7 @@
         "attrs": {
          "activity": "travel",
          "hours": 1.0,
-         "exposure": "low",
+         "exposure": "medium",
          "setting": "vehicle",
          "fuel_gal": 0.0,
          "vehicle": "",
@@ -35519,7 +35519,7 @@
          "travel_hours_saved": 0.0,
          "denied_entry": false,
          "medicine": false,
-         "evidence": "v6 storyline (game-design assumption)"
+         "evidence": "v6 storyline (game-design assumption); v23 exposure medium: ferry"
         },
         "x": {
          "danger": 0.6
@@ -35847,7 +35847,7 @@
         "attrs": {
          "activity": "travel",
          "hours": 0.5,
-         "exposure": "low",
+         "exposure": "medium",
          "setting": "vehicle",
          "fuel_gal": 5.0,
          "vehicle": "",
@@ -35855,7 +35855,7 @@
          "travel_hours_saved": 0.0,
          "denied_entry": false,
          "medicine": false,
-         "evidence": "v6 storyline (game-design assumption)"
+         "evidence": "v6 storyline (game-design assumption); v23 exposure medium: truck stop"
         }
        },
        {
@@ -36155,7 +36155,7 @@
         "attrs": {
          "activity": "travel",
          "hours": 0.0,
-         "exposure": "low",
+         "exposure": "high",
          "setting": "vehicle",
          "fuel_gal": 0.0,
          "vehicle": "",
@@ -36163,7 +36163,7 @@
          "travel_hours_saved": 0.0,
          "denied_entry": false,
          "medicine": false,
-         "evidence": "v6 storyline (game-design assumption)"
+         "evidence": "v6 storyline (game-design assumption); v23 exposure high: airport"
         },
         "x": {
          "danger": 1.25
