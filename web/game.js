@@ -296,7 +296,7 @@
     sc.onerror = () => { musicOK = false; musicState(); };
     document.head.appendChild(sc);
   }
-  function musicState() { const ms = $("music-state"); if (!ms) return; ms.textContent = musicOK === false ? "Music file not found: add music.mp3 next to the page." : !music.paused ? "Now playing: “Zombie Ambiance”" : "Music starts when you click or press a key anywhere."; }
+  function musicState() { const ms = $("music-state"); if (!ms) return; ms.textContent = musicOK === false ? "Music file not found: add music.mp3 next to the page." : !music.paused ? "Now playing: music by Liborio Conti" : "Music starts when you click or press a key anywhere."; }
   function startMusic() { if (!snd.music || !music.paused) return; music.volume = snd.vm; const p = music.play(); if (p && p.catch) p.catch(() => {}); }
   music.addEventListener("play", () => { const h = $("music-hint"); if (h) h.classList.add("hidden"); musicState(); });
   function saveSnd() { store.set("ze_sound", snd); music.volume = snd.vm; if (!snd.music) music.pause(); else startMusic(); musicState(); }
