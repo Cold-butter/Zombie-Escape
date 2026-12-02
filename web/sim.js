@@ -353,8 +353,11 @@
       return this.treat(how);
     }
     wword() { return this.infection && this.infection.kind === "bite" ? "bite" : "scratch"; }   // v18: bites and scratches work the same; only the words and the effect differ
-    treat(how) {
-      const ok = this.rng.get("treat").random() < this.p.treatment_success;
+    treat(how) {   // v22: treating costs water and time, and a bite is harder to clean than a scratch
+      const p = this.p, bite = this.infection && this.infection.kind === "bite";
+      if (p.treat_water) this.change(`cleaning the ${this.wword()}`, 0, 0, -p.treat_water, 0);
+      if (p.treat_hours) this.hour += p.treat_hours;
+      const ok = this.rng.get("treat").random() < (bite && p.bite_treatment_success != null ? p.bite_treatment_success : p.treatment_success);
       this.events.push({ hour: this.hour, type: "treatment", ok });
       if (ok) { this.infection.treated = true; this.msgs.push({ kind: "good", treat: "ok", text: `You treated the ${this.wword()} with ${how}. The infection didn't take hold.` }); }
       else this.msgs.push({ kind: "bad", treat: "fail", text: `The treatment (${how}) didn't work. The ${this.wword()} is getting worse.` });
@@ -536,7 +539,8 @@
         this.infection = { at: this.hour, warned: false, treated: false, known: true, kind: wk };
         this.infections += 1;
         this.events.push({ hour: this.hour, type: "infected", scene: scene.id });
-        if (this.R) this.woundDue = this.R.wound_turns != null ? this.R.wound_turns : 3;
+        if (this.R) this.woundDue = wk === "bite" && p.bite_wound_turns != null ? p.bite_wound_turns : (this.R.wound_turns != null ? this.R.wound_turns : 3);   // v22: a bite gives fewer turns
+        if (wk === "bite" && p.bite_damage) this.change("the bite", -p.bite_damage, 0, 0, 0);   // v22: a bite also hurts right away
         this.msgs.push({ kind: "bad", infection: true, text: `${this.infection.kind === "bite" ? "One of the infected bit you during this." : "One of the infected scratched you during this."} You are infected: without treatment you will turn in about ${fmtG(this.p.incubation_hours_player)} hours. Treatment works 90% of the time: medicine, a medic or clinic, or the safe-zone screening.` });
         this.tryTreatment("the medicine in your pack");
       }
@@ -659,7 +663,10 @@
       }
       if (x.woundcure && !this.tryTreatment("your medicine")) this.msgs.push({ kind: "bad", text: "You have no medicine." });
       if (x.woundcare && this.infection && !this.infection.treated) {
-        const ok = this.rng.get("treat").random() < x.woundcare / 100;
+        const wc = (this.p.woundcare_mult != null ? this.p.woundcare_mult : 1) * (this.infection.kind === "bite" && this.p.bite_treatment_success != null ? this.p.bite_treatment_success / this.p.treatment_success : 1);   // v22: field care works less often, and less on a bite
+        if (this.p.treat_water) this.change(`cleaning the ${this.wword()}`, 0, 0, -this.p.treat_water, 0);
+        if (this.p.treat_hours) this.hour += this.p.treat_hours;
+        const ok = this.rng.get("treat").random() < x.woundcare / 100 * wc;
         this.events.push({ hour: this.hour, type: "treatment", ok });
         const pharm = x.woundcare >= 70;
         if (ok) { this.infection.treated = true; this.msgs.push({ kind: "good", treat: "ok", text: pharm ? `You found a first-aid kit at a pharmacy and treated the ${this.wword()}. The infection didn't take hold.` : "The alcohol burned, but it worked. You treated the scratch and the infection didn't take hold." }); }

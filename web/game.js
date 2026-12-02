@@ -70,7 +70,7 @@
             return `<path d="${d}" ${dl}/><path class="br" d="${br}" ${dl}/>`; }).join("");
           setTimeout(() => flash(`<div class="vig"></div><svg class="veins" viewBox="0 0 100 100" preserveAspectRatio="none">${veins}</svg>`, "fx-bitepulse", 2600), 700);
         }
-        banner("You've been bitten! Treat it within 3 turns.", "red");
+        banner("You've been bitten! Treat it within 2 turns.", "red");
         const chip = $("inf-chip"); if (chip) { chip.classList.remove("fade", "pulse"); void chip.offsetWidth; chip.classList.add("pulse"); }
         setTimeout(() => document.body.classList.add("bitten"), still() ? 0 : 2800);
       },
@@ -749,7 +749,7 @@
       <li><b>Watch the bars:</b> health, food, water and fuel. If food or water hits 0, you lose health every hour.</li>
       <li><b>Choose your road</b> when the stretch ahead looks dangerous: fast and risky, or slow and safer.</li>
       <li><b>Points:</b> Every decision counts. Make good choices, answer fast, win mini games and help people to score higher, and survive for the biggest bonus.</li>
-      <li>If one of the infected scratches or bites you, <b>treat it within 3 turns</b>.</li></ol></div>
+      <li>If one of the infected scratches you, <b>treat it within 3 turns</b>. A bite is worse: <b>2 turns</b>, and it hurts right away.</li></ol></div>
       <div class="controls"><button class="btn" id="h-go">${then ? "Let's go" : "Got it"}</button></div>`);
     const go = () => { store.set("ze_seen_howto", true); closeModal(); if (then) then(); };
     card.querySelector("#h-go").onclick = go; card.querySelector("#h-go").focus();
@@ -849,8 +849,8 @@
     const P = g.SL.pools, done = async () => { if (!stale(g)) presenterNext(); };
     try {
       if (v === "scratch" || v === "bite") {
-        g.infection = { at: g.hour, warned: true, treated: false, kind: v }; g.woundDue = 3;
-        queue.push({ kind: "msg", title: v === "bite" ? "Bitten" : "Scratched", msgs: [{ kind: "bad", infection: true, text: v === "bite" ? "One of the infected sank its teeth into your forearm. Treat it within 3 turns." : "One of the infected caught your arm. Treat it within 3 turns." }] }); await flush(g);
+        g.infection = { at: g.hour, warned: true, treated: false, kind: v }; g.woundDue = v === "bite" ? 2 : 3;
+        queue.push({ kind: "msg", title: v === "bite" ? "Bitten" : "Scratched", msgs: [{ kind: "bad", infection: true, text: v === "bite" ? "One of the infected sank its teeth into your forearm. Treat it within 2 turns." : "One of the infected caught your arm. Treat it within 3 turns." }] }); await flush(g);
         if (!stale(g)) await jumpScene(g, P["WD-01"], "wound");
       } else if (v === "treated" || v === "treatfail") {
         g.infection = { at: g.hour, warned: true, treated: v === "treated" }; hud(g);
@@ -1460,7 +1460,7 @@
     route: "Tip: the map shows each road and how much time it takes. Read the choices and decide for yourself.",
     mission: "Tip: a side mission is optional. Deliver it to the safe zone for bonus points.",
     rescue: "Tip: you're almost out. Emergency scenes like this one give you a way to restock.",
-    wound: "Tip: a scratch or bite must be treated within 3 turns, or the infection takes hold.",
+    wound: "Tip: treat a scratch within 3 turns and a bite within 2, or the infection takes hold. Treating it uses some water and time.",
     minigame: "You get two chances to win for every minigame." };
   function firstTip() {   // v14.2: only the time limit for the difficulty this player picked
     const lim = relaxed ? "There's no timer in Relaxed mode, so take your time on each decision." : `You have ${timerFor(current)} seconds to make each decision.`;
@@ -1652,7 +1652,7 @@
     const lead = youify(leadText(o)), cause = causeText(o, r, g);
     if (lead || cause) box.appendChild(el("p", "explain", `${T(lead)}${lead && cause ? " " : ""}${cause}`));
     if (((r.attrs || {}).hours || 0) >= 1.5 && (g.__timeTips = (g.__timeTips || 0) + 1) <= 2) box.appendChild(el("div", "why tipline", "Tip: keep an eye on when the gates seal (top left) when a choice takes hours."));
-    const inf = r.msgs.filter((m) => m.infection); inf.forEach((m) => box.appendChild(el("div", "alert", `<b>You've been ${r.wound === "bite" ? "bitten" : "scratched"}.</b> Treat it within 3 turns, or the infection takes hold. Medicine, a pharmacy or clinic, or the safe-zone screening can treat it.`)));
+    const inf = r.msgs.filter((m) => m.infection); inf.forEach((m) => box.appendChild(el("div", "alert", `<b>You've been ${r.wound === "bite" ? "bitten" : "scratched"}.</b> Treat it within ${r.wound === "bite" ? 2 : 3} turns, or the infection takes hold. Medicine, a pharmacy or clinic, or the safe-zone screening can treat it.`)));
     const hurts = r.msgs.filter(isHurt), dH = it.healthAfter - r.before.health;
     const reasons = hurts.filter((m) => /^injury/.test(String(m.source || ""))).map((m) => esc(injuryLine(m, o, r, s)));   // v15: the story of the injury only; the numbers are in What changed
     if (o._timedOut) box.appendChild(el("div", "why neg", "<b>Too slow!</b> Time ran out, so a choice was made for you."));

@@ -85,7 +85,7 @@ def test_wound_care_is_offered_after_a_scratch():
 def test_callbacks_say_which_choice_caused_them():
     found = 0
     for mode in (7, 5):
-        for g, ui in runs(mode, seeds=range(1, 12)):
+        for g, ui in runs(mode, seeds=range(1, 40)):
             if g.callback_because:
                 assert g.callback_because.startswith("Because you") and "on Day" in g.callback_because
                 found += 1

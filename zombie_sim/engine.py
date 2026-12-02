@@ -472,7 +472,14 @@ class Game:
         return "bite" if self.infection and self.infection.get("kind") == "bite" else "scratch"
 
     def treat(self, how):
-        ok = self.rng.get("treat").random() < self.p["treatment_success"]
+        """v22: treating costs water and time, and a bite is harder to clean than a scratch."""
+        p = self.p
+        bite = bool(self.infection) and self.infection.get("kind") == "bite"
+        if p.get("treat_water"):
+            self.change(f"cleaning the {self.wword()}", water=-p["treat_water"])
+        if p.get("treat_hours"):
+            self.hour += p["treat_hours"]
+        ok = self.rng.get("treat").random() < (p["bite_treatment_success"] if bite and p.get("bite_treatment_success") is not None else p["treatment_success"])
         self.events.append({"hour": self.hour, "type": "treatment", "ok": ok})
         if ok:
             self.infection["treated"] = True
@@ -695,8 +702,10 @@ class Game:
             self.infection = {"at": self.hour, "warned": False, "treated": False, "known": True, "kind": wk}
             self.infections += 1
             self.events.append({"hour": self.hour, "type": "infected", "scene": scene["id"]})
-            if self.R:
-                self.wound_due = int(self.R.get("wound_turns", 3))
+            if self.R:   # v22: a bite gives fewer turns
+                self.wound_due = int(p["bite_wound_turns"]) if wk == "bite" and p.get("bite_wound_turns") is not None else int(self.R.get("wound_turns", 3))
+            if wk == "bite" and p.get("bite_damage"):   # v22: a bite also hurts right away
+                self.change("the bite", health=-p["bite_damage"])
             self.msgs.append({"kind": "bad", "infection": True, "text": (
                 ("One of the infected bit you during this. " if wk == "bite" else "One of the infected scratched you during this. ") + f"You are infected: without treatment you will turn in about "
                 f"{self.p['incubation_hours_player']:g} hours. Treatment works 90% of the time: medicine, a medic or clinic, or the safe-zone screening.")})
@@ -866,7 +875,12 @@ class Game:
             if not self.try_treatment("your medicine"):
                 self.msgs.append({"kind": "bad", "text": "You have no medicine."})
         if x.get("woundcare") and self.infection and not self.infection["treated"]:
-            ok = self.rng.get("treat").random() < x["woundcare"] / 100.0
+            wc = self.p.get("woundcare_mult", 1.0) * (self.p["bite_treatment_success"] / self.p["treatment_success"] if self.infection.get("kind") == "bite" and self.p.get("bite_treatment_success") is not None else 1.0)   # v22
+            if self.p.get("treat_water"):
+                self.change(f"cleaning the {self.wword()}", water=-self.p["treat_water"])
+            if self.p.get("treat_hours"):
+                self.hour += self.p["treat_hours"]
+            ok = self.rng.get("treat").random() < x["woundcare"] / 100.0 * wc
             self.events.append({"hour": self.hour, "type": "treatment", "ok": ok})
             pharm = x["woundcare"] >= 70
             if ok:

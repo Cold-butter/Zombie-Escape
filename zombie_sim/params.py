@@ -86,7 +86,13 @@ PARAMS = {
     "infection_rating_mult": {"BEST": 0.4, "OKAY": 1.6, "RISKY": 4.0, "WORST": 4.0},   # v21: risky and bad choices carry most of the infection risk
     "infection_scale": 2.0,      # v21: more wounds overall (about half of typical runs); tuned so careful players still win ~71%
     "gear_mult": 1.0,            # slot for protective gear; the story has no gear item yet, so 1.0
-    "bite_share": 0.4,   # v18: when the infected get you, the chance it is a bite rather than a scratch (same rules either way)
+    "bite_share": 0.4,
+    "bite_wound_turns": 2,          # v22: a bite must be treated within 2 turns (a scratch: 3)
+    "bite_damage": 6.0,             # v22: a bite costs health right away
+    "bite_treatment_success": 0.75, # v22: medicine cures a bite 3 times in 4 (a scratch: 9 in 10)
+    "woundcare_mult": 0.8,          # v22: field care without medicine works 20% less often
+    "treat_water": 4.0,             # v22: cleaning a wound uses water
+    "treat_hours": 0.5,             # v22: and half an hour off the gate clock   # v18: when the infected get you, the chance it is a bite rather than a scratch (same rules either way)
     "incubation_hours_player": 36.0,   # player's own hidden incubation before turning
     "warning_hours_before_onset": 12.0,
     "treatment_success": 0.9,          # medicine before onset (rabies PEP analogy)
