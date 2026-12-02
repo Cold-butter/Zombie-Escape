@@ -455,7 +455,7 @@ class Game:
             warn_at -= p["symptom_list_hours"]
         if not inf["warned"] and age >= warn_at:
             inf["warned"] = True
-            self.msgs.append({"kind": "bad", "text": "A fever is building and the bite throbs. You've been infected."})
+            self.msgs.append({"kind": "bad", "text": f"A fever is building and the {self.wword()} throbs. You've been infected."})
             self.try_treatment("medicine in your pack")
         if not inf["treated"] and age >= p["incubation_hours_player"]:
             self.end("TURNED", f"infected at {self.fmt_hour(inf['at'])}, untreated at onset")
@@ -467,14 +467,18 @@ class Game:
         self.flags.remove(cure)
         return self.treat(how)
 
+    def wword(self):
+        """v18: bites and scratches work the same; only the words and the screen effect differ."""
+        return "bite" if self.infection and self.infection.get("kind") == "bite" else "scratch"
+
     def treat(self, how):
         ok = self.rng.get("treat").random() < self.p["treatment_success"]
         self.events.append({"hour": self.hour, "type": "treatment", "ok": ok})
         if ok:
             self.infection["treated"] = True
-            self.msgs.append({"kind": "good", "treat": "ok", "text": f"You treated the scratch with {how}. The infection didn't take hold."})
+            self.msgs.append({"kind": "good", "treat": "ok", "text": f"You treated the {self.wword()} with {how}. The infection didn't take hold."})
         else:
-            self.msgs.append({"kind": "bad", "treat": "fail", "text": f"The treatment ({how}) didn't work. The scratch is getting worse."})
+            self.msgs.append({"kind": "bad", "treat": "fail", "text": f"The treatment ({how}) didn't work. The {self.wword()} is getting worse."})
         return ok
 
     def fmt_hour(self, h):
@@ -683,15 +687,17 @@ class Game:
             result["hurt"] = True
             self.injuries += 1
             self.hurt(o["damage"] * (self.R.get("damage_mult", 1.0) if self.R else 1.0) * (self.R.get("hard_damage", 1.0) if self.R and self.hard else 1.0), f"injury ({scene['id']})", self.injury_why(a, o["text"]))
-        if r_inf < inf["p"] and not self.infection:
+        if r_inf < inf["p"] and (not self.infection or self.infection["treated"]):   # v18: a treated wound doesn't protect you from the next one
             result["infected"] = True
-            self.infection = {"at": self.hour, "warned": False, "treated": False, "known": True}
+            wk = "bite" if self.rng.get("wound_type").random() < self.p.get("bite_share", 0.4) else "scratch"
+            result["wound"] = wk
+            self.infection = {"at": self.hour, "warned": False, "treated": False, "known": True, "kind": wk}
             self.infections += 1
             self.events.append({"hour": self.hour, "type": "infected", "scene": scene["id"]})
             if self.R:
                 self.wound_due = int(self.R.get("wound_turns", 3))
             self.msgs.append({"kind": "bad", "infection": True, "text": (
-                f"One of the infected scratched you during this. You are infected: without treatment you will turn in about "
+                ("One of the infected bit you during this. " if wk == "bite" else "One of the infected scratched you during this. ") + f"You are infected: without treatment you will turn in about "
                 f"{self.p['incubation_hours_player']:g} hours. Treatment works 90% of the time: medicine, a medic or clinic, or the safe-zone screening.")})
             self.try_treatment("the medicine in your pack")
         harm = o.get("harm")
@@ -807,7 +813,7 @@ class Game:
             self.change("medkit", health=R["medkit_heal"])
             if R.get("medkit_medicine") and "MED_KIT" not in self.flags:     # v9: a first-aid kit also holds medicine for one scratch
                 self.flags.append("MED_KIT")
-                self.msgs.append({"kind": "good", "text": f"First-aid kit: +{R['medkit_heal']:g} health, and it has medicine for one scratch."})
+                self.msgs.append({"kind": "good", "text": f"First-aid kit: +{R['medkit_heal']:g} health, and it has medicine for one scratch or bite."})
             else:
                 self.msgs.append({"kind": "good", "text": f"First-aid kit: +{R['medkit_heal']:g} health."})
         elif it == "fuelcan":
@@ -864,9 +870,9 @@ class Game:
             pharm = x["woundcare"] >= 70
             if ok:
                 self.infection["treated"] = True
-                self.msgs.append({"kind": "good", "treat": "ok", "text": "You found a first-aid kit at a pharmacy and treated the scratch. The infection didn't take hold." if pharm else "The alcohol burned, but it worked. You treated the scratch and the infection didn't take hold."})
+                self.msgs.append({"kind": "good", "treat": "ok", "text": f"You found a first-aid kit at a pharmacy and treated the {self.wword()}. The infection didn't take hold." if pharm else "The alcohol burned, but it worked. You treated the scratch and the infection didn't take hold."})
             else:
-                self.msgs.append({"kind": "bad", "treat": "fail", "text": "You couldn't find any medicine. The scratch is getting worse." if pharm else "The alcohol didn't clean it out. The scratch is getting worse."})
+                self.msgs.append({"kind": "bad", "treat": "fail", "text": f"You couldn't find any medicine. The {self.wword()} is getting worse." if pharm else f"The alcohol didn't clean it out. The {self.wword()} is getting worse."})
         for k in ("danger", "surprise", "crash", "infx", "injx"):
             if x.get(k):
                 self.leg[k] *= x[k]
@@ -903,7 +909,7 @@ class Game:
                 self.msgs.append({"kind": "good", "text": "The medics check you over: no infection."})
         if x.get("deny") and self.infection and not self.infection["treated"]:
             if self.rng.get("gate_deny").random() < x["deny"] / 100.0:
-                self.end("DENIED", "the guards found the scratch you hid")
+                self.end("DENIED", f"the guards found the {self.wword()} you hid")
         if x.get("vouch"):
             self.vouched = True
         if x.get("screening"):

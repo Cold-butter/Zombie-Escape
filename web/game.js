@@ -46,13 +46,43 @@
         banner("You've been scratched! Treat it within 3 turns.", "red");
         const chip = $("inf-chip"); if (chip) { chip.classList.remove("fade", "pulse"); void chip.offsetWidth; chip.classList.add("pulse"); }
       },
+      bite() {   // v18: crimson flash + jolt, teeth marks slam onto the corners, double-vision snap; then a pulsing vignette and creeping veins
+        sfx("slash"); setTimeout(() => sfx("heartbeat"), 650);
+        if (!still()) {
+          shake(16); flash("", "fx-biteflash", 900);
+          const teeth = (rot) => `<svg class="teeth" viewBox="0 0 100 100" style="transform:rotate(${rot}deg)">${[0, 1].map((j) => `<path d="M14,${30 + j * 34} Q50,${(j ? 84 : 12)} 86,${30 + j * 34}" fill="none" stroke="rgba(120,0,0,.55)" stroke-width="3"/>` + Array.from({ length: 6 }, (_, i) => { const t = (i + 0.5) / 6, x = 14 + 72 * t, y = (j ? 64 : 30) + (j ? 1 : -1) * 4 * Math.sin(Math.PI * t) * 4.5; return `<path d="M${x - 3.5},${y} L${x},${y + (j ? -9 : 9)} L${x + 3.5},${y} Z" fill="#b00c0c" stroke="#3a0000" stroke-width="1"/>`; }).join("")).join("")}</svg>`;
+          flash(`<div class="corner tl">${teeth(-18)}</div><div class="corner br">${teeth(162)}</div><div class="corner tr">${claws("#d41616")}</div>`, "fx-bitemarks", 2400);
+          document.body.classList.remove("fx-double"); void document.body.offsetWidth; document.body.classList.add("fx-double"); setTimeout(() => document.body.classList.remove("fx-double"), 520);
+          const veins = Array.from({ length: 22 }, (_, i) => {   // short branching veins that stay near the edges
+            const side = i % 4, k = 4 + ((i * 41) % 92), dir = [[0, 1], [-1, 0], [0, -1], [1, 0]][side], wob = (n) => ((i * 13 + n * 7) % 7) - 3;
+            let [x, y] = [[k, 0], [100, k], [k, 100], [0, k]][side], d = `M${x},${y}`, br = "";
+            for (let n = 0; n < 4; n++) { x += dir[0] * (2 + n) + (dir[1] ? wob(n) * 0.8 : 0); y += dir[1] * (2 + n) + (dir[0] ? wob(n) * 0.8 : 0); d += ` L${x.toFixed(1)},${y.toFixed(1)}`;
+              if (n === 1) br = `M${x.toFixed(1)},${y.toFixed(1)} L${(x + dir[0] * 4 + dir[1] * 4).toFixed(1)},${(y + dir[1] * 4 + dir[0] * 4).toFixed(1)}`; }
+            const dl = `style="animation-delay:${((i % 6) * 0.1).toFixed(1)}s"`;
+            return `<path d="${d}" ${dl}/><path class="br" d="${br}" ${dl}/>`; }).join("");
+          setTimeout(() => flash(`<div class="vig"></div><svg class="veins" viewBox="0 0 100 100" preserveAspectRatio="none">${veins}</svg>`, "fx-bitepulse", 2600), 700);
+        }
+        banner("You've been bitten! Treat it within 3 turns.", "red");
+        const chip = $("inf-chip"); if (chip) { chip.classList.remove("fade", "pulse"); void chip.offsetWidth; chip.classList.add("pulse"); }
+        setTimeout(() => document.body.classList.add("bitten"), still() ? 0 : 2800);
+      },
+      wound(g) { if (g && g.infection && g.infection.kind === "bite") this.bite(); else this.scratch(); },
       crash() { sfx("crash"); if (still()) { banner("Crash!", "red"); return; } shake(16); flash(`<svg viewBox="0 0 100 100" preserveAspectRatio="none"><g stroke="rgba(230,240,248,.85)" stroke-width="1.4" fill="none" vector-effect="non-scaling-stroke">${Array.from({ length: 11 }, (_, i) => { const a = i / 11 * 6.283 + 0.2, r1 = 18 + (i % 3) * 9; return `<path vector-effect="non-scaling-stroke" d="M58,44 L${(58 + Math.cos(a) * 9).toFixed(1)},${(44 + Math.sin(a) * 9).toFixed(1)} L${(58 + Math.cos(a + 0.1) * r1).toFixed(1)},${(44 + Math.sin(a + 0.1) * r1).toFixed(1)} L${(58 + Math.cos(a - 0.05) * 80).toFixed(1)},${(44 + Math.sin(a - 0.05) * 80).toFixed(1)}"/>`; }).join("")}<circle cx="58" cy="44" r="4" vector-effect="non-scaling-stroke"/></g></svg>`, "fx-crack", 1300); },
-      healed(text) { sfx("good"); banner(text, "green", 3400); const chip = $("inf-chip"); if (chip) chip.classList.add("fade"); },
+      healed(text) { sfx("good"); banner(text, "green", 3400); document.body.classList.remove("bitten", "bitten-hot"); const chip = $("inf-chip"); if (chip) chip.classList.add("fade"); },
       failed(text) { sfx("bad"); banner(text, "red", 3400); },
       async turned() { if (still()) return; sfx("heartbeat"); flash(claws("#7bd96b"), "fx-claws green slow", 2600); flash("", "fx-dim", 2600); setTimeout(() => sfx("heartbeat"), 900); setTimeout(() => sfx("heartbeat"), 1700); await sleep(2300); },
       async safe() { if (still()) return; sfx("win"); flash(`<div class="gate l"></div><div class="gate r"></div><div class="light"></div>`, "fx-gate", 2300); await sleep(1900); },
       // v11: one animation per ending
-      async shut(word) { if (still()) return; sfx("bad"); flash(`<div class="gate l"></div><div class="gate r"></div><div class="stamp">${word}</div>`, "fx-shut", 3000); setTimeout(() => { sfx("glass"); shake(10); }, 1150); await sleep(2800); },
+      async shut(word) {   // v18: the gate slams, the stamp lands and both hold; then fade to black, and the score screen fades in from black
+        if (still()) return; sfx("bad");
+        const n = flash(`<div class="gate l"></div><div class="gate r"></div><div class="stamp">${word}</div>`, "fx-shut", 60000);
+        setTimeout(() => { sfx("glass"); shake(10); }, 1150);
+        await sleep(4400);
+        const blk = document.createElement("div"); blk.className = "fx-black"; document.body.appendChild(blk);
+        await blk.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 800, fill: "forwards" }).finished.catch(() => {});
+        n.remove();
+        return async () => { await blk.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 800, fill: "forwards" }).finished.catch(() => {}); blk.remove(); };
+      },
       async thirst() {   // v14: cracking and dusting: a figure dries out, cracks like sun-baked mud, then crumbles into sand that settles on the ground
         if (still()) return; sfx("bad");
         const W = innerWidth, H = innerHeight, cv = document.createElement("canvas"), dpr = Math.min(2, devicePixelRatio || 1);
@@ -97,7 +127,7 @@
       async hunger() { if (still()) return; sfx("heartbeat"); flash("", "fx-drain", 3000); setTimeout(() => sfx("heartbeat"), 1200); await sleep(2800); },
       async cold() { if (still()) return; sfx("bad"); flash("", "fx-ice", 3000); await sleep(2800); },
       async flatline() { if (still()) return; sfx("heartbeat"); setTimeout(() => sfx("heartbeat"), 700); setTimeout(() => sfx("beep"), 1500);
-        flash(`<svg viewBox="0 0 400 100" preserveAspectRatio="none"><path class="ekg" d="M0,50 L60,50 L70,30 L80,72 L90,50 L150,50 L160,22 L172,80 L182,50 L400,50" fill="none" stroke="#ff4b4b" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>`, "fx-ekg", 3200); await sleep(3000); },
+        flash(`<svg viewBox="0 0 400 100" preserveAspectRatio="none"><path class="ekg" d="M0,50 L60,50 L70,30 L80,72 L90,50 L150,50 L160,22 L172,80 L182,50 L400,50" fill="none" stroke="#ff4b4b" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>`, "fx-ekg", 3900); await sleep(3700); },
       async empty() { if (still()) return; sfx("bad"); flash(`<div class="gauge"><span class="e">E</span><span class="f">F</span><i class="needle"></i><b>EMPTY</b></div>`, "fx-gauge", 3000); await sleep(2800); },
     };
   })();
@@ -220,7 +250,7 @@
       <h3 style="font-size:16px;margin:14px 0 6px">Developer mode</h3>
       <div class="row ${devUnlocked ? "hidden" : ""}" id="dev-lock"><input type="password" id="devpw" placeholder="Password" autocomplete="off" aria-label="Developer password"><button class="btn ghost small" id="devgo" type="button">Unlock</button></div>
       <label class="switch ${devUnlocked ? "" : "hidden"}" id="dev-toggle-row"><input type="checkbox" id="dev-toggle"> Developer mode is ${dev ? "on" : "off"}</label>
-      <div class="hint" id="devstate">${dev ? "On: no timer; ratings, calculations, live survival odds and presenter tools." : "Shows ratings, every calculation, live survival odds and the walkthrough tools, and turns off the timer."}</div>
+      <div class="hint" id="devstate">${devUnlocked ? (dev ? "Developer mode is on." : "Developer mode is off.") : ""}</div>
       <div id="presenter" class="${dev ? "" : "hidden"}"><h3 style="font-size:16px;margin:14px 0 6px">Look up a run</h3>
         <div class="row"><input type="text" id="p-run" maxlength="6" placeholder="Run #, e.g. K7M2Q" aria-label="Run number" style="text-transform:uppercase"><button class="btn small" id="p-run-go" type="button">Show the breakdown</button></div>
         <div class="hint">Every player sees their run number at the top of the game and on the end screen. The breakdown lists the route, every stop, every choice, health changes, and why points were gained or lost.</div>
@@ -460,7 +490,7 @@
   function setDev(on) {
     dev = !!on && devUnlocked; document.body.classList.toggle("devmode", dev);
     const t = $("dev-toggle"); if (t) { t.checked = dev; $("dev-toggle-row").lastChild.textContent = dev ? " Developer mode is on" : " Developer mode is off"; }
-    const ds = $("devstate"); if (ds) ds.textContent = dev ? "On: no timer; ratings, calculations, live survival odds and presenter tools." : "Off: normal player mode.";
+    const ds = $("devstate"); if (ds) ds.textContent = dev ? "Developer mode is on." : "Developer mode is off.";
     const pr = $("presenter"); if (pr) pr.classList.toggle("hidden", !dev && !presenter);
     if (!on && !presenter) presenterMenu(false);
     if (current) { hud(current); if (dev) computeOdds(current); }
@@ -610,7 +640,7 @@
   // ================================================================ title screen
   // v16: menu screens. Every move between them fades to black and back.
   const SCREENS = ["home", "title", "legends-screen", "settings-screen", "credits-screen"];
-  function menuReset() {
+  function menuReset() { document.body.classList.remove("bitten", "bitten-hot");
     document.body.classList.remove("end-on", "playing"); demo = null; demoBar(false);
     $("game").classList.add("hidden"); keyHandler = null; BG.setDanger(0);
   }
@@ -701,7 +731,7 @@
       <li><b>Watch the bars:</b> health, food, water and fuel. If food or water hits 0, you lose health every hour.</li>
       <li><b>Choose your road</b> when the stretch ahead looks dangerous: fast and risky, or slow and safer.</li>
       <li><b>Points:</b> Every decision counts. Make good choices, answer fast, win mini games and help people to score higher, and survive for the biggest bonus.</li>
-      <li>If one of the infected scratches you, <b>treat it within 3 turns</b>.</li></ol></div>
+      <li>If one of the infected scratches or bites you, <b>treat it within 3 turns</b>.</li></ol></div>
       <div class="controls"><button class="btn" id="h-go">${then ? "Let's go" : "Got it"}</button></div>`);
     const go = () => { store.set("ze_seen_howto", true); closeModal(); if (then) then(); };
     card.querySelector("#h-go").onclick = go; card.querySelector("#h-go").focus();
@@ -755,7 +785,7 @@
   // ---- v12: presenter mode (only after developer mode is unlocked): a menu to jump to any screen
   let presenter = false, walkCity = null, stagedRun = false;
   const JUMPS = [
-    ["Events", [["scratch", "Scratched by an infected"], ["treated", "Scratch treated (green notice)"], ["treatfail", "Treatment failed (red notice)"], ["crash", "Crash on the road"], ["wreck", "Car wrecked, find another way"], ["lowfuel", "Running low on fuel (warning)"], ["nofuel", "Out of fuel (emergency)"], ["lowwater", "Almost out of water"]]],
+    ["Events", [["scratch", "Scratched by an infected"], ["bite", "Bitten by an infected"], ["treated", "Scratch treated (green notice)"], ["treatfail", "Treatment failed (red notice)"], ["crash", "Crash on the road"], ["wreck", "Car wrecked, find another way"], ["lowfuel", "Running low on fuel (warning)"], ["nofuel", "Out of fuel (emergency)"], ["lowwater", "Almost out of water"]]],
     ["Road", [["fork", "Fork in the road (map paths)"], ["demo", "Seeded demo run (with Skip ahead)"]]],
     ["Start of a run", [["intro:tutorial", "Tutorial"], ["intro:story", "Backstory"], ["intro:day", "Day card"], ["intro:cliff", "Demo cliffhanger"]]],
     ["Mini games", []],
@@ -800,9 +830,9 @@
     const g = await stageGame(); if (!g || stale(g)) return;
     const P = g.SL.pools, done = async () => { if (!stale(g)) presenterNext(); };
     try {
-      if (v === "scratch") {
-        g.infection = { at: g.hour, warned: true, treated: false }; g.woundDue = 3;
-        queue.push({ kind: "msg", title: "Scratched", msgs: [{ kind: "bad", infection: true, text: "One of the infected caught your arm. Treat it within 3 turns." }] }); await flush(g);
+      if (v === "scratch" || v === "bite") {
+        g.infection = { at: g.hour, warned: true, treated: false, kind: v }; g.woundDue = 3;
+        queue.push({ kind: "msg", title: v === "bite" ? "Bitten" : "Scratched", msgs: [{ kind: "bad", infection: true, text: v === "bite" ? "One of the infected sank its teeth into your forearm. Treat it within 3 turns." : "One of the infected caught your arm. Treat it within 3 turns." }] }); await flush(g);
         if (!stale(g)) await jumpScene(g, P["WD-01"], "wound");
       } else if (v === "treated" || v === "treatfail") {
         g.infection = { at: g.hour, warned: true, treated: v === "treated" }; hud(g);
@@ -1174,7 +1204,7 @@
     demo = opts.demo || null; demoBar(!!demo); demoNoSave = !!opts.stage || !!demo || !!opts.walk || presenter; stagedRun = !!opts.stage;
     if (players > 1 && !group && !opts.groupTurn && !demo && !opts.stage) { group = { n: players, idx: 0, code, results: [], opts }; return askPlayerName(code); }
     startMusic(); sfx("go");
-    $("title").classList.add("hidden"); $("game").classList.remove("hidden"); $("gear").classList.add("hidden"); window.scrollTo(0, 0);
+    SCREENS.forEach((x) => $(x).classList.add("hidden")); $("game").classList.remove("hidden"); $("gear").classList.add("hidden"); window.scrollTo(0, 0);   // v18: no menu page (Settings included) stays above the game
     unlendAll(); document.body.classList.remove("end-on"); screen().innerHTML = ""; document.querySelectorAll(".curtain,.pop,.tipveil").forEach((x) => x.remove()); document.body.classList.add("playing");   // v14: nothing from the last run shows $("details").classList.add("hidden"); $("detbtn").setAttribute("aria-expanded", false);
     const seed = demo ? demo.seed : Math.floor(Math.random() * 1e9);
     const pdemo = !!opts.playerDemo; if (pdemo) demoNoSave = true; playerDemoOn = pdemo;
@@ -1222,7 +1252,9 @@
     const il = infLeft(g), chip = $("inf-chip");
     if (il == null) { if (!chip.classList.contains("hidden") && !chip.classList.contains("fade")) { chip.classList.add("fade"); setTimeout(() => { if (infLeft(g) == null) chip.classList.add("hidden"); chip.classList.remove("fade"); }, 1300); } }   // v10: fades as the "treated" banner shows
     else chip.classList.remove("hidden", "fade");
-    if (il != null) chip.textContent = g.woundDue > 0 ? `Scratched · treat within ${g.woundDue} turn${g.woundDue === 1 ? "" : "s"}` : `Infected · treat within ${Math.floor(il)} h`;
+    document.body.classList.toggle("bitten", il != null && g.infection.kind === "bite" && !g.ending);
+    document.body.classList.toggle("bitten-hot", il != null && g.infection.kind === "bite" && !g.ending && (g.woundDue === 1 || il <= 8));
+    if (il != null) chip.textContent = g.woundDue > 0 ? `${g.infection.kind === "bite" ? "Bitten" : "Scratched"} · treat within ${g.woundDue} turn${g.woundDue === 1 ? "" : "s"}` : `Infected · treat within ${Math.floor(il)} h`;
     $("l-dist").textContent = metric ? "Km left" : "Miles left";
     const vp = g.vehProfile && g.vehProfile(), fl = $("l-fuel"); if (fl) fl.textContent = "Fuel"; const vn = $("veh-name"); if (vn) vn.innerHTML = !g.vehicle ? "On foot" : vp ? `<span class="l">${esc(vp.label)}</span><span class="s">${esc(vp.short || vp.label)}</span>` : "";
     $("v-zword").textContent = dangerWord(I); $("v-zword").style.color = DCOL[dangerWord(I)];
@@ -1410,7 +1442,7 @@
     route: "Tip: the map shows each road and how much time it takes. Read the choices and decide for yourself.",
     mission: "Tip: a side mission is optional. Deliver it to the safe zone for bonus points.",
     rescue: "Tip: you're almost out. Emergency scenes like this one give you a way to restock.",
-    wound: "Tip: a scratch must be treated within 3 turns, or the infection takes hold.",
+    wound: "Tip: a scratch or bite must be treated within 3 turns, or the infection takes hold.",
     minigame: "You get two chances to win for every minigame." };
   function firstTip() {   // v14.2: only the time limit for the difficulty this player picked
     const lim = relaxed ? "There's no timer in Relaxed mode, so take your time on each decision." : `You have ${timerFor(current)} seconds to make each decision.`;
@@ -1571,7 +1603,7 @@
     }
     if (r.infected) {
       const n = r.infection.prevalence >= 0.005 ? `about 1 in ${Math.max(2, Math.round(1 / r.infection.prevalence))} people here are infected` : "a few people here are infected";
-      bits.push(`One of the infected scratched you: ${n}, and ${EXPO[a.exposure] || "you were exposed"}${a.setting === "open" ? " out in the open" : ""}${i.time > 1 ? " after dark" : ""}.`);
+      bits.push(`One of the infected ${r.wound === "bite" ? "bit" : "scratched"} you: ${n}, and ${EXPO[a.exposure] || "you were exposed"}${a.setting === "open" ? " out in the open" : ""}${i.time > 1 ? " after dark" : ""}.`);
     }
     if (a.hours >= 1.5) bits.push(`It took about ${Math.round(a.hours)} hours out of your trip to the safe zone.`);
     return bits.join(" ");
@@ -1602,7 +1634,7 @@
     const lead = youify(leadText(o)), cause = causeText(o, r, g);
     if (lead || cause) box.appendChild(el("p", "explain", `${T(lead)}${lead && cause ? " " : ""}${cause}`));
     if (((r.attrs || {}).hours || 0) >= 1.5 && (g.__timeTips = (g.__timeTips || 0) + 1) <= 2) box.appendChild(el("div", "why tipline", "Tip: keep an eye on when the gates seal (top left) when a choice takes hours."));
-    const inf = r.msgs.filter((m) => m.infection); inf.forEach((m) => box.appendChild(el("div", "alert", `<b>You've been scratched.</b> Treat it within 3 turns, or the infection takes hold. Medicine, a pharmacy or clinic, or the safe-zone screening can treat it.`)));
+    const inf = r.msgs.filter((m) => m.infection); inf.forEach((m) => box.appendChild(el("div", "alert", `<b>You've been ${r.wound === "bite" ? "bitten" : "scratched"}.</b> Treat it within 3 turns, or the infection takes hold. Medicine, a pharmacy or clinic, or the safe-zone screening can treat it.`)));
     const hurts = r.msgs.filter(isHurt), dH = it.healthAfter - r.before.health;
     const reasons = hurts.filter((m) => /^injury/.test(String(m.source || ""))).map((m) => esc(injuryLine(m, o, r, s)));   // v15: the story of the injury only; the numbers are in What changed
     if (o._timedOut) box.appendChild(el("div", "why neg", "<b>Too slow!</b> Time ran out, so a choice was made for you."));
@@ -1730,7 +1762,7 @@
     if (!items.length) { snap = snapshot(g); hud(g); return; }
     items.forEach((it) => (it.kind === "outcome" ? it.r.msgs : it.msgs).filter(isHurt).forEach((m) => healthLog.push({ hour: g.hour, why: m.why, amount: -m.health, source: m.source || "" })));
     const allMsgs = items.flatMap((it) => (it.kind === "outcome" ? it.r.msgs : it.msgs));
-    if (allMsgs.some((m) => m.infection)) { sfx("infected"); setTimeout(() => FX.scratch(), 250); }
+    if (allMsgs.some((m) => m.infection)) { sfx("infected"); setTimeout(() => FX.wound(g), 250); }
     else if (allMsgs.some((m) => m.source === "road accident" || /crash/i.test(m.why || ""))) setTimeout(() => FX.crash(), 250);
     if (demo && demo.auto && allMsgs.some((m) => m.infection || m.treat || m.source === "road accident" || m.wreck)) { demo.auto = false; demoBar(true); }   // a big moment: stop skipping
     const tr = allMsgs.find((m) => m.treat);   // v10: say clearly whether the scratch was treated
@@ -1786,6 +1818,7 @@
   }
   const UI = {
     async choose(g, s, opts, kind) {
+      if (kind === "wound" && g.infection && g.infection.kind === "bite") s = Object.assign({}, s, { title: String(s.title).replace(/Scratch/g, "Bite"), text: String(s.text).replace(/scratch/g, "bite") });   // v18
       if (stale(g)) return never();
       await flush(g);   // v13.3: finish the last choice's explanation first, then the new day
       if (stale(g)) return never();
@@ -1898,8 +1931,10 @@
       return out;
     },
     async end(g) { if (stale(g)) return never(); await flush(g); if (stale(g)) return never(); hud(g); keyHandler = null;
-      await endingFx(g);
-      if (stale(g)) return never(); await endScreen(g); },
+      const uncover = await endingFx(g);
+      if (stale(g)) { if (typeof uncover === "function") uncover(); return never(); }
+      if (typeof uncover === "function") { const shown = endScreen(g); await sleep(80); await uncover(); return shown; }   // v18: the score screen fades in from black
+      await endScreen(g); },
   };
 
   const KIND_X = 2;   // v11: kindness and mission bonuses count double
@@ -1952,7 +1987,7 @@
     const what = `“${String(o.text).replace(/[.!]$/, "")}”`;
     const because = goodWhy(g, o, r);
     if (base) addPts(base, o.rating === "RISKY" ? `${what}: you took a risk and got away unhurt` : o.rating === "BEST" ? `${what}: one of the smartest choices for surviving the trip,${because || " because it kept you safe and moving"}` : `${what}: a sensible, safe choice${because}`, "choice", "good", true);
-    else if (lastKind !== "wound") pts.recent.push([o.rating === "RISKY" || r.hurt || r.infected ? `${what}: no points, because you ${r.infected ? "were scratched" : r.hurt ? "got hurt" : "took the risk"}` : `${what}: no points, because other choices were safer for the trip`, 0]);
+    else if (lastKind !== "wound") pts.recent.push([o.rating === "RISKY" || r.hurt || r.infected ? `${what}: no points, because you ${r.infected ? (r.wound === "bite" ? "were bitten" : "were scratched") : r.hurt ? "got hurt" : "took the risk"}` : `${what}: no points, because other choices were safer for the trip`, 0]);
     const streak = !bad && pts.cur >= 3 && base;
     if (streak) addPts(Math.round(base * 0.5), `Streak bonus: ${pts.cur} good choices in a row`, "streakPts", "good", true);
     if (!dev && !relaxed && !o._timedOut && chooseAt < 10000 && lastKind !== "fallback") addPts(25, "Quick answer: you chose in under 10 seconds", "speed", "good", true);
@@ -2162,7 +2197,7 @@
     const A = await allAttempts(), r = A.list.find((x) => (x.run || "").toUpperCase() === id);
     if (!r) { card.innerHTML = `<h2 style="font-size:24px">Run #${esc(id)}</h2><p class="text">No run with that number was saved on this device.</p><div class="controls"><button class="btn" id="rl-close">Close</button></div>`; card.querySelector("#rl-close").onclick = closeModal; return; }
     const content = r.mode === 5 ? B.content5 : B.content, city = content.cities.find((c) => c.code === r.city) || {};
-    const KN = { main: "Main scene", local: "Stop scene", route: "Fork", rescue: "Emergency", fallback: "Emergency", wound: "Treat the scratch", gate: "Gate", callback: "Callback", companion: "Passenger", mission: "Side mission", mini: "Mini game" };
+    const KN = { main: "Main scene", local: "Stop scene", route: "Fork", rescue: "Emergency", fallback: "Emergency", wound: "Treat the wound", gate: "Gate", callback: "Callback", companion: "Passenger", mission: "Side mission", mini: "Mini game" };
     const rows = (r.detail || []).map((d) => {
       if (d.k === "stop") return `<tr class="rl-stop"><td>${esc(d.w)}</td><td colspan="4"><b>Arrived: ${esc(d.s)}</b> · ${esc(d.i)} danger</td></tr>`;
       const pts = (d.p || []).map(([n, w]) => `<div><b class="${n > 0 ? "pos" : n < 0 ? "neg" : ""}">${n > 0 ? "+" : n < 0 ? "−" : ""}${Math.abs(n)}</b> ${esc(w)}</div>`).join("") || `<span class="hint">no points</span>`;
@@ -2249,9 +2284,9 @@
     if (g.ending === "TURNED") {
       const bite = runLog.filter((r) => r.type === "infection").pop(), inf = g.infection;
       const fails = g.events.filter((e) => e.type === "treatment" && !e.ok).length;
-      lines.push(bite ? `You were scratched at “${T(bite.scene)}” (${esc(g.fmtHour(bite.hour))}) when you chose “${T(bite.option)}”.` : `You were infected at ${esc(g.fmtHour(inf ? inf.at : g.hour))}.`);
+      lines.push(bite ? `You were ${inf && inf.kind === "bite" ? "bitten" : "scratched"} at “${T(bite.scene)}” (${esc(g.fmtHour(bite.hour))}) when you chose “${T(bite.option)}”.` : `You were infected at ${esc(g.fmtHour(inf ? inf.at : g.hour))}.`);
       if (/gate/.test(g.endingDetail || "")) lines.push("You made it to the safe zone, but the screening found the infection and the treatment there failed (it works 90% of the time).");
-      else lines.push(`The infection turns you about ${p.incubation_hours_player} hours after the scratch. You went ${inf ? Math.round(g.hour - inf.at) : "–"} hours without treatment.${fails ? ` ${fails} treatment attempt${fails > 1 ? "s" : ""} failed.` : ""} Medicine, a medic or clinic option, or reaching the safe zone in time could have saved you.`);
+      else lines.push(`The infection turns you about ${p.incubation_hours_player} hours after the ${inf && inf.kind === "bite" ? "bite" : "scratch"}. You went ${inf ? Math.round(g.hour - inf.at) : "–"} hours without treatment.${fails ? ` ${fails} treatment attempt${fails > 1 ? "s" : ""} failed.` : ""} Medicine, a medic or clinic option, or reaching the safe zone in time could have saved you.`);
       return { short: /gate/.test(g.endingDetail || "") ? "Infected; treatment at the gate failed" : "Infected and not treated in time", lines };
     }
     if (g.ending === "TOO_LATE") {

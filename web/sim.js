@@ -341,7 +341,7 @@
       if (this.flags.includes("SYMPTOM_LIST")) warnAt -= p.symptom_list_hours;
       if (!inf.warned && age >= warnAt) {
         inf.warned = true;
-        this.msgs.push({ kind: "bad", text: "A fever is building and the bite throbs. You've been infected." });
+        this.msgs.push({ kind: "bad", text: `A fever is building and the ${this.wword()} throbs. You've been infected.` });
         this.tryTreatment("medicine in your pack");
       }
       if (!inf.treated && age >= p.incubation_hours_player) this.end("TURNED", `infected at ${this.fmtHour(inf.at)}, untreated at onset`);
@@ -352,11 +352,12 @@
       this.flags.splice(this.flags.indexOf(cure), 1);
       return this.treat(how);
     }
+    wword() { return this.infection && this.infection.kind === "bite" ? "bite" : "scratch"; }   // v18: bites and scratches work the same; only the words and the effect differ
     treat(how) {
       const ok = this.rng.get("treat").random() < this.p.treatment_success;
       this.events.push({ hour: this.hour, type: "treatment", ok });
-      if (ok) { this.infection.treated = true; this.msgs.push({ kind: "good", treat: "ok", text: `You treated the scratch with ${how}. The infection didn't take hold.` }); }
-      else this.msgs.push({ kind: "bad", treat: "fail", text: `The treatment (${how}) didn't work. The scratch is getting worse.` });
+      if (ok) { this.infection.treated = true; this.msgs.push({ kind: "good", treat: "ok", text: `You treated the ${this.wword()} with ${how}. The infection didn't take hold.` }); }
+      else this.msgs.push({ kind: "bad", treat: "fail", text: `The treatment (${how}) didn't work. The ${this.wword()} is getting worse.` });
       return ok;
     }
     end(kind, detail = "") {
@@ -527,13 +528,15 @@
         result.hurt = true; this.injuries += 1;
         this.hurt(o.damage * (this.R && this.R.damage_mult != null ? this.R.damage_mult : 1) * (this.R && this.hard && this.R.hard_damage ? this.R.hard_damage : 1), `injury (${scene.id})`, this.injuryWhy(a, o.text));
       }
-      if (rInf < inf.p && !this.infection) {
+      if (rInf < inf.p && (!this.infection || this.infection.treated)) {   // v18: a treated wound doesn't protect you from the next one
         result.infected = true;
-        this.infection = { at: this.hour, warned: false, treated: false, known: true };
+        const wk = this.rng.get("wound_type").random() < (p.bite_share != null ? p.bite_share : 0.4) ? "bite" : "scratch";
+        result.wound = wk;
+        this.infection = { at: this.hour, warned: false, treated: false, known: true, kind: wk };
         this.infections += 1;
         this.events.push({ hour: this.hour, type: "infected", scene: scene.id });
         if (this.R) this.woundDue = this.R.wound_turns != null ? this.R.wound_turns : 3;
-        this.msgs.push({ kind: "bad", infection: true, text: `One of the infected scratched you during this. You are infected: without treatment you will turn in about ${fmtG(this.p.incubation_hours_player)} hours. Treatment works 90% of the time: medicine, a medic or clinic, or the safe-zone screening.` });
+        this.msgs.push({ kind: "bad", infection: true, text: `${this.infection.kind === "bite" ? "One of the infected bit you during this." : "One of the infected scratched you during this."} You are infected: without treatment you will turn in about ${fmtG(this.p.incubation_hours_player)} hours. Treatment works 90% of the time: medicine, a medic or clinic, or the safe-zone screening.` });
         this.tryTreatment("the medicine in your pack");
       }
       if (o.harm && !this.ending) this.hurt(o.harm.health, `cost (${scene.id})`, o.harm.reason);
@@ -624,7 +627,7 @@
       if (it === "-1") { if (this.items.length) { const lost = this.items.pop(); this.msgs.push({ kind: "bad", text: `You lost your ${lost}.` }); } return; }
       if (it === "medkit") {   // v9: a first-aid kit also holds medicine for one scratch
         this.change("medkit", R.medkit_heal);
-        if (R.medkit_medicine && !this.flags.includes("MED_KIT")) { this.flags.push("MED_KIT"); this.msgs.push({ kind: "good", text: `First-aid kit: +${gfmt(R.medkit_heal)} health, and it has medicine for one scratch.` }); }
+        if (R.medkit_medicine && !this.flags.includes("MED_KIT")) { this.flags.push("MED_KIT"); this.msgs.push({ kind: "good", text: `First-aid kit: +${gfmt(R.medkit_heal)} health, and it has medicine for one scratch or bite.` }); }
         else this.msgs.push({ kind: "good", text: `First-aid kit: +${gfmt(R.medkit_heal)} health.` });
       }
       else if (it === "fuelcan") { this.change("fuel can", 0, 0, 0, R.fuelcan_gal); this.msgs.push({ kind: "good", text: `Fuel can: +${gfmt(R.fuelcan_gal)} gal.` }); }
@@ -658,8 +661,8 @@
         const ok = this.rng.get("treat").random() < x.woundcare / 100;
         this.events.push({ hour: this.hour, type: "treatment", ok });
         const pharm = x.woundcare >= 70;
-        if (ok) { this.infection.treated = true; this.msgs.push({ kind: "good", treat: "ok", text: pharm ? "You found a first-aid kit at a pharmacy and treated the scratch. The infection didn't take hold." : "The alcohol burned, but it worked. You treated the scratch and the infection didn't take hold." }); }
-        else this.msgs.push({ kind: "bad", treat: "fail", text: pharm ? "You couldn't find any medicine. The scratch is getting worse." : "The alcohol didn't clean it out. The scratch is getting worse." });
+        if (ok) { this.infection.treated = true; this.msgs.push({ kind: "good", treat: "ok", text: pharm ? `You found a first-aid kit at a pharmacy and treated the ${this.wword()}. The infection didn't take hold.` : "The alcohol burned, but it worked. You treated the scratch and the infection didn't take hold." }); }
+        else this.msgs.push({ kind: "bad", treat: "fail", text: pharm ? `You couldn't find any medicine. The ${this.wword()} is getting worse.` : `The alcohol didn't clean it out. The ${this.wword()} is getting worse.` });
       }
       for (const k of ["danger", "surprise", "crash", "infx", "injx"]) if (x[k]) this.leg[k] *= x[k];
       if (x.legfuel) this.leg.fuel *= x.legfuel;
@@ -677,7 +680,7 @@
         else this.msgs.push({ kind: "good", text: "The medics check you over: no infection." });
       }
       if (x.deny && this.infection && !this.infection.treated) {
-        if (this.rng.get("gate_deny").random() < x.deny / 100) this.end("DENIED", "the guards found the scratch you hid");
+        if (this.rng.get("gate_deny").random() < x.deny / 100) this.end("DENIED", `the guards found the ${this.wword()} you hid`);
       }
       if (x.vouch) this.vouched = true;
       if (x.screening) {

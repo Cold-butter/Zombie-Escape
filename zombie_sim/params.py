@@ -80,6 +80,7 @@ PARAMS = {
     "setting_mult": {"vehicle": 0.3, "shelter": 0.5, "open": 1.0},
     "night_infection_mult": 1.25,
     "gear_mult": 1.0,            # slot for protective gear; the story has no gear item yet, so 1.0
+    "bite_share": 0.4,   # v18: when the infected get you, the chance it is a bite rather than a scratch (same rules either way)
     "incubation_hours_player": 36.0,   # player's own hidden incubation before turning
     "warning_hours_before_onset": 12.0,
     "treatment_success": 0.9,          # medicine before onset (rabies PEP analogy)

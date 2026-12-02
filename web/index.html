@@ -399,6 +399,19 @@ table.rl tr.rl-stop td{background:rgba(124,196,255,.07)}table.rl b.pos{color:var
 .fx-claws svg{clip-path:inset(0 100% 100% 0);animation:clawin .45s cubic-bezier(.2,.8,.2,1) forwards}.fx-claws{animation:fxfade 1.6s ease-in forwards}.fx-claws .claw{filter:drop-shadow(0 0 6px rgba(255,40,40,.8))}
 .fx-claws.green .claw{filter:drop-shadow(0 0 8px rgba(120,220,100,.8))}.fx-claws.green svg{animation-duration:.9s}.fx-claws.green{animation-duration:2.6s}
 @keyframes clawin{to{clip-path:inset(0 0 0 0)}}@keyframes fxfade{0%,55%{opacity:1}100%{opacity:0}}
+.fx-biteflash{background:radial-gradient(circle at 50% 50%,rgba(200,0,0,.35),rgba(120,0,0,.85));animation:biteflash .9s ease-out forwards}@keyframes biteflash{0%{opacity:1}100%{opacity:0}}
+.fx-bitemarks{animation:fxfade 2.4s ease-in forwards}.fx-bitemarks .corner{position:absolute;width:34vmin;height:34vmin}.fx-bitemarks .corner svg{width:100%;height:100%;filter:drop-shadow(0 0 8px rgba(255,0,0,.55))}
+.fx-bitemarks .tl{top:-2vmin;left:-2vmin}.fx-bitemarks .br{bottom:-2vmin;right:-2vmin}.fx-bitemarks .tr{top:0;right:0;width:26vmin;height:26vmin;opacity:.8}
+.fx-bitemarks .corner{animation:bitein .28s cubic-bezier(.2,1.6,.4,1) both}.fx-bitemarks .br{animation-delay:.08s}.fx-bitemarks .tr{animation-delay:.14s}@keyframes bitein{0%{transform:scale(1.7);opacity:0}100%{transform:scale(1);opacity:1}}
+body.fx-double #game .g3,body.fx-double .wrap{animation:doublesnap .5s ease-out}@keyframes doublesnap{0%{filter:blur(3px) drop-shadow(14px 0 0 rgba(255,40,40,.55)) drop-shadow(-10px 0 0 rgba(80,160,255,.35))}60%{filter:blur(1.2px) drop-shadow(5px 0 0 rgba(255,40,40,.35))}100%{filter:none}}
+.fx-bitepulse{animation:fxfade 2.6s ease-in forwards}.fx-bitepulse .vig{position:absolute;inset:0;box-shadow:inset 0 0 120px 40px rgba(110,0,0,.7);animation:vigin 2.6s ease-in-out forwards}
+@keyframes vigin{0%{box-shadow:inset 0 0 90px 20px rgba(140,0,0,.75)}20%{box-shadow:inset 0 0 200px 90px rgba(90,0,0,.8)}35%{box-shadow:inset 0 0 150px 60px rgba(90,0,0,.6)}50%{box-shadow:inset 0 0 230px 110px rgba(70,0,0,.8)}100%{box-shadow:inset 0 0 160px 70px rgba(60,0,0,.5)}}
+.fx-bitepulse .veins{position:absolute;inset:0;width:100%;height:100%}.fx-bitepulse .veins path{fill:none;stroke:rgba(30,0,4,.9);stroke-width:.35;stroke-linecap:round;stroke-dasharray:60;stroke-dashoffset:60;vector-effect:none;animation:veingrow 2.2s ease-out forwards,veinbeat .8s ease-in-out infinite}
+@keyframes veingrow{to{stroke-dashoffset:0}}@keyframes veinbeat{50%{stroke:rgba(110,0,12,.95)}}.fx-bitepulse .veins path.br{stroke-width:.22}
+body.bitten::after{content:"";position:fixed;inset:0;z-index:80;pointer-events:none;box-shadow:inset 0 0 90px 18px rgba(80,0,0,.55);animation:bitebeat 1.6s ease-in-out infinite}
+body.bitten::before{content:"";position:fixed;inset:0;z-index:79;pointer-events:none;-webkit-backdrop-filter:saturate(.75);backdrop-filter:saturate(.75)}@keyframes bitebeat{0%,100%{opacity:.55}12%{opacity:1}24%{opacity:.6}36%{opacity:.9}}
+body.bitten-hot #screen{animation:microglitch 4.2s steps(1) infinite}@keyframes microglitch{0%,100%{transform:none}91%{transform:translate(2px,-1px);filter:saturate(.7) hue-rotate(-8deg)}92%{transform:translate(-2px,1px)}93%{transform:none}96%{transform:skewX(.6deg)}97%{transform:none}}
+@media (prefers-reduced-motion: reduce){body.bitten::after{animation:none}body.bitten-hot #screen{animation:none}}
 .fx-redtint{box-shadow:inset 0 0 160px 40px rgba(255,30,30,.45);animation:fxfade 2.2s ease-in forwards}
 .fx-dim{background:rgba(10,30,10,.55);animation:fxdim 2.6s ease-in forwards}@keyframes fxdim{0%{opacity:0}40%,100%{opacity:1}}
 .fx-crack{animation:fxfade 1.3s ease-in forwards}
@@ -419,17 +432,17 @@ body.fx-shake .wrap{animation:shake .42s}
 .fx-shut .gate{position:absolute;top:0;bottom:0;width:50%;background:repeating-linear-gradient(90deg,#1a242c 0 18px,#2b3944 18px 22px);box-shadow:0 0 0 2px #0b1116 inset;animation:gateshut 1.1s ease-in forwards}
 .fx-shut .gate.l{left:0;transform:translateX(-100%)}.fx-shut .gate.r{right:0;transform:translateX(100%)}
 @keyframes gateshut{to{transform:translateX(0)}}
-.fx-shut .stamp{position:absolute;left:50%;top:50%;font:900 clamp(56px,12vw,150px) Sora,Inter,sans-serif;letter-spacing:.06em;color:#e3261b;border:clamp(6px,1vw,12px) solid #e3261b;border-radius:16px;padding:.05em .35em;transform:translate(-50%,-50%) rotate(-12deg) scale(3);opacity:0;mix-blend-mode:screen;text-shadow:0 0 18px rgba(227,38,27,.5);animation:stamp .35s 1.15s cubic-bezier(.3,1.6,.5,1) forwards}
-@keyframes stamp{to{transform:translate(-50%,-50%) rotate(-12deg) scale(1);opacity:.95}}
-.fx-shut{animation:fxlate 3s forwards}@keyframes fxlate{0%,85%{opacity:1}100%{opacity:0}}
+.fx-shut .stamp{position:absolute;left:50%;top:50%;font:900 clamp(56px,12vw,150px) Sora,Inter,sans-serif;letter-spacing:.06em;color:#e3261b;border:clamp(6px,1vw,12px) solid #e3261b;border-radius:16px;padding:.05em .35em;transform:translate(-50%,-50%) rotate(-12deg) scale(3);opacity:0;mix-blend-mode:screen;text-shadow:0 0 18px rgba(227,38,27,.5);animation:gatestamp .35s 1.15s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes gatestamp{to{transform:translate(-50%,-50%) rotate(-12deg) scale(1);opacity:.95}}
+.fx-shut{opacity:1}.fx-black{position:fixed;inset:0;z-index:9700;background:#000;pointer-events:none;opacity:0}@keyframes fxlate{0%,85%{opacity:1}100%{opacity:0}}
 .fx-desert{background:radial-gradient(ellipse at center,rgba(200,148,86,.82),rgba(150,96,48,.95));animation:desertin 3.2s ease-in forwards}
 .fx-desert svg{position:absolute;inset:0;width:100%;height:100%;clip-path:circle(0% at 50% 50%);animation:crackgrow 1.8s .3s ease-out forwards}
 @keyframes desertin{0%{opacity:0}20%,85%{opacity:1}100%{opacity:0}}@keyframes crackgrow{to{clip-path:circle(75% at 50% 50%)}}
 .fx-drain{background:rgba(20,20,20,.0);backdrop-filter:grayscale(1) brightness(.6);-webkit-backdrop-filter:grayscale(1) brightness(.6);animation:drain 3s ease-in forwards}
 @keyframes drain{0%{opacity:0}35%,85%{opacity:1}100%{opacity:0}}
 .fx-ice{background:radial-gradient(ellipse at 0 0,rgba(210,235,255,.75),transparent 40%),radial-gradient(ellipse at 100% 0,rgba(210,235,255,.7),transparent 38%),radial-gradient(ellipse at 0 100%,rgba(210,235,255,.7),transparent 38%),radial-gradient(ellipse at 100% 100%,rgba(210,235,255,.75),transparent 40%),rgba(120,170,210,.25);animation:drain 3s ease-in forwards}
-.fx-ekg{background:rgba(0,0,0,.55);animation:drain 3.2s ease-in forwards}
-.fx-ekg svg{position:absolute;left:0;top:35%;width:100%;height:30%}.fx-ekg .ekg{stroke-dasharray:1200;stroke-dashoffset:1200;animation:ekg 2.2s linear forwards;filter:drop-shadow(0 0 6px #ff4b4b)}
+.fx-ekg{background:rgba(0,0,0,.55);animation:drain 3.9s ease-in forwards}
+.fx-ekg svg{position:absolute;left:0;top:35%;width:100%;height:30%}.fx-ekg svg{clip-path:inset(0 100% 0 0);animation:ekgwipe 2.2s linear forwards}@keyframes ekgwipe{to{clip-path:inset(0 0 0 0)}}.fx-ekg .ekg{filter:drop-shadow(0 0 6px #ff4b4b)}
 @keyframes ekg{to{stroke-dashoffset:0}}
 .fx-gauge{background:rgba(0,0,0,.6);animation:drain 3s ease-in forwards}
 .fx-gauge .gauge{position:absolute;left:50%;top:50%;width:min(320px,70vw);aspect-ratio:2/1;transform:translate(-50%,-50%);border:6px solid #cfd8df;border-bottom:none;border-radius:999px 999px 0 0}
