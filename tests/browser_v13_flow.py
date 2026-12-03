@@ -92,7 +92,7 @@ def main():
         pg.wait_for_timeout(1000); pg.click("#tbc-stats"); pg.wait_for_timeout(1500)
         if not pg.locator(".demo-stats .score-reveal").count(): errors.append("demo stats: no score")
         if not pg.locator(".demo-stats .outlook").count(): errors.append("demo stats: no outlook")
-        if pg.locator(".demo-stats .ds-tips li").count() < 2: errors.append("demo stats: fewer than 2 tips")
+        if pg.locator(".demo-stats .ds-tips").count(): errors.append("demo stats: tips should be gone")
         if pg.locator(".demo-stats .ds-choices").count(): errors.append("demo stats: choices bar shown to a player")
         pg.wait_for_selector(".demo-stats .o-ar-grid", timeout=20000)   # v25: 2 best and 2 avoid areas
         if pg.locator(".demo-stats .o-ar li").count() != 4: errors.append("demo stats: not 2 best + 2 avoid areas")

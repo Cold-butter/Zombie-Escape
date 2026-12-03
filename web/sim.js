@@ -536,7 +536,7 @@
         result.hurt = true; this.injuries += 1;
         this.hurt(o.damage * (this.R && this.R.damage_mult != null ? this.R.damage_mult : 1) * (this.R && this.hard && this.R.hard_damage ? this.R.hard_damage : 1), `injury (${scene.id})`, this.injuryWhy(a, o.text));
       }
-      if (rInf < inf.p && (!this.infection || this.infection.treated)) {   // v18: a treated wound doesn't protect you from the next one
+      if (rInf < inf.p && !this.noInfect && (!this.infection || this.infection.treated)) {   // v25.2: the player demo saves its only scratch for the cliffhanger   // v18: a treated wound doesn't protect you from the next one
         result.infected = true;
         const wk = this.rng.get("wound_type").random() < (p.bite_share != null ? p.bite_share : 0.4) ? "bite" : "scratch";
         result.wound = wk;

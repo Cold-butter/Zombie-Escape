@@ -1192,6 +1192,8 @@
     g.mission = null; const main = g.city.scenarios; g.sceneIndex = 0;
     g.banGames = ["Backpack Packing", "Pick the Lock"];   // both can put a medkit in your pack, which would spoil the cliffhanger
     g.noMeds = true;   // v15: and no scene choice can hand you a medkit or medicine either
+    g.noInfect = true;   // v25.2: no scratch or bite until the final scene
+    { const push = g.flags.push.bind(g.flags); g.flags.push = (...f) => push(...f.filter((x) => !(B.cure_flags || []).includes(x) && !/^MED/.test(x))); }   // and no medicine from anywhere
     await g.arriveAtStop(UI, g.places[0].a, true); if (stale(g) || g.ending) return;   // scene 1: the start city's stop scene
     await g.ask(UI, main[0], "main"); if (stale(g) || g.ending) return;               // scene 2 (and the day's mini game)
     await g.travelTo(UI, 1); if (stale(g) || g.ending) return;
@@ -1245,17 +1247,6 @@
     const ch = styleLog.filter((x) => x.kind !== "wound"), RC = [["BEST", "#4fd1a1"], ["OKAY", "#e8c27a"], ["RISKY", "#ff8f7a"], ["WORST", "#ff5b4f"]];
     const cnt = RC.map(([r, col]) => [r, col, ch.filter((x) => x.rating === r).length]), nC = Math.max(1, ch.length);
     if (dev) card.appendChild(el("div", "sec ds-choices", `<h3 style="font-size:20px">Your ${ch.length} choices</h3><div class="ds-bar">${cnt.filter((x) => x[2]).map(([r, col, n]) => `<i style="flex:${n};background:${col}" title="${r}: ${n}"></i>`).join("")}</div><div class="ds-leg">${cnt.map(([r, col, n]) => `<span><i style="background:${col}"></i>${r[0] + r.slice(1).toLowerCase()} <b>${n}</b></span>`).join("")}</div>`));
-    // tips for the full run (a few, only the ones that fit how they played)
-    const dF = toDays(g, "food", g.food), dW = toDays(g, "water", g.water);
-    const tips = [], pc = (x) => Math.round(x * 100), ts = Math.round((g.p.treatment_success || 0.9) * 10);
-    tips.push(`<b>Treat a scratch the first turn you can.</b> In the full game you get a few turns before it turns you, and treatment works ${ts} times out of 10. Hang on to medkits.`);
-    if (O) O.changes.filter(([w, p]) => !/wounds/.test(w) && p - O.mid >= 0.03).slice(0, 2).forEach(([w, p]) => tips.push(`<b>${esc(w[0].toUpperCase() + w.slice(1))}.</b> Playing that way would raise your long-run odds from about ${pc(O.mid)}% to ${pc(p)}%.`));
-    const low = [["water", dW], ["food", dF]].sort((a, b) => a[1] - b[1])[0];
-    if (low[1] < 2.5) tips.push(`<b>Watch your ${low[0]}.</b> You were down to ${fmtD(low[1])} by the end of the demo, and the full run is ${lastDay} days. Take ${low[0]} when it's offered.`);
-    if (ch.length && cnt[0][2] / ch.length < 0.5) tips.push(`<b>Look for the safer pick.</b> Only ${cnt[0][2]} of your ${ch.length} choices were the best option. Best choices score the most points and cause the fewest wounds.`);
-    if (pts && !pts.minigame) tips.push(`<b>Don't skip the mini games.</b> Winning them adds bonus points and sometimes supplies.`);
-    if (tips.length < 3) tips.push(`<b>Plan your fuel.</b> Towns are where you refill, and you'll need more than one tank to reach ${esc(g.city.end)}.`);
-    card.appendChild(el("div", "ds-tips", `<h3>Tips for your full run</h3><ul>${tips.slice(0, 4).map((t) => `<li>${t}</li>`).join("")}</ul>`));
     const row = el("div", "controls"); const b5 = el("button", "btn", "Play 5 days"), b7 = el("button", "btn", "Play 7 days"), bb = el("button", "btn ghost", "‹ Back"); bb.id = "ds-back";
     b5.onclick = () => { ov.remove(); toMenu(5); }; b7.onclick = () => { ov.remove(); toMenu(7); }; bb.onclick = () => { ov.remove(); sfx("click"); };
     row.append(b5, b7, bb); card.appendChild(row);
@@ -2555,10 +2546,11 @@
       const row = (x, good) => `<li><b>${esc(townLabel(x.c))}</b><span>${good ? "about " : ""}${pc(x.p)}% · ${esc(townWhy(x.c, good))}</span></li>`;
       box.innerHTML = `<div class="o-ar-grid"><div class="o-ar good"><h4>${demo ? "Where you'd do best" : "Where you'd do best"}</h4><ul>${best.map((x) => row(x, true)).join("")}</ul></div>
         <div class="o-ar bad"><h4>Places to avoid</h4><ul>${worst.map((x) => row(x, false)).join("")}</ul></div></div>
-        <p class="o-fine">Your odds of outlasting the outbreak if you waited it out there, playing the way you did. Out of every U.S. county with 20,000+ people.</p>`;
-      const b = el("button", "btn small ghost o-ar-btn", "See how you'd fare in other areas ›"); b.type = "button";
+`;
+      const b = el("button", "btn o-ar-btn", "🔎 See how you'd fare in other areas ›"); b.type = "button";
       b.onclick = () => { sfx("select"); document.querySelectorAll(".demo-stats,.cliff").forEach((x) => x.remove()); current = null; goTowns(); };
       box.appendChild(b);
+      box.appendChild(el("p", "o-fine", "Your odds of outlasting the outbreak if you waited it out there, playing the way you did. Out of every U.S. county with 20,000+ people."));
     }).catch(() => { box.innerHTML = `<p class="hint">The U.S. county data didn't load, so the best and worst areas can't be shown right now.</p>`; });
     return box;
   }
